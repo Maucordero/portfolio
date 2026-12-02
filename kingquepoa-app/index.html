@@ -2687,8 +2687,9 @@ function pintarListaSinMini(){
   cont.innerHTML = diferenciasCelHTML() + (filas.length ? filas.map(({ x, ofertas }) => {
     const costoPct = num(x.costo_crc) > 0 ? Math.round((num(x.precio_venta_crc) / num(x.costo_crc) - 1) * 1000) / 10 : 0;
     const otras = ofertas.map(o => `${esc(o.distribuidor)} ${money(o.costo_crc)}`).join(' · ');
+    const ft = fotoUrl(x);
     return `<div class="prod prod-foto" data-sm-id="${esc(String(x.id))}">
-      <div class="foto"><img src="./icons/icon-192-v2.png" alt="" class="logo-fallback"></div>
+      <div class="foto">${ft ? `<img src="${esc(ft)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='./icons/icon-192-v2.png';this.classList.add('logo-fallback')">` : `<img src="./icons/icon-192-v2.png" alt="" class="logo-fallback">`}</div>
       <div class="info">
         <div class="nom">${esc(x.nombre)}</div>
         <div class="mar">${esc(x.marca||'')}${x.ml ? ' · ' + esc(x.ml) + ' ml' : ''}</div>
