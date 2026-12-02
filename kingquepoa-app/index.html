@@ -318,7 +318,7 @@
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.48.3';
+const VERSION = '1.49.0';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
 const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1' };
@@ -5437,6 +5437,25 @@ document.addEventListener('click', ev => {
   medirHeader();
   setTimeout(medirHeader, 300);
   pintarEstado(!navigator.onLine);
+
+  // Al abrir, busca sola una versión nueva de la app y la aplica (sin tocar datos).
+  // Solo recarga una vez por versión, para no entrar en bucle.
+  setTimeout(async () => {
+    if(!navigator.onLine) return;
+    try {
+      const r = await fetch('./index.html?v=' + Date.now(), { cache: 'no-store' });
+      const m = (await r.text()).match(/const VERSION = '([^']+)'/);
+      const nueva = m ? m[1] : '';
+      if(nueva && nueva !== VERSION && sessionStorage.getItem('kq_version_aplicada') !== nueva){
+        sessionStorage.setItem('kq_version_aplicada', nueva);
+        if('caches' in window){
+          const claves = await caches.keys();
+          for(const k of claves) await caches.delete(k);
+        }
+        location.reload();
+      }
+    } catch(e){}
+  }, 3000);
 
   sincronizar(true).then(() => {
     if(token()) refrescarEstadoVentas();
