@@ -318,7 +318,7 @@
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.48.1';
+const VERSION = '1.48.2';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
 const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1' };
@@ -3511,7 +3511,19 @@ function abrirEditarCobro(c){
     info();
     actualizarSuma();
     cont.querySelectorAll('[data-ec-fecha]').forEach(inp => {
-      inp.onchange = () => { const i = +inp.dataset.ecFecha; if(filas[i]) filas[i].fecha = inp.value; };
+      inp.onchange = () => {
+        const i = +inp.dataset.ecFecha;
+        if(!filas[i] || filas[i].pagada || !inp.value) return;
+        filas[i].fecha = inp.value;
+        // Los pagos pendientes que siguen se corren solos a las quincenas siguientes
+        // (ej.: el 1.º pasa al 16/12 y el 2.º pasa al 01/01). Los montos no cambian.
+        const siguientes = filas.map((f, k) => (!f.pagada && k > i) ? k : -1).filter(k => k >= 0);
+        if(siguientes.length){
+          const fechas = cuotasProg(inp.value, siguientes.length + 1).slice(1);
+          siguientes.forEach((k, n) => { if(fechas[n]) filas[k].fecha = fechas[n]; });
+        }
+        render();
+      };
     });
     cont.querySelectorAll('[data-ec-monto]').forEach(inp => {
       inp.oninput = () => { const i = +inp.dataset.ecMonto; if(filas[i]) filas[i].monto = Math.max(0, Math.round(num(inp.value))); actualizarSuma(); };
