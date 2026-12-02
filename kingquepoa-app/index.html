@@ -318,7 +318,7 @@
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.48.0';
+const VERSION = '1.48.1';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
 const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1' };
@@ -5071,6 +5071,7 @@ function pintarAjustes(app){
       <p class="hint" id="a-datos"></p>
       <div style="display:grid;gap:8px;margin-top:10px">
         <button class="btn ghost" id="a-actualizar">⟳ Actualizar inventario</button>
+        <button class="btn ghost" id="a-actualizar-app">🔄 Buscar actualización de la app</button>
         <button class="btn ghost" id="a-instarar" ${instalarEvento?'':'hidden'}>📲 Instalar en el teléfono</button>
         <p class="hint" id="a-instalar-tip" style="margin-top:2px"></p>
         <button class="btn rojo" id="a-limpiar">Borrar datos guardados</button>
@@ -5210,6 +5211,23 @@ function pintarAjustes(app){
   };
 
   $('#a-actualizar').onclick = () => sincronizar(false);
+
+  // Borra la copia guardada de la app y vuelve a bajarla desde GitHub.
+  // No toca el catálogo ni los datos guardados (inventario, cobros, abonos pendientes).
+  $('#a-actualizar-app').onclick = async () => {
+    if(!confirm('Se va a volver a descargar la app desde internet. Tus datos guardados no se borran. ¿Seguís?')) return;
+    try {
+      if('serviceWorker' in navigator){
+        const regs = await navigator.serviceWorker.getRegistrations();
+        for(const r of regs) await r.unregister();
+      }
+      if('caches' in window){
+        const claves = await caches.keys();
+        for(const k of claves) await caches.delete(k);
+      }
+    } catch(e){}
+    location.reload(true);
+  };
 
   $('#a-instarar').onclick = async () => {
     if(!instalarEvento) return;
