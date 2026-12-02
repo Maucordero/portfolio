@@ -318,7 +318,7 @@
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.49.1';
+const VERSION = '1.49.2';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
 const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1' };
@@ -2685,23 +2685,33 @@ function pintarListaSinMini(){
   else if(todos) filas.sort((a,b) => num(a.x.costo_crc) - num(b.x.costo_crc) || norm(a.x.nombre).localeCompare(norm(b.x.nombre), 'es'));
   else filas.sort((a,b) => norm(a.x.nombre).localeCompare(norm(b.x.nombre), 'es'));
   cont.innerHTML = diferenciasCelHTML() + (filas.length ? filas.map(({ x, ofertas }) => {
-    const meta = [x.marca,x.categoria,x.concentracion,x.ml ? x.ml + ' ml' : '',x.familia].filter(Boolean).join(' · ');
+    const costoPct = num(x.costo_crc) > 0 ? Math.round((num(x.precio_venta_crc) / num(x.costo_crc) - 1) * 1000) / 10 : 0;
     const otras = ofertas.map(o => `${esc(o.distribuidor)} ${money(o.costo_crc)}`).join(' · ');
-    return `<div class="card" style="margin-bottom:10px">
-      <div style="font-weight:700;font-size:14px;line-height:1.35">${esc(x.nombre)}</div>
-      <div class="hint" style="margin-top:3px">${esc(meta)}</div>
-      <div class="hint" style="margin-top:3px">🏬 ${esc(x.distribuidor || '')}${todos ? ' · 🏆 Más barato' : ''}</div>
-      <div class="hint" style="margin-top:2px">📅 ${x.fecha_publicacion ? fmtFechaCorta(x.fecha_publicacion) : (x.actualizado ? fmtFechaCorta(x.actualizado) : 'Fecha no indicada')}</div>
-      ${ofertas.length ? `<div class="hint" style="margin-top:2px">También: ${otras}</div>` : ''}
-      <details class="sm-mas"><summary>Ver información</summary><div class="aviso">${esc(x.descripcion || 'Sin descripción')}</div><div class="hint">Publicado: ${x.fecha_publicacion ? fmtFechaCorta(x.fecha_publicacion) : (x.actualizado ? fmtFechaCorta(x.actualizado) : '—')} · ${esc(x.distribuidor || '')}</div></details>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px">
-        <div style="background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px"><small class="hint">Costo</small><b style="display:block;font-size:12.5px">${money(x.costo_crc)}</b></div>
-        <div style="background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px"><small class="hint">Tu venta</small><b style="display:block;font-size:12.5px;color:var(--gold2)">${money(x.precio_venta_crc)}</b></div>
-        <div style="background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px"><small class="hint">A 2 pagos</small><b style="display:block;font-size:12.5px">${money(x.precio_pagos_crc)}</b></div>
-      </div>
-      <div class="fila" style="gap:6px;flex-wrap:wrap">
-        <button class="btn ghost sm" data-sm-copiar="${esc(String(x.id))}">📋 Copiar ficha</button>
-        <button class="btn sm" data-sm-wa="${esc(String(x.id))}">📲 Enviar por WhatsApp</button>
+    return `<div class="prod prod-foto" data-sm-id="${esc(String(x.id))}">
+      <div class="foto"><img src="./icons/icon-192-v2.png" alt="" class="logo-fallback"></div>
+      <div class="info">
+        <div class="nom">${esc(x.nombre)}</div>
+        <div class="mar">${esc(x.marca||'')}${x.ml ? ' · ' + esc(x.ml) + ' ml' : ''}</div>
+        <div class="fila">
+          <span class="precio">${money(x.precio_venta_crc)}</span>
+          <span class="pagos">2 pagos ${money(x.precio_pagos_crc)}</span>
+        </div>
+        <div class="fila" style="margin-top:3px">
+          <span style="font-size:12px;color:var(--blue)">💵 Costo ${money(x.costo_crc)}</span>
+          <span style="font-size:12px;color:var(--green)">Margen ${costoPct}%</span>
+        </div>
+        <div class="fila" style="margin-top:6px;gap:6px;flex-wrap:wrap">
+          <span class="stock cero">📷 Sin Canva</span>
+          <span class="tag">${esc(x.categoria||'—')}</span>
+          ${!x.descripcion ? `<span class="tag" style="color:var(--gold2)">📝 sin texto</span>` : ''}
+          <span class="tag">🏬 ${esc(x.distribuidor || '')}</span>
+          ${todos ? `<span class="tag" style="color:var(--green)">🏆 Más barato</span>` : ''}
+        </div>
+        ${ofertas.length ? `<div class="hint" style="margin-top:4px">También: ${otras}</div>` : ''}
+        <div class="fila" style="gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn ghost sm" data-sm-copiar="${esc(String(x.id))}">📋 Copiar ficha</button>
+          <button class="btn sm" data-sm-wa="${esc(String(x.id))}">📲 Enviar por WhatsApp</button>
+        </div>
       </div>
     </div>`;
   }).join('') : `<div class="card"><div class="hint">No hay productos que coincidan con la búsqueda.</div></div>`);
