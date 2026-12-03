@@ -44,7 +44,7 @@
     l.push("");
     if (p.descripcion) l.push(String(p.descripcion).trim());
     l.push("");
-    l.push(`📦 Presentación: ${p.ml || "?"} ML`);
+    if (p.ml) l.push(`📦 Presentación: ${p.ml} ML`);
     if (contado) l.push(`💸 Precio: ${money(contado)}`);
     if (pagos) l.push(`💳 A 2 pagos: ${money(pagos)}`);
     if (o.envios) l.push(`🚚 Envíos: ${o.envios}`);
