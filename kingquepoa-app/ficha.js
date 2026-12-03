@@ -74,11 +74,26 @@
     ctx.closePath();
   }
 
-  // Imagen: foto arriba (si hay), nombre, género, tamaño, precio y "A pagos", descripción.
-  // opciones.bmp = ImageBitmap de la foto o null (sin foto: la ficha empieza arriba).
+  // Logo de King Quepoa (arriba, centrado). Se carga una sola vez.
+  let LOGO_PROM = null;
+  function cargarLogo(){
+    if (!LOGO_PROM){
+      LOGO_PROM = new Promise(res => {
+        const img = new Image();
+        img.onload = () => res(img);
+        img.onerror = () => res(null);
+        img.src = "logo.png";
+      });
+    }
+    return LOGO_PROM;
+  }
+
+  // Imagen: logo arriba, foto (si hay), nombre, género, tamaño, precio y "A pagos", descripción.
+  // opciones.bmp = ImageBitmap de la foto o null (sin foto: la ficha empieza con el logo).
   async function imagen(p, opciones){
     const o = opciones || {};
     const bmp = o.bmp || null;
+    const logo = (o.logo === false) ? null : await cargarLogo();
     const { contado, pagos } = precios(p, o.recargo);
     const W = 1080, M = 60, maxLado = 980;
     const esc = bmp ? Math.min(maxLado / bmp.width, maxLado / bmp.height, 1) : 1;
@@ -107,6 +122,7 @@
       }
     }
 
+    const hLogo = logo ? 150 : 0;
     const hFoto = bmp ? ih + 34 : 0;
     const hNombre = lNombre.length * 60;
     const hGen = genImg ? 48 : 0;
@@ -114,14 +130,20 @@
     const hPrecio = 92, hPagos = 52;
     const DESC_LH = 42, DESC_GAP = 16;
     const hDesc = lDesc.length ? 30 + lDesc.reduce((s, ln) => s + (ln ? DESC_LH : DESC_GAP), 0) : 0;
-    const H = M + hFoto + hNombre + hGen + hMl + 24 + hPrecio + hPagos + hDesc + M;
+    const H = M + hLogo + hFoto + hNombre + hGen + hMl + 24 + hPrecio + hPagos + hDesc + M;
 
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
-    if (bmp) ctx.drawImage(bmp, (W - iw) / 2, M, iw, ih);
+    let y = M;
+    if (logo){
+      const lh = 104, lw = Math.round(logo.width * (lh / logo.height));
+      ctx.drawImage(logo, Math.round((W - lw) / 2), y, lw, lh);
+      y += hLogo;
+    }
+    if (bmp) ctx.drawImage(bmp, (W - iw) / 2, y, iw, ih);
 
-    let y = M + hFoto;
+    y += hFoto;
     ctx.textBaseline = "top";
     ctx.fillStyle = "#171a21"; ctx.font = "bold 50px " + FUENTE;
     for (const ln of lNombre){ ctx.fillText(ln, M, y); y += 60; }
