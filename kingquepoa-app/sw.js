@@ -1,8 +1,8 @@
-/* King Quepoa Â· app del celular
+﻿/* King Quepoa Ã‚Â· app del celular
    Guarda la app para que abra sin internet.
    Los datos del inventario los maneja la propia app (localStorage). */
 
-const CACHE = 'kq-app-v88';
+const CACHE = 'kq-app-v89';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -30,7 +30,7 @@ self.addEventListener('activate', (e) => {
       return Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
         .then(() => self.clients.claim())
         .then(() => {
-          // Si había una versión anterior, recargamos las pestañas abiertas
+          // Si habÃ­a una versiÃ³n anterior, recargamos las pestaÃ±as abiertas
           // para que muestren la app nueva sin que el usuario tenga que hacer nada.
           if (eraActualizacion) {
             return self.clients.matchAll({ type: 'window' }).then(clientes => {
@@ -45,7 +45,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
 
-  // Google (catÃ¡logo y movimientos) siempre va a la red.
+  // Google (catÃƒÂ¡logo y movimientos) siempre va a la red.
   if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) return;
   if (e.request.method !== 'GET') return;
 
