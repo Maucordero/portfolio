@@ -318,7 +318,7 @@
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.50.0';
+const VERSION = '1.50.1';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
 const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1' };
@@ -741,7 +741,36 @@ function pintarLista(){
     </div>`;
   }).join('');
 
+  // El buscador de Stock también encuentra lo que está en Canva (sin foto profesional).
+  const qCanva = norm(filtro.q);
+  const enCanva = qCanva && qCanva.length >= 2
+    ? (Array.isArray(sinmini.items) ? sinmini.items : [])
+        .filter(x => !invDeSinMini(x) && (norm(x.nombre).includes(qCanva) || norm(x.marca).includes(qCanva)))
+        .slice(0, 12)
+    : [];
+  if(enCanva.length){
+    cont.insertAdjacentHTML('beforeend', `<div class="hint" style="margin:18px 4px 6px;color:var(--gold2)">🧾 En Canva (todavía sin foto profesional) · ${enCanva.length}</div>
+      ${enCanva.map(x => `<div class="prod" data-canva-id="${esc(String(x.id))}">
+        <div class="info" style="padding:10px 12px">
+          <div class="nom">${esc(x.nombre)}</div>
+          <div class="mar">${esc(x.marca || '')} · 🏬 ${esc(x.distribuidor || '')}</div>
+          <div class="fila">
+            <span class="precio">${money(x.precio_venta_crc)}</span>
+            <span class="pagos">2 pagos ${money(x.precio_pagos_crc)}</span>
+          </div>
+          <div class="fila" style="margin-top:4px"><span class="tag" style="color:var(--gold2)">📷 Sin Canva</span></div>
+        </div>
+      </div>`).join('')}`);
+    cont.querySelectorAll('[data-canva-id]').forEach(el => {
+      el.onclick = () => {
+        const x = (sinmini.items || []).find(z => String(z.id) === String(el.dataset.canvaId));
+        if(x) abrirCanvaDetalle(x);
+      };
+    });
+  }
+
   cont.querySelectorAll('.prod').forEach(el => {
+    if(el.dataset.canvaId) return;
     el.addEventListener('click', () => {
       const p = datos.inventario.find(x => String(x.id) === String(el.dataset.id));
       if(p) abrirProducto(p);
@@ -2497,7 +2526,55 @@ async function fichaSinMiniaturaCel(x){
   return await FichaKQ.imagen(x, { bmp, recargo: (datos.config || {}).recargo_pagos });
 }
 
-// Tocar la foto del catálogo la muestra en grande (para leer ml o mostrarla).
+// Ficha de un perfume de Canva en el celular, con el mismo estilo que el inventario.
+function abrirCanvaDetalle(x){
+  if(!x) return;
+  const ft = fotoUrl(x);
+  const costo = num(x.costo_crc);
+  const venta = num(x.precio_venta_crc);
+  const margen = costo > 0 ? Math.round((venta / costo - 1) * 1000) / 10 : 0;
+  const wrap = $('#hoja-wrap');
+  wrap.innerHTML = `<div class="hoja-fondo"><div class="hoja">
+    <div class="agarre"></div>
+    <h2 style="font-size:17px">${esc(x.nombre)}</h2>
+    <div class="sub">${esc(x.marca || '')}${x.ml ? ' · ' + esc(x.ml) + ' ml' : ''} · 🏬 ${esc(x.distribuidor || '')}</div>
+    ${ft ? `<div id="cd-foto" style="margin:10px 0;cursor:zoom-in"><img src="${esc(ft)}" alt="" style="width:100%;border-radius:12px;border:1px solid var(--line)"></div>` : ''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
+      <div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">Contado</small><b style="display:block;font-size:15px;color:var(--gold2)">${money(venta)}</b></div>
+      <div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">A 2 pagos</small><b style="display:block;font-size:15px">${money(x.precio_pagos_crc)}</b></div>
+      ${esDueno() ? `<div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">Costo</small><b style="display:block;font-size:14px;color:var(--blue)">${money(costo)}</b></div>
+      <div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">Margen</small><b style="display:block;font-size:14px;color:var(--green)">${margen}%</b></div>` : ''}
+    </div>
+    ${x.descripcion ? `<div class="aviso" style="margin-bottom:8px">${esc(x.descripcion)}</div>` : `<div class="hint" style="margin-bottom:8px">Todavía no tiene descripción: se completa al pasarlo al Stock.</div>`}
+    <div style="display:grid;gap:8px">
+      <button class="btn" id="cd-info">📲 Enviar info por WhatsApp</button>
+      <button class="btn ghost" id="cd-copiar">📋 Copiar ficha</button>
+      ${ft ? `<button class="btn ghost" id="cd-ver">🔍 Ver la foto en grande</button>` : ''}
+      <button class="btn ghost" id="cd-cerrar2">Cerrar</button>
+    </div>
+  </div></div>`;
+  registrarCapa(() => { wrap.innerHTML = ''; });
+  const cerrar = () => cerrarCapa();
+  $('#cd-cerrar2').onclick = cerrar;
+  $('.hoja-fondo').addEventListener('click', e => { if(e.target.classList.contains('hoja-fondo')) cerrar(); });
+  if(ft){
+    $('#cd-foto').onclick = () => abrirFotoCanva(x);
+    $('#cd-ver').onclick = () => abrirFotoCanva(x);
+  }
+  $('#cd-copiar').onclick = () => copiar(textoFichaSinMiniCel(x), '📋 Ficha completa copiada');
+  $('#cd-info').onclick = async () => {
+    const texto = textoFichaSinMiniCel(x);
+    try {
+      toast('🧾 Armando la ficha…');
+      const blob = await fichaSinMiniaturaCel(x);
+      await entregarImagen(blob, '🧾 Ficha copiada — pegala en el chat', texto);
+      setTimeout(() => abrirWhatsApp(texto, ''), 700);
+    } catch(e) {
+      await copiar(texto, '📋 Copié el texto: pegala en WhatsApp');
+      abrirWhatsApp(texto, '');
+    }
+  };
+}
 function abrirFotoCanva(x){
   if(!x) return;
   const ft = fotoUrl(x);
@@ -2741,6 +2818,14 @@ function pintarListaSinMini(){
     el.onclick = () => {
       const x = (sinmini.items || []).find(z => String(z.id) === el.dataset.smFoto);
       if(x) abrirFotoCanva(x);
+    };
+  });
+  // Tocar la tarjeta abre la ficha, igual que en el inventario.
+  cont.querySelectorAll('[data-sm-id]').forEach(el => {
+    el.onclick = ev => {
+      if(ev.target.closest('button') || ev.target.closest('[data-sm-foto]')) return;
+      const x = (sinmini.items || []).find(z => String(z.id) === String(el.dataset.smId));
+      if(x) abrirCanvaDetalle(x);
     };
   });
   cont.querySelectorAll('[data-sm-copiar]').forEach(b => {
