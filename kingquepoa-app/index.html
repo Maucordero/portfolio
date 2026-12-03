@@ -1,10 +1,10 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1014">
-<meta name="description" content="King Quepoa Â· inventario y mensajes de la perfumerÃ­a">
+<meta name="description" content="King Quepoa · inventario y mensajes de la perfumería">
 <title>King Quepoa</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192-v2.png">
@@ -61,7 +61,7 @@
   .buscador span{position:absolute;left:13px;top:11px;color:var(--muted);font-size:16px}
 
   /* Buscador fijo en Stock: al escrollear queda pegado debajo del encabezado,
-     asÃ­ se puede escribir el perfume sin volver hasta arriba. */
+     así se puede escribir el perfume sin volver hasta arriba. */
   .stock-filtros{
     position:sticky;z-index:15;top:var(--alto-header, 58px);
     margin:0 -14px 6px;padding:8px 14px 0;
@@ -79,7 +79,7 @@
   }
   .chip.on{background:rgba(201,162,75,.14);border-color:rgba(201,162,75,.5);color:var(--gold2)}
 
-  /* Links rÃ¡pidos: pÃ¡gina, WhatsApp y catÃ¡logo (se copian con un toque) */
+  /* Links rápidos: página, WhatsApp y catálogo (se copian con un toque) */
   .links-app{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
   .links-app button{
     display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;
@@ -122,7 +122,7 @@
     font-size:11px;padding:3px 8px;border-radius:999px;
     background:var(--panel2);border:1px solid var(--line);color:var(--muted)
   }
-  /* Cotizar: nÃºmeros grandes y detalle del plan (no guarda nada) */
+  /* Cotizar: números grandes y detalle del plan (no guarda nada) */
   .cot-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
   .cot-kpis>div{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 9px;min-width:0}
   .cot-kpis small{display:block;font-size:10.5px;color:var(--muted);margin-bottom:2px}
@@ -145,8 +145,8 @@
   .sm-mas{margin-top:6px}
   .sm-mas summary{cursor:pointer;color:var(--gold2);font-size:11.5px;font-weight:600;list-style:none}
   .sm-mas summary::-webkit-details-marker{display:none}
-  .sm-mas summary:before{content:"â–¸ ";font-size:11px}
-  .sm-mas[open] summary:before{content:"â–¾ "}
+  .sm-mas summary:before{content:"▸ ";font-size:11px}
+  .sm-mas[open] summary:before{content:"▾ "}
   .sm-mas .aviso{margin-top:6px;white-space:pre-wrap}
   .vacio{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
   .vacio .em{font-size:34px;display:block;margin-bottom:8px}
@@ -170,7 +170,7 @@
   .seg button{background:none;border:0;color:var(--muted);padding:10px 4px;border-radius:9px;font-size:13.5px}
   .seg button.on{background:rgba(201,162,75,.15);color:var(--gold2);font-weight:600}
 
-  /* Mis nÃºmeros: chips y dona */
+  /* Mis números: chips y dona */
   .chips-num{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .chips-num span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:11px;color:var(--muted)}
   .chips-num b{color:var(--text);font-variant-numeric:tabular-nums}
@@ -288,21 +288,21 @@
   <img src="./icons/icon-192-v2.png" alt="">
   <div class="t">
     <b>King Quepoa</b>
-    <small id="estado"><span class="punto"></span>cargandoâ€¦</small>
+    <small id="estado"><span class="punto"></span>cargando…</small>
   </div>
-  <button class="icono" id="btn-sync" title="Actualizar">âŸ³</button>
+  <button class="icono" id="btn-sync" title="Actualizar">⟳</button>
 </header>
 
 <main id="app"></main>
 
 <nav>
-  <button data-v="stock" class="activo"><i>ðŸ§´</i><span>Stock</span></button>
-  <button data-v="vender" class="oculto"><i>ðŸ›’</i><span>Vender</span></button>
-  <button data-v="cobros" class="oculto"><i>ðŸ’°</i><span>Cobros</span></button>
-  <button data-v="numeros" class="oculto"><i>ðŸ“Š</i><span>NÃºmeros</span></button>
-  <button data-v="cotizar" class="oculto"><i>ðŸ§®</i><span>Cotizar</span></button>
-  <button data-v="sinmini" class="oculto"><i>ðŸ§¾</i><span>Canva</span></button>
-  <button data-v="ajustes" class="oculto"><i>âš™ï¸</i><span>Ajustes</span></button>
+  <button data-v="stock" class="activo"><i>🧴</i><span>Stock</span></button>
+  <button data-v="vender" class="oculto"><i>🛒</i><span>Vender</span></button>
+  <button data-v="cobros" class="oculto"><i>💰</i><span>Cobros</span></button>
+  <button data-v="numeros" class="oculto"><i>📊</i><span>Números</span></button>
+  <button data-v="cotizar" class="oculto"><i>🧮</i><span>Cotizar</span></button>
+  <button data-v="sinmini" class="oculto"><i>🧾</i><span>Canva</span></button>
+  <button data-v="ajustes" class="oculto"><i>⚙️</i><span>Ajustes</span></button>
 </nav>
 
 <div id="hoja-wrap"></div>
@@ -312,19 +312,19 @@
 <script src="ficha.js"></script>
 <script>
 /* ============================================================
-   King Quepoa Â· app del celular
-   Lee el catÃ¡logo de Google (pÃºblico) y manda movimientos con
+   King Quepoa · app del celular
+   Lee el catálogo de Google (público) y manda movimientos con
    la clave privada que se pega una sola vez en Ajustes.
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.50.2';
+const VERSION = '1.50.3';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
 const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1' };
 // Clave vieja de la lista "Para comprar" de Cotizar (se borra sola al abrir).
 const LS_POR_COMPRAR_VIEJO = 'kq_por_comprar_v1';
-// Borrador de la cotizaciÃ³n en curso (solo el texto; la foto NUNCA se guarda).
+// Borrador de la cotización en curso (solo el texto; la foto NUNCA se guarda).
 const SS_COT_BORRADOR = 'kq_cot_borrador_v1';
 
 let datos = { inventario:[], config:{}, guardado:null };
@@ -335,7 +335,7 @@ let nums = null, numsError = '', numsFiltro = 'todas', cargandoNums = false;
 let costos = null, costosError = '', cargandoCostos = false;
 let sinmini = leerLS(LS.sinmini, null) || { items:[], guardado:null };
 let sinminiError = '', cargandoSinMini = false, sinminiFiltro = '', sinminiDist = 'todos', sinminiIntentado = false;
-let cotEstado = null;   // cotizaciÃ³n en pantalla (no se guarda en ningÃºn lado)
+let cotEstado = null;   // cotización en pantalla (no se guarda en ningún lado)
 let vista = 'stock';
 let filtro = { q:'', cat:'Todos', soloStock:false };
 let notas = [];
@@ -349,7 +349,7 @@ const esc = s => String(s == null ? '' : s)
 const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
 function money(n){
   const v = Math.round(num(n));
-  return 'â‚¡' + v.toLocaleString('de-DE');
+  return '₡' + v.toLocaleString('de-DE');
 }
 function usd(n){
   const v = num(n);
@@ -376,7 +376,7 @@ function primaDe(p){
   if(directo > 0) return directo;
   const m = primasMapa()[p && p.id];
   if(m != null) return num(m);
-  // Compatibilidad con catÃ¡logos viejos que todavÃ­a traen el porcentaje.
+  // Compatibilidad con catálogos viejos que todavía traen el porcentaje.
   const pct = num((datos.config || {}).prima_sugerida);
   return pct > 0 ? mil(num(p.precio_crc) * pct / 100) : 0;
 }
@@ -404,7 +404,7 @@ function margenDe(p, costo){
   return { ganancia: ganancia, margen: margen };
 }
 
-// Sin token = visitante: solo catÃ¡logo y precios.
+// Sin token = visitante: solo catálogo y precios.
 function esDueno(){ return !!token(); }
 
 function fotoUrl(p){
@@ -414,7 +414,7 @@ function fotoUrl(p){
   return FOTOS + f.split('/').map(encodeURIComponent).join('/');
 }
 
-// VersiÃ³n GRANDE de la foto (para la imagen que se manda por WhatsApp).
+// Versión GRANDE de la foto (para la imagen que se manda por WhatsApp).
 function fotoGrandeUrl(p){
   const f = String((p && p.foto) || '');
   if(!f) return '';
@@ -423,23 +423,23 @@ function fotoGrandeUrl(p){
 }
 
 function emojiFamilia(f){  const s = norm(f);
-  if(/citric|hesperid|limon|naranja/.test(s)) return 'ðŸ‹';
-  if(/frut/.test(s)) return 'ðŸ“';
-  if(/floral/.test(s)) return 'ðŸŒ¸';
-  if(/dulce|gourmand|vainilla|caramelo/.test(s)) return 'ðŸ¯';
-  if(/ambar|oriental/.test(s)) return 'ðŸ”¥';
-  if(/especiad/.test(s)) return 'ðŸŒ¶ï¸';
-  if(/amaderad|madera|woods/.test(s)) return 'ðŸªµ';
-  if(/acuatic|marin/.test(s)) return 'ðŸ’§';
-  if(/aromatic|fouger/.test(s)) return 'ðŸŒ¿';
-  if(/cuero|leather/.test(s)) return 'ðŸ§¥';
-  return 'ðŸ§´';
+  if(/citric|hesperid|limon|naranja/.test(s)) return '🍋';
+  if(/frut/.test(s)) return '🍓';
+  if(/floral/.test(s)) return '🌸';
+  if(/dulce|gourmand|vainilla|caramelo/.test(s)) return '🍯';
+  if(/ambar|oriental/.test(s)) return '🔥';
+  if(/especiad/.test(s)) return '🌶️';
+  if(/amaderad|madera|woods/.test(s)) return '🪵';
+  if(/acuatic|marin/.test(s)) return '💧';
+  if(/aromatic|fouger/.test(s)) return '🌿';
+  if(/cuero|leather/.test(s)) return '🧥';
+  return '🧴';
 }
 function genero(cat){
   const c = String(cat||'');
-  if(c === 'Hombre') return 'ðŸ‘¨ Fragancia de hombre';
-  if(c === 'Mujer')  return 'ðŸ‘© Fragancia de mujer';
-  if(c === 'Unisex') return 'âš¥ Perfume unisex';
+  if(c === 'Hombre') return '👨 Fragancia de hombre';
+  if(c === 'Mujer')  return '👩 Fragancia de mujer';
+  if(c === 'Unisex') return '⚥ Perfume unisex';
   return '';
 }
 function hace(ts){
@@ -447,7 +447,7 @@ function hace(ts){
   const d = new Date(ts);
   if(isNaN(d)) return 'sin datos';
   const min = Math.floor((Date.now() - d.getTime())/60000);
-  if(min < 1) return 'reciÃ©n';
+  if(min < 1) return 'recién';
   if(min < 60) return 'hace ' + min + ' min';
   const h = Math.floor(min/60);
   if(h < 24) return 'hace ' + h + ' h';
@@ -483,7 +483,7 @@ function guardarAbonosOn(v){
   try { localStorage.setItem(LS.abonos, v ? '1' : '0'); } catch(e){}
 }
 
-/* ---------------- roles: dueÃ±o vs visitante ---------------- */
+/* ---------------- roles: dueño vs visitante ---------------- */
 function aplicarRol(){
   const dueno = esDueno();
   const privadas = ['vender','cobros','numeros','cotizar','sinmini','ajustes'];
@@ -498,15 +498,15 @@ function aplicarRol(){
   if(!dueno && privadas.indexOf(vista) !== -1) vista = 'stock';
 }
 
-// Acceso discreto para el dueÃ±o (visitantes no ven Cobros, Vender ni Ajustes).
+// Acceso discreto para el dueño (visitantes no ven Cobros, Vender ni Ajustes).
 function abrirAcceso(){
   const w = document.createElement('div');
   w.className = 'hoja-fondo';
   w.style.zIndex = 70;
   w.innerHTML = `<div class="hoja">
     <div class="agarre"></div>
-    <h2>Acceso del dueÃ±o</h2>
-    <div class="sub">PegÃ¡ la clave para ver cobros, ventas y ajustes. Queda guardada solo en este telÃ©fono.</div>
+    <h2>Acceso del dueño</h2>
+    <div class="sub">Pegá la clave para ver cobros, ventas y ajustes. Queda guardada solo en este teléfono.</div>
     <label class="f"><span>Clave</span><input id="ac-clave" type="password" placeholder="Clave" autocomplete="new-password"></label>
     <div class="acciones">
       <button class="btn" id="ac-ok">Entrar</button>
@@ -519,7 +519,7 @@ function abrirAcceso(){
   w.querySelector('#ac-cancel').onclick = cerrar;
   w.querySelector('#ac-ok').onclick = async () => {
     const t = w.querySelector('#ac-clave').value.trim();
-    if(!t) return toast('PegÃ¡ la clave', 'error');
+    if(!t) return toast('Pegá la clave', 'error');
     try {
       const r = await fetch(API + '?action=movimientos&token=' + encodeURIComponent(t) + '&limite=1&t=' + Date.now());
       const j = await r.json();
@@ -539,11 +539,11 @@ function abrirAcceso(){
 
 /* ---------------- datos ---------------- */
 async function sincronizar(silencioso){
-  if(!silencioso) $('#estado').innerHTML = '<span class="punto"></span>actualizandoâ€¦';
+  if(!silencioso) $('#estado').innerHTML = '<span class="punto"></span>actualizando…';
   try {
     const r = await fetch(API + '?action=catalogo&t=' + Date.now(), { cache:'no-store' });
     const j = await r.json();
-    if(!j || !j.ok) throw new Error((j && j.error) || 'Respuesta invÃ¡lida');
+    if(!j || !j.ok) throw new Error((j && j.error) || 'Respuesta inválida');
     datos = {
       inventario: Array.isArray(j.inventario) ? j.inventario : [],
       config: j.config || {},
@@ -556,7 +556,7 @@ async function sincronizar(silencioso){
     return true;
   } catch(e){
     pintarEstado(true);
-    if(!silencioso) toast('Sin conexiÃ³n Â· mostrando lo guardado', 'error');
+    if(!silencioso) toast('Sin conexión · mostrando lo guardado', 'error');
     return false;
   }
 }
@@ -565,10 +565,10 @@ function pintarEstado(offline){
   const el = $('#estado');
   if(!el) return;
   if(offline || !navigator.onLine){
-    el.innerHTML = '<span class="punto off"></span>sin conexiÃ³n Â· ' + (datos.guardado ? hace(datos.guardado) : 'sin datos');
+    el.innerHTML = '<span class="punto off"></span>sin conexión · ' + (datos.guardado ? hace(datos.guardado) : 'sin datos');
   } else {
     const n = datos.inventario.length;
-    el.innerHTML = '<span class="punto"></span>' + (n ? n + ' perfumes Â· ' + hace(datos.guardado) : 'actualizandoâ€¦');
+    el.innerHTML = '<span class="punto"></span>' + (n ? n + ' perfumes · ' + hace(datos.guardado) : 'actualizando…');
   }
 }
 
@@ -580,8 +580,8 @@ function textoInfo(p){
 function textoCatalogo(){
   const cfg = datos.config || {};
   const con = datos.inventario.filter(p => stockLocalDe(p) > 0);
-  const grupos = [['Hombre','ðŸ‘¨ HOMBRE'],['Mujer','ðŸ‘© MUJER'],['Unisex','âš¥ UNISEX'],['','SIN CATEGORÃA']];
-  let t = 'ðŸ§´ CATÃLOGO DE PERFUMES\nâœ… Disponibilidad inmediata\n';
+  const grupos = [['Hombre','👨 HOMBRE'],['Mujer','👩 MUJER'],['Unisex','⚥ UNISEX'],['','SIN CATEGORÍA']];
+  let t = '🧴 CATÁLOGO DE PERFUMES\n✅ Disponibilidad inmediata\n';
   for(const [cat, titulo] of grupos){
     const lista = con.filter(p => String(p.categoria||'') === cat);
     if(!lista.length) continue;
@@ -590,10 +590,10 @@ function textoCatalogo(){
       const em = emojiFamilia(p.familia);
       const pre = num(p.precio_crc);
       const pag = num(p.precio_pagos_crc) || mil(pre * (1 + num(cfg.recargo_pagos)/100));
-      t += em + ' ' + p.nombre + ' â€” Contado: ' + money(pre) + ' Â· A 2 pagos: ' + money(pag) + '\n';
+      t += em + ' ' + p.nombre + ' — Contado: ' + money(pre) + ' · A 2 pagos: ' + money(pag) + '\n';
     }
   }
-  t += '\nðŸ›’ Traemos cualquier perfume que quieras, en 7 dÃ­as o menos.';
+  t += '\n🛒 Traemos cualquier perfume que quieras, en 7 días o menos.';
   return t;
 }
 
@@ -644,12 +644,12 @@ function render(){
 function pintarStock(app){
   app.innerHTML = `
     <div class="links-app" id="links-app">
-      <button data-link="pagina" title="Copiar el link de la pÃ¡gina web"><span class="em">ðŸŒ</span><span>PÃ¡gina</span><small>copiar</small></button>
-      <button data-link="whatsapp" title="Copiar el link de WhatsApp"><span class="em">ðŸ’¬</span><span>WhatsApp</span><small>copiar</small></button>
-      <button data-link="catalogo" title="Copiar el link del catÃ¡logo"><span class="em">ðŸ“²</span><span>CatÃ¡logo</span><small>copiar</small></button>
+      <button data-link="pagina" title="Copiar el link de la página web"><span class="em">🌐</span><span>Página</span><small>copiar</small></button>
+      <button data-link="whatsapp" title="Copiar el link de WhatsApp"><span class="em">💬</span><span>WhatsApp</span><small>copiar</small></button>
+      <button data-link="catalogo" title="Copiar el link del catálogo"><span class="em">📲</span><span>Catálogo</span><small>copiar</small></button>
     </div>
     <div class="stock-filtros" id="stock-filtros">
-      <div class="buscador"><span>ðŸ”</span><input id="q" placeholder="Buscar perfume o marcaâ€¦" value="${esc(filtro.q)}" autocomplete="off"></div>
+      <div class="buscador"><span>🔍</span><input id="q" placeholder="Buscar perfume o marca…" value="${esc(filtro.q)}" autocomplete="off"></div>
       <div class="chips" id="chips">
         ${['Todos','Hombre','Mujer','Unisex'].map(c => `<button class="chip ${filtro.cat===c?'on':''}" data-cat="${c}">${c}</button>`).join('')}
         <button class="chip ${filtro.soloStock?'on':''}" data-stock="1">En stock</button>
@@ -663,7 +663,7 @@ function pintarStock(app){
       const url = b.dataset.link === 'pagina' ? cfg.pagina_web
         : b.dataset.link === 'whatsapp' ? cfg.whatsapp
         : cfg.catalogo_wa;
-      if(!url) return toast('Ese link no estÃ¡ configurado en la PC', 'error');
+      if(!url) return toast('Ese link no está configurado en la PC', 'error');
       copiar(url, 'Link copiado');
     };
   });
@@ -678,13 +678,13 @@ function pintarStock(app){
   pintarLista();
   const pieCat = document.createElement('div');
   pieCat.style.cssText = 'text-align:center;margin:18px 0 8px';
-  pieCat.innerHTML = '<button class="btn ghost sm" id="btn-catalogo-stock">ðŸ“‹ Ver catÃ¡logo</button>';
+  pieCat.innerHTML = '<button class="btn ghost sm" id="btn-catalogo-stock">📋 Ver catálogo</button>';
   app.appendChild(pieCat);
   pieCat.querySelector('#btn-catalogo-stock').onclick = () => cambiarVista('catalogo');
   if(!esDueno()){
     const pie = document.createElement('div');
     pie.style.cssText = 'text-align:center;margin:30px 0 14px';
-    pie.innerHTML = '<button class="btn ghost sm" id="btn-acceso">ðŸ”‘ Acceso</button>';
+    pie.innerHTML = '<button class="btn ghost sm" id="btn-acceso">🔑 Acceso</button>';
     app.appendChild(pie);
     pie.querySelector('#btn-acceso').onclick = abrirAcceso;
   }
@@ -704,15 +704,26 @@ function pintarLista(){
   const cont = $('#lista');
   if(!cont) return;
   if(!datos.inventario.length){
-    cont.innerHTML = `<div class="vacio"><span class="em">ðŸ“­</span>No hay datos todavÃ­a.<br>AbrÃ­ <b>Ajustes â†’ Actualizar</b>.</div>`;
+    cont.innerHTML = `<div class="vacio"><span class="em">📭</span>No hay datos todavía.<br>Abrí <b>Ajustes → Actualizar</b>.</div>`;
     return;
   }
   const lista = listaFiltrada();
-  if(!lista.length){
-    cont.innerHTML = `<div class="vacio"><span class="em">ðŸ”</span>No encontrÃ© ese perfume.</div>`;
+  // El buscador de Stock también encuentra lo que está en Canva (sin foto profesional).
+  const qCanva = norm(filtro.q);
+  if(qCanva.length >= 2 && !(sinmini.items || []).length && token() && !cargandoSinMini && !sinminiIntentado){
+    sinminiIntentado = true;
+    cargarSinMini(false, () => { if(vista === 'stock') pintarLista(); });
+  }
+  const enCanva = qCanva.length >= 2
+    ? (Array.isArray(sinmini.items) ? sinmini.items : [])
+        .filter(x => !invDeSinMini(x) && (norm(x.nombre).includes(qCanva) || norm(x.marca).includes(qCanva)))
+        .slice(0, 12)
+    : [];
+  if(!lista.length && !enCanva.length){
+    cont.innerHTML = `<div class="vacio"><span class="em">🔍</span>No encontré ese perfume.</div>`;
     return;
   }
-  cont.innerHTML = lista.map(p => {
+  cont.innerHTML = lista.length ? lista.map(p => {
     const st = stockLocalDe(p);
     const foto = fotoUrl(p);
     const prima = primaDe(p);
@@ -722,47 +733,36 @@ function pintarLista(){
       <div class="foto">${foto ? `<img src="${esc(foto)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='./icons/icon-192-v2.png';this.classList.add('logo-fallback')">` : `<img src="./icons/icon-192-v2.png" alt="" class="logo-fallback">`}</div>
       <div class="info">
         <div class="nom">${esc(p.nombre)}</div>
-        <div class="mar">${esc(p.marca||'')}${p.ml ? ' Â· ' + esc(p.ml) + ' ml' : ''}</div>
+        <div class="mar">${esc(p.marca||'')}${p.ml ? ' · ' + esc(p.ml) + ' ml' : ''}</div>
         <div class="fila">
           <span class="precio">${money(p.precio_crc)}</span>
           <span class="pagos">2 pagos ${money(p.precio_pagos_crc)}</span>
         </div>
         ${prima ? `<div class="fila" style="margin-top:3px"><span class="abono">Prima: ${money(prima)}</span></div>` : ''}
         ${costo ? `<div class="fila" style="margin-top:3px">
-          <span style="font-size:12px;color:var(--blue)">ðŸ’µ Costo ${usd(costo.costo_usd)} Â· ${money(costo.costo_crc)}</span>
+          <span style="font-size:12px;color:var(--blue)">💵 Costo ${usd(costo.costo_usd)} · ${money(costo.costo_crc)}</span>
           <span style="font-size:12px;color:${mg.ganancia >= 0 ? 'var(--green)' : 'var(--red)'}">Margen ${mg.margen.toFixed(1)}%</span>
         </div>` : ''}
         <div class="fila" style="margin-top:6px">
           <span class="stock ${st<=0?'cero':''}">${st>0 ? st + ' en stock' : 'Agotado'}</span>
-          <span class="tag">${esc(p.categoria||'â€”')}</span>
-          ${(costo && costo.distribuidor_tel) ? `<span class="tag" data-dist="${esc(p.id)}" title="Pedirle a ${esc(costo.distribuidor||'el distribuidor')}" style="${st<=0 ? 'color:var(--red);border-color:rgba(240,87,93,.35)' : ''}">ðŸ“ž ${st<=0 ? 'Pedir' : 'Distribuidor'}</span>` : ''}
+          <span class="tag">${esc(p.categoria||'—')}</span>
+          ${(costo && costo.distribuidor_tel) ? `<span class="tag" data-dist="${esc(p.id)}" title="Pedirle a ${esc(costo.distribuidor||'el distribuidor')}" style="${st<=0 ? 'color:var(--red);border-color:rgba(240,87,93,.35)' : ''}">📞 ${st<=0 ? 'Pedir' : 'Distribuidor'}</span>` : ''}
         </div>
       </div>
     </div>`;
-  }).join('');
+  }).join('') : '';
 
-  // El buscador de Stock tambiÃ©n encuentra lo que estÃ¡ en Canva (sin foto profesional).
-  const qCanva = norm(filtro.q);
-  if(qCanva.length >= 2 && !(sinmini.items || []).length && token() && !cargandoSinMini && !sinminiIntentado){
-    sinminiIntentado = true;
-    cargarSinMini(false, () => { if(vista === 'stock') pintarLista(); });
-  }
-  const enCanva = qCanva && qCanva.length >= 2
-    ? (Array.isArray(sinmini.items) ? sinmini.items : [])
-        .filter(x => !invDeSinMini(x) && (norm(x.nombre).includes(qCanva) || norm(x.marca).includes(qCanva)))
-        .slice(0, 12)
-    : [];
   if(enCanva.length){
-    cont.insertAdjacentHTML('beforeend', `<div class="hint" style="margin:18px 4px 6px;color:var(--gold2)">ðŸ§¾ En Canva (todavÃ­a sin foto profesional) Â· ${enCanva.length}</div>
+    cont.insertAdjacentHTML('beforeend', `<div class="hint" style="margin:18px 4px 6px;color:var(--gold2)">🧾 En Canva (todavía sin foto profesional) · ${enCanva.length}</div>
       ${enCanva.map(x => `<div class="prod" data-canva-id="${esc(String(x.id))}">
         <div class="info" style="padding:10px 12px">
           <div class="nom">${esc(x.nombre)}</div>
-          <div class="mar">${esc(x.marca || '')} Â· ðŸ¬ ${esc(x.distribuidor || '')}</div>
+          <div class="mar">${esc(x.marca || '')} · 🏬 ${esc(x.distribuidor || '')}</div>
           <div class="fila">
             <span class="precio">${money(x.precio_venta_crc)}</span>
             <span class="pagos">2 pagos ${money(x.precio_pagos_crc)}</span>
           </div>
-          <div class="fila" style="margin-top:4px"><span class="tag" style="color:var(--gold2)">ðŸ“· Sin Canva</span></div>
+          <div class="fila" style="margin-top:4px"><span class="tag" style="color:var(--gold2)">📷 Sin Canva</span></div>
         </div>
       </div>`).join('')}`);
     cont.querySelectorAll('[data-canva-id]').forEach(el => {
@@ -780,7 +780,7 @@ function pintarLista(){
       if(p) abrirProducto(p);
     });
   });
-  // El ðŸ“ž de la tarjeta: pide el perfume al distribuidor sin abrir la ficha.
+  // El 📞 de la tarjeta: pide el perfume al distribuidor sin abrir la ficha.
   cont.querySelectorAll('[data-dist]').forEach(el => {
     el.addEventListener('click', ev => {
       ev.stopPropagation();
@@ -790,7 +790,7 @@ function pintarLista(){
   });
 }
 
-/* ---------------- vender desde el telÃ©fono (solo dueÃ±o) ---------------- */
+/* ---------------- vender desde el teléfono (solo dueño) ---------------- */
 function isoFecha(y, m, d){
   const x = new Date(y, m, d, 12, 0, 0);
   return x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0');
@@ -817,8 +817,8 @@ function recargoDe(tipo){
   if(!n || tipo === 'pagos_sin_recargo' || tipo === 'un_pago_abono') return 0;
   const c = datos.config || {};
   const clave = 'recargo_p' + n;
-  // Si el catÃ¡logo del telÃ©fono estÃ¡ viejo y no trae el recargo, usa 15%
-  // (el valor normal). Si en la PC lo pusieron en 0, ese 0 sÃ­ se respeta.
+  // Si el catálogo del teléfono está viejo y no trae el recargo, usa 15%
+  // (el valor normal). Si en la PC lo pusieron en 0, ese 0 sí se respeta.
   if(c[clave] !== undefined && c[clave] !== null && c[clave] !== '') return num(c[clave]);
   if(n === 2 && c.recargo_pagos !== undefined && c.recargo_pagos !== null && c.recargo_pagos !== '') return num(c.recargo_pagos);
   return 15;
@@ -832,7 +832,7 @@ function ventasLocales(){
 }
 function guardarVentasLocales(v){ guardarLS(LS.ventas, v.slice(0, 40)); }
 
-// Stock que ve el dueÃ±o en el telÃ©fono: descuenta las ventas locales todavÃ­a pendientes de la PC.
+// Stock que ve el dueño en el teléfono: descuenta las ventas locales todavía pendientes de la PC.
 function stockLocalDe(p){
   if(!p) return 0;
   let n = Number(p.stock) || 0;
@@ -850,7 +850,7 @@ function stockLocalDe(p){
   return Math.max(0, n);
 }
 
-/* ---- Plan de una venta hecha en el telÃ©fono (factura y cobros sin esperar la PC) ---- */
+/* ---- Plan de una venta hecha en el teléfono (factura y cobros sin esperar la PC) ---- */
 function normalizarVentaLocal(v){
   if(!v) return v;
   if(v.abono == null && v.prima != null) v.abono = num(v.prima);
@@ -881,7 +881,7 @@ function planLocal(v){
   let saldo = Math.max(total - abono, 0);
 
   if(Array.isArray(v.cuotasEditadas) && v.cuotasEditadas.length){
-    // Plan editado a mano en el telÃ©fono: se respetan fechas y montos exactos.
+    // Plan editado a mano en el teléfono: se respetan fechas y montos exactos.
     cuotas = v.cuotasEditadas.map((c,i) => ({
       numero: i + 1,
       monto: num(c.monto),
@@ -950,7 +950,7 @@ function planLocal(v){
   };
 }
 
-/* ---------- Factura / proforma / aviso con el mismo diseÃ±o de la PC ---------- */
+/* ---------- Factura / proforma / aviso con el mismo diseño de la PC ---------- */
 function datosFacturaCel(v){
   v = normalizarVentaLocal(v);
   const total = Math.max(0, num(v.total != null ? v.total : v.monto));
@@ -1004,7 +1004,7 @@ function datosFacturaCel(v){
     }
   }
   // Abonos REALES recibidos (la PC los manda en COBROS.pagos): que se vean como filas pagadas.
-  // Si el cliente dio â‚¡5.000 despuÃ©s del abono inicial, tiene que aparecer en la factura.
+  // Si el cliente dio ₡5.000 después del abono inicial, tiene que aparecer en la factura.
   const pagosReales = (() => {
     let p = v.pagos;
     if(typeof p === 'string'){ try { p = JSON.parse(p); } catch(e){ p = []; } }
@@ -1024,7 +1024,7 @@ function datosFacturaCel(v){
       const i = pagosReales.findIndex((p, idx) => !usados.has(idx) && Math.abs(p.monto - f.monto) < 0.5);
       if(i >= 0){ f.vencimiento = pagosReales[i].fecha; usados.add(i); }
     }
-    // Pagos que todavÃ­a no estÃ¡n representados por una fila pagada â†’ filas extra.
+    // Pagos que todavía no están representados por una fila pagada → filas extra.
     const yaMostrado = filas.filter(f => f.pagada).reduce((s, f) => s + num(f.monto), 0);
     let acum = 0;
     const extras = [];
@@ -1079,20 +1079,20 @@ function textoDocumentoCel(v, tipo){
   const nombre = primerNombreDe(v.cliente || v.nombre || '');
   const perfumes = porPerfumesCel(v);
   const doc = tipo === 'proforma' ? 'la proforma' : 'tu factura';
-  let t = `Â¡Hola ${nombre}! ðŸ‘‹\nTe paso ${doc} ${perfumes}.\n`;
+  let t = `¡Hola ${nombre}! 👋\nTe paso ${doc} ${perfumes}.\n`;
   if(info.planN === 0){
-    t += `Al contado, esto es un pago Ãºnico: ${money(info.total)}.`;
+    t += `Al contado, esto es un pago único: ${money(info.total)}.`;
     return t;
   }
   if(tipo !== 'proforma' && info.pagada){
-    t += `Â¡Gracias, ${nombre}! Ya estÃ¡ pagada (${info.terminos}): ${money(info.total)}.`;
+    t += `¡Gracias, ${nombre}! Ya está pagada (${info.terminos}): ${money(info.total)}.`;
     return t;
   }
-  // Ãšltimo pago recibido: el pago de hoy (no el abono inicial ni la suma).
+  // Último pago recibido: el pago de hoy (no el abono inicial ni la suma).
   const ultimoPago = num(v.ultimo_pago);
   const ultimoFecha = String(v.ultimo_pago_fecha || '').slice(0, 10);
   if(tipo !== 'proforma' && ultimoPago > 0){
-    t += `Â¡Gracias, ${nombre}! Ya abonaste ${money(ultimoPago)}${ultimoFecha ? ' el ' + fmtFechaCorta(ultimoFecha) : ''}. `;
+    t += `¡Gracias, ${nombre}! Ya abonaste ${money(ultimoPago)}${ultimoFecha ? ' el ' + fmtFechaCorta(ultimoFecha) : ''}. `;
     const prox = info.prox;
     t += prox
       ? `Te queda un saldo de ${money(info.saldo)} para el ${fmtFechaCorta(prox.vencimiento)}.`
@@ -1107,7 +1107,7 @@ function textoDocumentoCel(v, tipo){
     t += `Ya abonaste ${money(abonadoInfo)}. `;
     t += pagosPendCel.length
       ? `Te queda un saldo de ${money(info.saldo)} en ${pagosTxt}.`
-      : 'Tu cuenta quedÃ³ al dÃ­a.';
+      : 'Tu cuenta quedó al día.';
     return t;
   }
   if(info.abonoFila && !info.abonoFila.pagada){
@@ -1116,7 +1116,7 @@ function textoDocumentoCel(v, tipo){
     t += pagosTxt ? ` y ${pagosTxt}.` : '.';
   } else if(info.abonoFila && info.abonoFila.pagada){
     const esPrima = info.abonoFila.etiqueta.toLowerCase() === 'prima';
-    t += `Tu ${esPrima ? 'prima' : 'abono'} de ${money(info.abonoFila.monto)} ya estÃ¡ ${esPrima ? 'cubierta' : 'cubierto'}`;
+    t += `Tu ${esPrima ? 'prima' : 'abono'} de ${money(info.abonoFila.monto)} ya está ${esPrima ? 'cubierta' : 'cubierto'}`;
     t += pagosTxt ? `; quedan ${pagosTxt}.` : '.';
   } else if(pagosTxt){
     t += `Queda en ${pagosTxt}.`;
@@ -1130,7 +1130,7 @@ function textoCobroCel(v){
   const info = datosFacturaCel(v);
   const prox = info.prox;
   const nombre = primerNombreDe(v.cliente || v.nombre || '');
-  let t = `Â¡Hola ${nombre}! ðŸ‘‹\n`;
+  let t = `¡Hola ${nombre}! 👋\n`;
   const ultimoPago = num(v.ultimo_pago);
   const ultimoFecha = String(v.ultimo_pago_fecha || '').slice(0, 10);
   const abonado = num(v.abonado);
@@ -1138,7 +1138,7 @@ function textoCobroCel(v){
   if(ultimoPago > 0){
     t += `Ya abonaste ${money(ultimoPago)}${ultimoFecha ? ' el ' + fmtFechaCorta(ultimoFecha) : ''}. `;
   } else if(abonado > 0 && total > abonado + 0.5){
-    t += `LlevÃ¡s abonado ${money(abonado)} de ${money(total)}. `;
+    t += `Llevás abonado ${money(abonado)} de ${money(total)}. `;
   }
   t += `Esto es un recordatorio de tu pago ${porPerfumesCel(v)} para el ${fmtFechaCorta(prox ? prox.vencimiento : info.vencimiento)}: ${money(prox ? prox.monto : info.saldo)}.`;
   return t;
@@ -1212,7 +1212,7 @@ async function facturaCelDocumento(v, tipo){
       opts.montoCabecera = info.total;
     }
   } else if(tipo === 'recordatorio'){
-    opts.etiquetaCabecera = 'PRÃ“XIMO PAGO';
+    opts.etiquetaCabecera = 'PRÓXIMO PAGO';
     opts.montoCabecera = info.prox ? info.prox.monto : info.saldo;
   }
   const png = await facturaPagoUnicoCel({
@@ -1254,8 +1254,8 @@ function cobroLocal(v){
     venta_id: 'local-' + v.id,
     cliente: v.cliente || '',
     telefono: v.telefono || '',
-    // Nombre/telÃ©fono con los que la venta viajÃ³ a la PC (para reconocerla aunque
-    // el cliente se haya corregido desde el telÃ©fono).
+    // Nombre/teléfono con los que la venta viajó a la PC (para reconocerla aunque
+    // el cliente se haya corregido desde el teléfono).
     clienteOriginal: v.clienteOriginal || '',
     telefonoOriginal: v.telefonoOriginal || '',
     producto: items.map(i => i.nombre).filter(Boolean).join(' + ') || (prod && prod.nombre) || '',
@@ -1286,8 +1286,8 @@ function fechaCerca(a, b){
   return Math.abs(ta - tb) <= 86400000 + 1;
 }
 
-// Â¿El nombre del cliente coincide? TambiÃ©n vale el nombre ORIGINAL con el que
-// la venta pendiente viajÃ³ a la PC (si despuÃ©s se corrigiÃ³ desde el telÃ©fono).
+// ¿El nombre del cliente coincide? También vale el nombre ORIGINAL con el que
+// la venta pendiente viajó a la PC (si después se corrigió desde el teléfono).
 function mismoNombreCliente(a, b){
   const buscado = norm(b.cliente);
   return norm(a.cliente) === buscado ||
@@ -1378,7 +1378,7 @@ function categoriasConLocales(){
   for(const v of ventasLocalesPendientes()){
     const prod = datos.inventario.find(p => String(p.id) === String(v.perfume_id));
     if(!prod) continue;
-    const nombre = String(prod.categoria || 'Sin categorÃ­a');
+    const nombre = String(prod.categoria || 'Sin categoría');
     let row = cats.find(c => c.nombre === nombre);
     if(!row){ row = { nombre, unidades: 0, costo: 0, venta: 0, ganancia: 0 }; cats.push(row); }
     const qty = num(v.cantidad) || 1;
@@ -1390,7 +1390,7 @@ function categoriasConLocales(){
   return cats;
 }
 
-// Fechas siguientes al estilo dÃ­a 1 / 16, a partir de una fecha.
+// Fechas siguientes al estilo día 1 / 16, a partir de una fecha.
 function cuotasProg(primera, n){
   const fechas = [primera];
   const cur = new Date(primera + 'T12:00:00');
@@ -1421,18 +1421,18 @@ function mostrarConfirmacionVenta(txt){
   }, 60000);
 }
 
-// Venta reciÃ©n anotada: factura y agradecimiento al instante, sin esperar la PC.
+// Venta recién anotada: factura y agradecimiento al instante, sin esperar la PC.
 function mostrarVentaAnotada(v){
   const el = $('#v-confirmacion');
   if(!el) return;
   const plan = planLocal(v);
-  el.innerHTML = `<div>âœ… Venta anotada Â· ${esc(v.cliente)} Â· ${esc(v.perfume)} Â· ${money(v.monto)}</div>
+  el.innerHTML = `<div>✅ Venta anotada · ${esc(v.cliente)} · ${esc(v.perfume)} · ${money(v.monto)}</div>
     <div style="font-size:12px;margin-top:4px;color:var(--muted)">
-      ${plan.saldo > 0.5 ? `Saldo ${money(plan.saldo)} Â· Queda en Cobros como <b>pendiente</b> hasta que la PC la aplique.` : 'Queda <b>pendiente</b> hasta que la PC la aplique.'}
+      ${plan.saldo > 0.5 ? `Saldo ${money(plan.saldo)} · Queda en Cobros como <b>pendiente</b> hasta que la PC la aplique.` : 'Queda <b>pendiente</b> hasta que la PC la aplique.'}
     </div>
     <div class="acciones" style="margin-top:8px;justify-content:flex-end;gap:8px;flex-wrap:wrap">
-      <button class="btn sm" id="cf-factura">ðŸ“² Factura</button>
-      ${v.telefono ? '<button class="btn ghost sm" id="cf-gracias">ðŸ™ Agradecimiento</button>' : ''}
+      <button class="btn sm" id="cf-factura">📲 Factura</button>
+      ${v.telefono ? '<button class="btn ghost sm" id="cf-gracias">🙏 Agradecimiento</button>' : ''}
       <button class="btn ghost sm" id="cf-cerrar">Cerrar</button>
     </div>`;
   el.style.display = '';
@@ -1453,9 +1453,9 @@ function pintarVender(app){
   app.innerHTML = `
     <div class="card">
       <h3>Vender</h3>
-      <p class="hint" style="margin-bottom:12px">EscribÃ­ el nombre o la marca. Los que tienen existencia salen en <b style="color:var(--green)">verde</b> y los agotados en <b style="color:var(--red)">rojo</b>.</p>
+      <p class="hint" style="margin-bottom:12px">Escribí el nombre o la marca. Los que tienen existencia salen en <b style="color:var(--green)">verde</b> y los agotados en <b style="color:var(--red)">rojo</b>.</p>
       <label class="f" style="position:relative"><span>Perfume</span>
-        <input id="v-prod-buscar" placeholder="Ej: Issey Miyakeâ€¦" autocomplete="off">
+        <input id="v-prod-buscar" placeholder="Ej: Issey Miyake…" autocomplete="off">
         <input type="hidden" id="v-prod">
         <div id="v-prod-sug" class="sugerencias-app oculto"></div>
       </label>
@@ -1469,14 +1469,14 @@ function pintarVender(app){
           <option value="pagos5">A 5 pagos</option>
           <option value="pagos_sin_recargo">A 2 pagos sin recargo</option>
           <option value="un_pago_abono">A 1 pago con abono (sin recargo)</option>
-          <option value="un_pago_interes">A 1 pago con interÃ©s (15%)</option>
+          <option value="un_pago_interes">A 1 pago con interés (15%)</option>
         </select></label>
         <div class="hint" style="grid-column:1/-1;margin-top:-4px">A pagos se suma el recargo configurado. <b>Contado</b> y las opciones <b>sin recargo</b> no lo llevan.</div>
       </div>
-      <button class="btn ghost" id="v-agregar" type="button" style="margin-top:8px">âž• Agregar perfume</button>
+      <button class="btn ghost" id="v-agregar" type="button" style="margin-top:8px">➕ Agregar perfume</button>
       <div id="v-items" class="oculto" style="margin:8px 0"></div>
       <label class="f"><span>Cliente</span><input id="v-cli" list="v-cli-list" placeholder="Nombre y apellido" autocomplete="off"><datalist id="v-cli-list"></datalist></label>
-      <label class="f"><span>TelÃ©fono</span><input id="v-tel" type="tel" placeholder="8888 8888" inputmode="tel" autocomplete="off"></label>
+      <label class="f"><span>Teléfono</span><input id="v-tel" type="tel" placeholder="8888 8888" inputmode="tel" autocomplete="off"></label>
       <div id="v-plan" class="oculto">
         <div class="titulo" style="margin:4px 0 6px">Plan de pagos</div>
         <label class="f" style="display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.35;color:var(--muted);padding:4px 0 8px">
@@ -1487,7 +1487,7 @@ function pintarVender(app){
         <div id="v-plan-tabla"></div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px">
           <span id="v-plan-suma" class="hint" style="flex:1"></span>
-          <button class="btn ghost sm" type="button" id="v-plan-repartir">âš– Repartir saldo</button>
+          <button class="btn ghost sm" type="button" id="v-plan-repartir">⚖ Repartir saldo</button>
         </div>
         <div class="hint" id="v-plan-aviso"></div>
       </div>
@@ -1495,7 +1495,7 @@ function pintarVender(app){
       <label class="f"><span>Nota (opcional)</span><input id="v-nota" placeholder="Ej: entrega el viernes"></label>
       <div id="v-resumen" class="aviso" style="display:none"></div>
       <div class="acciones" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-        <button class="btn ghost" id="v-proforma" type="button" title="Mostrarle la proforma al cliente sin registrar la venta">ðŸ“„ Proforma</button>
+        <button class="btn ghost" id="v-proforma" type="button" title="Mostrarle la proforma al cliente sin registrar la venta">📄 Proforma</button>
       </div>
       <button class="btn" id="v-guardar">Registrar venta</button>
       <div id="v-confirmacion" class="aviso ok" style="display:none"></div>
@@ -1534,7 +1534,7 @@ function pintarVender(app){
         <span style="flex:1;min-width:0;font-size:13px;line-height:1.25">${esc(it.nombre)}</span>
         <input type="number" min="1" step="1" value="${it.cantidad}" data-cant="${i}" style="width:56px;margin:0;padding:6px;text-align:center">
         <b style="font-size:12px;white-space:nowrap">${money(num(it.precio_crc) * num(it.cantidad))}</b>
-        <button type="button" data-del="${i}" style="background:none;border:0;color:var(--red);font-size:16px;padding:2px 4px;cursor:pointer">âœ•</button>
+        <button type="button" data-del="${i}" style="background:none;border:0;color:var(--red);font-size:16px;padding:2px 4px;cursor:pointer">✕</button>
       </div>`).join('');
   };
 
@@ -1542,7 +1542,7 @@ function pintarVender(app){
     if(!p) return;
     const c = Math.max(1, Math.round(num(cant) || 1));
     const ya = vItems.find(i => String(i.producto_id) === String(p.id));
-    if(!ya && vItems.length >= 8) return toast('MÃ¡ximo 8 perfumes por venta', 'error');
+    if(!ya && vItems.length >= 8) return toast('Máximo 8 perfumes por venta', 'error');
     if(ya) ya.cantidad += c;
     else vItems.push({ producto_id: p.id, nombre: p.nombre, precio_crc: num(p.precio_crc), cantidad: c, foto: p.foto || '' });
     $('#v-prod').value = '';
@@ -1574,7 +1574,7 @@ function pintarVender(app){
       })
       .slice(0, 12);
     if(!lista.length){
-      box.innerHTML = `<div class="sug"><div><div class="nom">Sin resultados</div><div class="mar">ProbÃ¡ con otra marca o nombre</div></div></div>`;
+      box.innerHTML = `<div class="sug"><div><div class="nom">Sin resultados</div><div class="mar">Probá con otra marca o nombre</div></div></div>`;
       box.classList.remove('oculto');
       return;
     }
@@ -1583,7 +1583,7 @@ function pintarVender(app){
       return `<div class="sug" data-pid="${esc(p.id)}">
         <div style="min-width:0">
           <div class="nom">${esc(p.nombre)}</div>
-          <div class="mar">${esc(p.marca||'')}${p.ml ? ' Â· ' + esc(p.ml) + ' ml' : ''} Â· ${money(p.precio_crc)}</div>
+          <div class="mar">${esc(p.marca||'')}${p.ml ? ' · ' + esc(p.ml) + ' ml' : ''} · ${money(p.precio_crc)}</div>
         </div>
         <div class="st ${st > 0 ? 'ok' : 'no'}">${st > 0 ? st + ' en stock' : 'Sin stock'}</div>
       </div>`;
@@ -1600,9 +1600,9 @@ function pintarVender(app){
   let vPlanFilas = [];
   let vPlanTipo = '';
   let vPlanEditado = false;
-  let vPlanFechasManual = false;   // el usuario moviÃ³ una fecha a mano: no se pisa
+  let vPlanFechasManual = false;   // el usuario movió una fecha a mano: no se pisa
 
-  // Primera cuota: sin abono ocupa la prÃ³xima quincena; con abono pendiente,
+  // Primera cuota: sin abono ocupa la próxima quincena; con abono pendiente,
   // el abono ocupa esa fecha y la primera cuota pasa a la quincena siguiente.
   const primeraPagoCel = (abonoMonto) => {
     const fv = $('#v-fecha').value || hoyISO();
@@ -1657,11 +1657,11 @@ function pintarVender(app){
     const aviso = $('#v-plan-aviso');
     if(el){
       el.textContent = dif === 0
-        ? `Suma ${money(suma)} Â· cuadra âœ“`
-        : `Suma ${money(suma)} Â· ${dif>0?'falta':'sobra'} ${money(Math.abs(dif))}`;
+        ? `Suma ${money(suma)} · cuadra ✓`
+        : `Suma ${money(suma)} · ${dif>0?'falta':'sobra'} ${money(Math.abs(dif))}`;
       el.style.color = dif === 0 ? 'var(--green)' : 'var(--gold2)';
     }
-    if(aviso) aviso.textContent = dif === 0 ? '' : 'Al guardar se ajusta el Ãºltimo pago para que cuadre.';
+    if(aviso) aviso.textContent = dif === 0 ? '' : 'Al guardar se ajusta el último pago para que cuadre.';
   };
 
   const renderPlanCel = () => {
@@ -1673,7 +1673,7 @@ function pintarVender(app){
         <span style="font-size:12px;color:var(--muted)">${et}</span>
         <input type="date" data-plan-fecha="${i}" value="${esc(f.fecha)}" style="padding:8px">
         <input type="number" min="0" step="500" data-plan-monto="${i}" value="${Math.round(f.monto)}" inputmode="numeric" style="padding:8px;text-align:right">
-        ${f.concepto === 'abono' ? `<button type="button" class="btn ghost sm" data-plan-cero="${i}" title="Dejar el abono en cero" style="padding:4px 6px">âœ•</button>` : '<span></span>'}
+        ${f.concepto === 'abono' ? `<button type="button" class="btn ghost sm" data-plan-cero="${i}" title="Dejar el abono en cero" style="padding:4px 6px">✕</button>` : '<span></span>'}
       </div>`;
     }).join('');
     actualizarSumaPlanCel();
@@ -1681,7 +1681,7 @@ function pintarVender(app){
       inp.onchange = () => {
         const i = +inp.dataset.planFecha;
         if(vPlanFilas[i]) vPlanFilas[i].fecha = inp.value;
-        vPlanFechasManual = true;   // la moviÃ³ a mano: no se vuelve a acomodar sola
+        vPlanFechasManual = true;   // la movió a mano: no se vuelve a acomodar sola
         vPlanEditado = true;
         actualizarSumaPlanCel();
       };
@@ -1768,8 +1768,8 @@ function pintarVender(app){
 
     const problemas = vItems.map(it => {
       const st = stockDeItem(it);
-      if(st <= 0) return `â›” ${it.nombre}: sin existencia`;
-      if((num(it.cantidad) || 1) > st) return `â›” ${it.nombre}: solo hay ${st}`;
+      if(st <= 0) return `⛔ ${it.nombre}: sin existencia`;
+      if((num(it.cantidad) || 1) > st) return `⛔ ${it.nombre}: solo hay ${st}`;
       return '';
     }).filter(Boolean);
 
@@ -1777,15 +1777,15 @@ function pintarVender(app){
     if(esPlan && rec > 0) partes.push(`Recargo ${rec}%: +${money(extra)}`);
     if(esPlan){
       if(abono > 0) partes.push(`Abono: ${money(abono)}`);
-      partes.push(`${pagos.length} pago${pagos.length === 1 ? '' : 's'}: ${pagos.map(p => `${fmtFechaCorta(p.fecha)} ${money(p.monto)}`).join(' Â· ')}`);
+      partes.push(`${pagos.length} pago${pagos.length === 1 ? '' : 's'}: ${pagos.map(p => `${fmtFechaCorta(p.fecha)} ${money(p.monto)}`).join(' · ')}`);
     } else {
-      partes.push(`Pagado: ${money(total)} Â· Saldo â‚¡0`);
+      partes.push(`Pagado: ${money(total)} · Saldo ₡0`);
     }
-    if(problemas.length) partes.push(problemas.join(' Â· '));
-    else partes.push('<span style="color:var(--green)">âœ… Stock OK</span>');
+    if(problemas.length) partes.push(problemas.join(' · '));
+    else partes.push('<span style="color:var(--green)">✅ Stock OK</span>');
 
     res.style.display = '';
-    res.innerHTML = partes.join(' Â· ');
+    res.innerHTML = partes.join(' · ');
   };
 
   $('#v-prod-buscar').addEventListener('input', () => {
@@ -1798,7 +1798,7 @@ function pintarVender(app){
   $('#v-cant').addEventListener('input', actualizar);
   $('#v-agregar').onclick = () => {
     const p = $p();
-    if(!p) return toast('ElegÃ­ un perfume de la lista', 'error');
+    if(!p) return toast('Elegí un perfume de la lista', 'error');
     agregarProducto(p, $cant());
   };
   $('#v-items').addEventListener('input', ev => {
@@ -1898,13 +1898,13 @@ function pintarVender(app){
   };
 
   $('#v-proforma').onclick = async () => {
-    if(!vItems.length) return toast('AgregÃ¡ al menos un perfume', 'error');
+    if(!vItems.length) return toast('Agregá al menos un perfume', 'error');
     const v = vDesdeFormulario('proforma');
-    if(!v.cliente) return toast('EscribÃ­ el nombre del cliente', 'error');
-    toast('ðŸ“„ Armando la proformaâ€¦');
+    if(!v.cliente) return toast('Escribí el nombre del cliente', 'error');
+    toast('📄 Armando la proforma…');
     try {
       const r = await facturaCelDocumento(v, 'proforma');
-      await entregarImagen(r.png, 'ðŸ“„ Proforma copiada â€” pegala en el chat', r.texto);
+      await entregarImagen(r.png, '📄 Proforma copiada — pegala en el chat', r.texto);
       if(v.telefono) setTimeout(() => abrirWhatsApp(r.texto, v.telefono), 700);
     } catch(e){
       toast('No pude armar la proforma: ' + e.message, 'error');
@@ -1914,11 +1914,11 @@ function pintarVender(app){
   $('#v-guardar').onclick = async () => {
     const t = token();
     if(!t) return toast('Falta la clave en Acceso', 'error');
-    if(!vItems.length) return toast('AgregÃ¡ al menos un perfume', 'error');
+    if(!vItems.length) return toast('Agregá al menos un perfume', 'error');
     const cliente = $('#v-cli').value.trim();
     const tel = $('#v-tel').value.trim();
     if(!cliente) return toast('Falta el nombre del cliente', 'error');
-    if(!tel) return toast('Falta el telÃ©fono del cliente', 'error');
+    if(!tel) return toast('Falta el teléfono del cliente', 'error');
     for(const it of vItems){
       const st = stockDeItem(it);
       if(st <= 0) return toast(`Sin existencia: ${it.nombre}`, 'error');
@@ -1928,7 +1928,7 @@ function pintarVender(app){
     const cuotasMarca = (v.cuotasEditadas || []).map(c => ({ fecha: c.fecha, monto: Math.round(c.monto), tipo: c.tipo === 'prima' ? 'prima' : 'abono' }));
     const primera = (v.abono_pagado && v.abono > 0) ? (cuotasMarca[1] || cuotasMarca[0]) : cuotasMarca[0];
     const abonoFecha = v.abono_pagado ? hoyISO() : v.fecha;
-    const etiquetaPago = { contado:'contado', pagos:'2 pagos', pagos3:'3 pagos', pagos4:'4 pagos', pagos5:'5 pagos', pagos_sin_recargo:'2 pagos sin recargo', un_pago_abono:'1 pago con abono', un_pago_interes:'1 pago con interÃ©s' }[v.tipo] || v.tipo;
+    const etiquetaPago = { contado:'contado', pagos:'2 pagos', pagos3:'3 pagos', pagos4:'4 pagos', pagos5:'5 pagos', pagos_sin_recargo:'2 pagos sin recargo', un_pago_abono:'1 pago con abono', un_pago_interes:'1 pago con interés' }[v.tipo] || v.tipo;
     const marca = '[[KQV:' + JSON.stringify({
       tipo_pago: v.tipo, abono: v.abono,
       primera_cuota: primera ? primera.fecha : v.fecha,
@@ -1938,7 +1938,7 @@ function pintarVender(app){
 
     const btn = $('#v-guardar');
     btn.disabled = true;
-    btn.textContent = 'Anotandoâ€¦';
+    btn.textContent = 'Anotando…';
     try {
       const r = await fetch(API, {
         method: 'POST',
@@ -1950,12 +1950,12 @@ function pintarVender(app){
           tipo_pago: v.tipo, abono: v.abono, primera_cuota: primera ? primera.fecha : v.fecha,
           abono_modo: 'inicial', abono_pagado: v.abono_pagado, abono_fecha: abonoFecha, referencia: v.referencia,
           items: v.items.map(i => ({ producto_id: i.producto_id, cantidad: i.cantidad })),
-          nota: ((($('#v-nota').value.trim()) ? $('#v-nota').value.trim() + ' Â· ' : '') + 'Venta app Â· ' + etiquetaPago + ' ' + marca).trim(),
+          nota: ((($('#v-nota').value.trim()) ? $('#v-nota').value.trim() + ' · ' : '') + 'Venta app · ' + etiquetaPago + ' ' + marca).trim(),
           dispositivo: 'app-celular'
         })
       });
       const j = await r.json();
-      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazÃ³ la venta');
+      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazó la venta');
 
       const vLocal = { ...v, id: j.id, ts: Date.now(), modo: 'inicial', abono_fecha: abonoFecha, estado: 'pendiente' };
       const lista = ventasLocales();
@@ -1991,24 +1991,24 @@ function pintarVentasLocales(){
   if(!cont) return;
   const lista = ventasLocales();
   if(!lista.length){
-    cont.innerHTML = '<div class="vacio" style="padding:18px"><span class="em">ðŸ§¾</span>TodavÃ­a no anotaste ninguna venta.</div>';
+    cont.innerHTML = '<div class="vacio" style="padding:18px"><span class="em">🧾</span>Todavía no anotaste ninguna venta.</div>';
     return;
   }
   cont.innerHTML = lista.map((v, i) => {
-    const etiqueta = { contado:'Contado', pagos:'2 pagos', pagos3:'3 pagos', pagos4:'4 pagos', pagos5:'5 pagos', pagos_sin_recargo:'2 pagos sin recargo', un_pago_abono:'1 pago con abono', un_pago_interes:'1 pago con interÃ©s', programado:'programado' }[v.tipo] || v.tipo;
+    const etiqueta = { contado:'Contado', pagos:'2 pagos', pagos3:'3 pagos', pagos4:'4 pagos', pagos5:'5 pagos', pagos_sin_recargo:'2 pagos sin recargo', un_pago_abono:'1 pago con abono', un_pago_interes:'1 pago con interés', programado:'programado' }[v.tipo] || v.tipo;
     const estado = v.estado === 'confirmada'
-      ? '<span class="tag" style="color:var(--green)">âœ… en el sistema</span>'
-      : '<span class="tag" style="color:var(--gold2)">â³ esperando la PC</span>';
+      ? '<span class="tag" style="color:var(--green)">✅ en el sistema</span>'
+      : '<span class="tag" style="color:var(--gold2)">⏳ esperando la PC</span>';
     return `<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)">
       <div style="flex:1;min-width:0">
         <div style="font-size:13.5px;font-weight:600">${esc(v.cliente)}</div>
-        <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${esc(v.perfume || '')} Â· ${etiqueta}</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${esc(v.perfume || '')} · ${etiqueta}</div>
       </div>
       <div style="text-align:right">
         <div style="font-size:13.5px;font-weight:700">${money(v.monto)}</div>
         <div style="margin-top:3px">${estado}</div>
       </div>
-      <button class="btn ghost sm" data-borrar-venta="${i}" title="Borrar esta venta de la lista del telÃ©fono">ðŸ—‘</button>
+      <button class="btn ghost sm" data-borrar-venta="${i}" title="Borrar esta venta de la lista del teléfono">🗑</button>
     </div>`;
   }).join('');
 
@@ -2021,11 +2021,11 @@ function borrarVentaLocal(i){
   const lista = ventasLocales();
   const v = lista[i];
   if(!v) return;
-  if(!confirm(`Â¿Borrar la venta de ${v.cliente} de este telÃ©fono?\n\nNo toca el sistema de la PC.`)) return;
+  if(!confirm(`¿Borrar la venta de ${v.cliente} de este teléfono?\n\nNo toca el sistema de la PC.`)) return;
   lista.splice(i, 1);
   guardarVentasLocales(lista);
   pintarVentasLocales();
-  toast('ðŸ—‘ Venta borrada de este telÃ©fono');
+  toast('🗑 Venta borrada de este teléfono');
 }
 
 async function refrescarEstadoVentas(){
@@ -2047,7 +2047,7 @@ async function refrescarEstadoVentas(){
       if(vista === 'cobros' || vista === 'numeros') render();
       else if(vista === 'stock') pintarLista();
     }
-  } catch(e){ /* sin seÃ±al: se queda como estaba */ }
+  } catch(e){ /* sin señal: se queda como estaba */ }
 }
 
 /* ---------------- Imagen tipo "Info" (misma que la web) para WhatsApp ---------------- */
@@ -2088,14 +2088,14 @@ async function cargarFotoGrande(p){
   }
   return null;
 }
-// Arma la imagen blanca con la foto, el nombre, el gÃ©nero, los ML, el precio y "A pagos"
-// (el mismo estilo que el botÃ³n "Info" de la app de la PC).
+// Arma la imagen blanca con la foto, el nombre, el género, los ML, el precio y "A pagos"
+// (el mismo estilo que el botón "Info" de la app de la PC).
 async function imagenInfo(p){
   const bmp = await cargarFotoGrande(p).catch(() => null);
   return await FichaKQ.imagen(p, { bmp, recargo: (datos.config || {}).recargo_pagos });
 }
 
-// Muestra la imagen para guardarla a mano (cuando el telÃ©fono no deja compartir ni copiar).
+// Muestra la imagen para guardarla a mano (cuando el teléfono no deja compartir ni copiar).
 function mostrarImagenParaGuardar(blob){
   const url = URL.createObjectURL(blob);
   const w = document.createElement('div');
@@ -2104,7 +2104,7 @@ function mostrarImagenParaGuardar(blob){
   w.innerHTML = `<div class="hoja" style="text-align:center">
     <div class="agarre"></div>
     <h2>Imagen lista</h2>
-    <div class="sub">MantenÃ© presionada la imagen â†’ â€œGuardar en Fotosâ€ o â€œCompartirâ€.</div>
+    <div class="sub">Mantené presionada la imagen → “Guardar en Fotos” o “Compartir”.</div>
     <img src="${url}" style="width:100%;border-radius:12px;display:block">
     <div class="acciones"><button class="btn ghost" id="cerrar-img">Cerrar</button></div>
   </div>`;
@@ -2112,7 +2112,7 @@ function mostrarImagenParaGuardar(blob){
   w.querySelector('#cerrar-img').onclick = () => { URL.revokeObjectURL(url); w.remove(); };
 }
 
-// Entrega una imagen SIN link: portapapeles â†’ guardar/mostrar. Devuelve true si la copiÃ³.
+// Entrega una imagen SIN link: portapapeles → guardar/mostrar. Devuelve true si la copió.
 async function entregarImagen(blob, mensaje, texto){
   if(navigator.clipboard && window.ClipboardItem && window.isSecureContext){
     try {
@@ -2128,27 +2128,27 @@ async function entregarImagen(blob, mensaje, texto){
       } else {
         await navigator.clipboard.write([ new ClipboardItem({ 'image/png': blob }) ]);
       }
-      toast(mensaje || 'ðŸ–¼ Imagen copiada â€” pegala en WhatsApp');
+      toast(mensaje || '🖼 Imagen copiada — pegala en WhatsApp');
       return true;
-    } catch(e){ /* el telÃ©fono no deja copiar imÃ¡genes: la guardamos */ }
+    } catch(e){ /* el teléfono no deja copiar imágenes: la guardamos */ }
   }
   guardarImagenEnTelefono(blob);
   return false;
 }
 
-// EnvÃ­a la imagen SIN ningÃºn link: 1) portapapeles  2) guardarla para mandarla como foto.
+// Envía la imagen SIN ningún link: 1) portapapeles  2) guardarla para mandarla como foto.
 async function enviarImagenWhatsApp(p){
-  toast('ðŸ–¼ Armando la imagenâ€¦');
+  toast('🖼 Armando la imagen…');
   let blob = null;
   try { blob = await imagenInfo(p); } catch(e){ blob = null; }
   if(!blob){
-    await copiar(textoInfo(p), 'ðŸ“‹ Sin foto: copiÃ© el texto');
+    await copiar(textoInfo(p), '📋 Sin foto: copié el texto');
     return;
   }
-  await entregarImagen(blob, 'ðŸ–¼ Imagen copiada â€” abrÃ­ WhatsApp y pegala');
+  await entregarImagen(blob, '🖼 Imagen copiada — abrí WhatsApp y pegala');
 }
 
-// Guarda la imagen en el telÃ©fono (o la muestra para guardarla a mano). Nunca manda el link.
+// Guarda la imagen en el teléfono (o la muestra para guardarla a mano). Nunca manda el link.
 function guardarImagenEnTelefono(blob){
   const esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   if(esIOS){ mostrarImagenParaGuardar(blob); return; }
@@ -2158,7 +2158,7 @@ function guardarImagenEnTelefono(blob){
     a.href = url; a.download = 'king-quepoa-perfume.png';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    toast('ðŸ–¼ Imagen guardada â€” mandala como foto en WhatsApp');
+    toast('🖼 Imagen guardada — mandala como foto en WhatsApp');
   } catch(e){
     mostrarImagenParaGuardar(blob);
   }
@@ -2166,17 +2166,17 @@ function guardarImagenEnTelefono(blob){
 
 /* ---------------- factura de cobro (igual a la de la PC) ---------------- */
 const MESES_LARGOS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const DIAS_LARGOS = ['Domingo','Lunes','Martes','MiÃ©rcoles','Jueves','Viernes','SÃ¡bado'];
+const DIAS_LARGOS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 function fmtFechaLarga(s){
   const v = String(s || '').slice(0, 10);
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) return 'â€”';
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) return '—';
   const [y, m, d] = v.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
   return `${DIAS_LARGOS[dt.getDay()]} ${String(d).padStart(2,'0')}-${MESES_LARGOS[m-1]}-${y}`;
 }
 function fmtFechaCorta(s){
   const v = String(s || '').slice(0, 10);
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) return 'â€”';
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) return '—';
   return v.split('-').reverse().join('/');
 }
 function hoyISO(){
@@ -2207,20 +2207,20 @@ function cuotasDe(v){
   if(v && typeof v === 'object') _cuotasCache.set(v, out);
   return out;
 }
-// Misma etiqueta que usa la PC: Prima / Primer abono / Ãšltimo abono.
+// Misma etiqueta que usa la PC: Prima / Primer abono / Último abono.
 function etiquetaCuota(v, cuotas, i){
   const c = cuotas[i];
   if(!c) return '';
   const total = cuotas.length;
-  if(c.tipo === 'prima') return (total && i === total - 1) ? 'Ãšltima prima' : 'Prima';
+  if(c.tipo === 'prima') return (total && i === total - 1) ? 'Última prima' : 'Prima';
   let n = 0;
   for(let j = 0; j <= i; j++) if(cuotas[j] && cuotas[j].tipo !== 'prima') n++;
   n = Math.max(1, n);
-  if(total && i === total - 1) return 'Ãšltimo abono';
+  if(total && i === total - 1) return 'Último abono';
   return ['', 'Primer abono', 'Segundo abono', 'Tercer abono', 'Cuarto abono', 'Quinto abono', 'Sexto abono'][n] || ('Abono ' + n);
 }
-// Plan "de respaldo" cuando el Apps Script todavÃ­a no manda las cuotas:
-// usa el prÃ³ximo vencimiento y el monto que ya venÃ­an en COBROS.
+// Plan "de respaldo" cuando el Apps Script todavía no manda las cuotas:
+// usa el próximo vencimiento y el monto que ya venían en COBROS.
 function planDeVenta(v){
   const arr = cuotasDe(v);
   if(arr.length) return { arr: arr, completo: true };
@@ -2232,7 +2232,7 @@ function planDeVenta(v){
     completo: false
   };
 }
-// La foto del perfume: la que manda la PC o, si no, la del catÃ¡logo que ya tiene la app.
+// La foto del perfume: la que manda la PC o, si no, la del catálogo que ya tiene la app.
 function claveProd(s){
   return norm(s).replace(/[^a-z0-9]/g, '');
 }
@@ -2266,7 +2266,7 @@ async function cargarBitmap(url){
   } catch(e){ return null; }
 }
 // Toca una fila de Cobros: el ticket sale con TODAS las ventas pendientes del cliente,
-// con foto y con el plan de pagos completo, igual que el botÃ³n ðŸ“² de la PC.
+// con foto y con el plan de pagos completo, igual que el botón 📲 de la PC.
 function clienteDeCobro(c){
   const nombre = String((c && c.cliente) || '').trim();
   const tel = String((c && c.telefono) || '').replace(/\D/g,'');
@@ -2278,7 +2278,7 @@ function clienteDeCobro(c){
   return { nombre: nombre, tel: tel, ventas: ventas };
 }
 
-// Recordatorio de pago: mismo diseÃ±o que la PC (tabla de pagos, pagados en dorado, actual en verde).
+// Recordatorio de pago: mismo diseño que la PC (tabla de pagos, pagados en dorado, actual en verde).
 async function imagenCobro(cli){
   const sel = seleccionCobroCel(cli);
   if(!sel.v) return null;
@@ -2288,25 +2288,25 @@ async function imagenCobro(cli){
 
 async function enviarImagenCobro(c){
   const cli = clienteDeCobro(c);
-  toast('ðŸ§¾ Armando el recordatorioâ€¦');
+  toast('🧾 Armando el recordatorio…');
   let blob = null;
   const texto = textoCobro(cli);
   try { blob = await imagenCobro(cli); } catch(e){ blob = null; }
   const tel = (c && c.telefono) || cli.tel;
   if(!blob){
-    await copiar(texto, 'ðŸ“‹ CopiÃ© el recordatorio');
+    await copiar(texto, '📋 Copié el recordatorio');
     if(tel) abrirWhatsApp(texto, tel);
     return;
   }
-  await entregarImagen(blob, 'ðŸ§¾ Recordatorio copiado â€” pegalo en el chat', texto);
+  await entregarImagen(blob, '🧾 Recordatorio copiado — pegalo en el chat', texto);
   if(tel) setTimeout(() => abrirWhatsApp(texto, tel), 700);
 }
 
 async function enviarFacturaLocal(v){
-  toast('ðŸ§¾ Armando la facturaâ€¦');
+  toast('🧾 Armando la factura…');
   try {
     const r = await facturaCelDocumento(v, 'factura');
-    await entregarImagen(r.png, 'ðŸ§¾ Factura copiada â€” pegala en el chat', r.texto);
+    await entregarImagen(r.png, '🧾 Factura copiada — pegala en el chat', r.texto);
     if(v.telefono) setTimeout(() => abrirWhatsApp(r.texto, v.telefono), 700);
   } catch(e){
     toast('No pude armar la factura: ' + e.message, 'error');
@@ -2322,7 +2322,7 @@ function abrirProducto(p){
     <div class="hoja">
       <div class="agarre"></div>
       <h2>${esc(p.nombre)}</h2>
-      <div class="sub">${esc(p.marca||'')} Â· ${esc(p.categoria||'')}${p.ml ? ' Â· ' + esc(p.ml) + ' ml' : ''}</div>
+      <div class="sub">${esc(p.marca||'')} · ${esc(p.categoria||'')}${p.ml ? ' · ' + esc(p.ml) + ' ml' : ''}</div>
       ${fotoUrl(p) ? `<div class="foto-grande"><img src="${esc(fotoUrl(p))}" alt="" onerror="this.parentNode.remove()"></div>` : ''}
       <div class="fila">
         <span class="stock ${st<=0?'cero':''}">${st>0 ? st + ' en stock' : 'Agotado'}</span>
@@ -2333,21 +2333,21 @@ function abrirProducto(p){
         <div><small>Contado</small><b>${money(p.precio_crc)}</b></div>
         <div class="p"><small>A 2 pagos</small><b>${money(p.precio_pagos_crc)}</b></div>
       </div>
-      ${primaDe(p) ? `<div class="abono" style="margin:-4px 0 10px">ðŸ’° Prima: <b>${money(primaDe(p))}</b></div>` : ''}
+      ${primaDe(p) ? `<div class="abono" style="margin:-4px 0 10px">💰 Prima: <b>${money(primaDe(p))}</b></div>` : ''}
       ${costo ? `<div class="fila" style="margin:2px 0 10px;justify-content:center;gap:8px;flex-wrap:wrap">
-        <span class="tag" style="color:var(--blue);border-color:rgba(90,169,255,.35)">ðŸ’µ Costo ${usd(costo.costo_usd)} Â· ${money(costo.costo_crc)}</span>
-        <span class="tag" style="color:${mg.ganancia >= 0 ? 'var(--green)' : 'var(--red)'}">Ganancia ${money(mg.ganancia)} Â· ${mg.margen.toFixed(1)}%</span>
+        <span class="tag" style="color:var(--blue);border-color:rgba(90,169,255,.35)">💵 Costo ${usd(costo.costo_usd)} · ${money(costo.costo_crc)}</span>
+        <span class="tag" style="color:${mg.ganancia >= 0 ? 'var(--green)' : 'var(--red)'}">Ganancia ${money(mg.ganancia)} · ${mg.margen.toFixed(1)}%</span>
       </div>` : ''}
       ${costo && costo.distribuidor ? `<div class="fila" style="margin:-6px 0 10px;justify-content:center">
-        <span class="tag">ðŸ¬ ${esc(costo.distribuidor)}${costo.distribuidor_tel ? ' Â· ' + esc(costo.distribuidor_tel) : ''}</span>
+        <span class="tag">🏬 ${esc(costo.distribuidor)}${costo.distribuidor_tel ? ' · ' + esc(costo.distribuidor_tel) : ''}</span>
       </div>` : ''}
       ${p.descripcion ? `<div class="cuerpo">${esc(p.descripcion)}</div>` : ''}
       <div class="acciones">
-        <button class="btn verde" id="h-wa">ðŸ“² Enviar imagen por WhatsApp</button>
-        <button class="btn ghost" id="h-copiar">ðŸ“‹ Copiar el texto</button>
-        ${costo && costo.distribuidor_tel ? `<button class="btn ghost" id="h-dist" style="${st <= 0 ? 'border-color:var(--red);color:var(--red)' : ''}">ðŸ“ž ${st <= 0 ? 'Pedirle al distribuidor' : 'Contactar al distribuidor'}</button>` : ''}
-        ${esDueno() ? `<button class="btn ghost" id="h-stock">âž• Agregar unidades</button>
-        <button class="btn rojo" id="h-borrar">ðŸ—‘ Borrar perfume</button>` : ''}
+        <button class="btn verde" id="h-wa">📲 Enviar imagen por WhatsApp</button>
+        <button class="btn ghost" id="h-copiar">📋 Copiar el texto</button>
+        ${costo && costo.distribuidor_tel ? `<button class="btn ghost" id="h-dist" style="${st <= 0 ? 'border-color:var(--red);color:var(--red)' : ''}">📞 ${st <= 0 ? 'Pedirle al distribuidor' : 'Contactar al distribuidor'}</button>` : ''}
+        ${esDueno() ? `<button class="btn ghost" id="h-stock">➕ Agregar unidades</button>
+        <button class="btn rojo" id="h-borrar">🗑 Borrar perfume</button>` : ''}
         <button class="btn ghost" id="h-cerrar">Cerrar</button>
       </div>
     </div>
@@ -2367,11 +2367,11 @@ function abrirProducto(p){
 // Pedirle el perfume al distribuidor por WhatsApp (cuando no hay stock).
 function contactarDistribuidorCel(p, costo, st){
   const tel = String((costo && costo.distribuidor_tel) || '').trim();
-  if(!tel){ toast('Ese perfume no tiene el telÃ©fono del distribuidor', 'error'); return; }
-  const saludo = 'Â¡Hola' + (costo.distribuidor ? ' ' + costo.distribuidor : '') + '! ðŸ‘‹\n';
+  if(!tel){ toast('Ese perfume no tiene el teléfono del distribuidor', 'error'); return; }
+  const saludo = '¡Hola' + (costo.distribuidor ? ' ' + costo.distribuidor : '') + '! 👋\n';
   const txt = (st <= 0)
-    ? saludo + 'Se me acabÃ³ *' + p.nombre + '*. Â¿TenÃ©s disponible? Me interesa reponer.\nGracias ðŸ™Œ'
-    : saludo + 'Â¿TenÃ©s disponible *' + p.nombre + '*? Me interesa comprar.\nGracias ðŸ™Œ';
+    ? saludo + 'Se me acabó *' + p.nombre + '*. ¿Tenés disponible? Me interesa reponer.\nGracias 🙌'
+    : saludo + '¿Tenés disponible *' + p.nombre + '*? Me interesa comprar.\nGracias 🙌';
   abrirWhatsApp(txt, tel);
 }
 
@@ -2385,13 +2385,13 @@ function abrirStockProducto(p){
       <h2>Unidades del stock</h2>
       <div class="sub">${esc(p.nombre)}</div>
       <div class="aviso" style="margin:12px 0">Stock actual: <b>${st}</b></div>
-      <label class="f"><span>Â¿CuÃ¡ntas unidades?</span><input id="st-cant" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+      <label class="f"><span>¿Cuántas unidades?</span><input id="st-cant" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
         ${[1,2,3,5,10].map(n => `<button class="btn ghost sm" type="button" data-st-quick="${n}">${n}</button>`).join('')}
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-        <button class="btn" id="st-agregar">âž• Agregar</button>
-        <button class="btn ghost" id="st-quitar">âž– Quitar</button>
+        <button class="btn" id="st-agregar">➕ Agregar</button>
+        <button class="btn ghost" id="st-quitar">➖ Quitar</button>
       </div>
       <button class="btn ghost" id="st-cancelar" style="margin-top:8px">Cancelar</button>
     </div>
@@ -2407,10 +2407,10 @@ function abrirStockProducto(p){
     const t = token();
     if(!t) return toast('Falta la clave en Acceso', 'error');
     const cant = Math.round(num($('#st-cant').value));
-    if(!(cant > 0)) return toast('EscribÃ­ cuÃ¡ntas unidades', 'error');
+    if(!(cant > 0)) return toast('Escribí cuántas unidades', 'error');
     const delta = signo * cant;
     const texto = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Enviandoâ€¦';
+    btn.disabled = true; btn.textContent = 'Enviando…';
     try {
       const r = await fetch(API, {
         method:'POST',
@@ -2423,7 +2423,7 @@ function abrirStockProducto(p){
         })
       });
       const j = await r.json();
-      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazÃ³ el ajuste');
+      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazó el ajuste');
       const local = datos.inventario.find(x => String(x.id) === String(p.id));
       if(local) local.stock = Math.max(0, Number(local.stock || 0) + delta);
       datos.guardado = Date.now();
@@ -2431,8 +2431,8 @@ function abrirStockProducto(p){
       cerrar();
       render();
       toast(delta > 0
-        ? `âœ… ${cant} unidad${cant === 1 ? '' : 'es'} agregada${cant === 1 ? '' : 's'}`
-        : `âœ… ${cant} unidad${cant === 1 ? '' : 'es'} quitada${cant === 1 ? '' : 's'}`);
+        ? `✅ ${cant} unidad${cant === 1 ? '' : 'es'} agregada${cant === 1 ? '' : 's'}`
+        : `✅ ${cant} unidad${cant === 1 ? '' : 'es'} quitada${cant === 1 ? '' : 's'}`);
     } catch(e){
       toast(e.message || 'No se pudo cambiar el stock', 'error');
       btn.disabled = false; btn.textContent = texto;
@@ -2442,9 +2442,9 @@ function abrirStockProducto(p){
   $('#st-quitar').onclick = () => enviar(-1, $('#st-quitar'));
 }
 
-// Borrar un perfume: va a la papelera de la PC (se puede recuperar allÃ¡).
+// Borrar un perfume: va a la papelera de la PC (se puede recuperar allá).
 async function borrarProductoCel(p){
-  if(!confirm(`Â¿Borrar "${p.nombre}"?\n\nVa a la papelera de la PC y se puede recuperar.`)) return;
+  if(!confirm(`¿Borrar "${p.nombre}"?\n\nVa a la papelera de la PC y se puede recuperar.`)) return;
   const t = token();
   if(!t) return toast('Falta la clave en Acceso', 'error');
   try {
@@ -2459,13 +2459,13 @@ async function borrarProductoCel(p){
       })
     });
     const j = await r.json();
-    if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazÃ³ el borrado');
+    if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazó el borrado');
     datos.inventario = datos.inventario.filter(x => String(x.id) !== String(p.id));
     datos.guardado = Date.now();
     guardarLS(LS.datos, datos);
     cerrarCapa();
     render();
-    toast('ðŸ—‘ Perfume enviado a la papelera de la PC');
+    toast('🗑 Perfume enviado a la papelera de la PC');
   } catch(e){
     toast(e.message || 'No se pudo borrar', 'error');
   }
@@ -2488,15 +2488,15 @@ async function cargarCostos(mostrar){
     else if(vista === 'numeros') render();
   } catch(e) {
     costosError = /desconocida/i.test(e.message)
-      ? 'Falta actualizar el script de Google (versiÃ³n 1.5.2).'
-      : (e.message || 'Sin seÃ±al');
+      ? 'Falta actualizar el script de Google (versión 1.5.2).'
+      : (e.message || 'Sin señal');
     if(mostrar) toast(costosError, 'error');
   } finally {
     cargandoCostos = false;
   }
 }
 
-/* ---------------- inventario sin miniatura (catÃ¡logo de distribuidores) ---------------- */
+/* ---------------- inventario sin miniatura (catálogo de distribuidores) ---------------- */
 async function cargarSinMini(mostrar, luego){
   const t = token();
   if(!t) return;
@@ -2505,7 +2505,7 @@ async function cargarSinMini(mostrar, luego){
   try {
     const r = await fetch(API + '?action=sinmini&token=' + encodeURIComponent(t) + '&t=' + Date.now());
     const j = await r.json();
-    if(!j || !j.ok) throw new Error((j && j.error) || 'No se pudo leer el catÃ¡logo de distribuidores');
+    if(!j || !j.ok) throw new Error((j && j.error) || 'No se pudo leer el catálogo de distribuidores');
     sinmini = { items: Array.isArray(j.sinmini) ? j.sinmini : [], guardado: Date.now() };
     sinminiError = '';
     guardarLS(LS.sinmini, sinmini);
@@ -2513,8 +2513,8 @@ async function cargarSinMini(mostrar, luego){
     if(typeof luego === 'function') luego();
   } catch(e) {
     sinminiError = /desconocida/i.test(e.message)
-      ? 'Falta actualizar el script de Google (versiÃ³n 2.2.0).'
-      : (e.message || 'Sin seÃ±al');
+      ? 'Falta actualizar el script de Google (versión 2.2.0).'
+      : (e.message || 'Sin señal');
     if(mostrar) toast(sinminiError, 'error');
   } finally {
     cargandoSinMini = false;
@@ -2542,7 +2542,7 @@ function abrirCanvaDetalle(x){
   wrap.innerHTML = `<div class="hoja-fondo"><div class="hoja">
     <div class="agarre"></div>
     <h2 style="font-size:17px">${esc(x.nombre)}</h2>
-    <div class="sub">${esc(x.marca || '')}${x.ml ? ' Â· ' + esc(x.ml) + ' ml' : ''} Â· ðŸ¬ ${esc(x.distribuidor || '')}</div>
+    <div class="sub">${esc(x.marca || '')}${x.ml ? ' · ' + esc(x.ml) + ' ml' : ''} · 🏬 ${esc(x.distribuidor || '')}</div>
     ${ft ? `<div id="cd-foto" style="margin:10px 0;cursor:zoom-in"><img src="${esc(ft)}" alt="" style="width:100%;border-radius:12px;border:1px solid var(--line)"></div>` : ''}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
       <div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">Contado</small><b style="display:block;font-size:15px;color:var(--gold2)">${money(venta)}</b></div>
@@ -2550,11 +2550,11 @@ function abrirCanvaDetalle(x){
       ${esDueno() ? `<div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">Costo</small><b style="display:block;font-size:14px;color:var(--blue)">${money(costo)}</b></div>
       <div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">Margen</small><b style="display:block;font-size:14px;color:var(--green)">${margen}%</b></div>` : ''}
     </div>
-    ${x.descripcion ? `<div class="aviso" style="margin-bottom:8px">${esc(x.descripcion)}</div>` : `<div class="hint" style="margin-bottom:8px">TodavÃ­a no tiene descripciÃ³n: se completa al pasarlo al Stock.</div>`}
+    ${x.descripcion ? `<div class="aviso" style="margin-bottom:8px">${esc(x.descripcion)}</div>` : `<div class="hint" style="margin-bottom:8px">Todavía no tiene descripción: se completa al pasarlo al Stock.</div>`}
     <div style="display:grid;gap:8px">
-      <button class="btn" id="cd-info">ðŸ“² Enviar info por WhatsApp</button>
-      <button class="btn ghost" id="cd-copiar">ðŸ“‹ Copiar ficha</button>
-      ${ft ? `<button class="btn ghost" id="cd-ver">ðŸ” Ver la foto en grande</button>` : ''}
+      <button class="btn" id="cd-info">📲 Enviar info por WhatsApp</button>
+      <button class="btn ghost" id="cd-copiar">📋 Copiar ficha</button>
+      ${ft ? `<button class="btn ghost" id="cd-ver">🔍 Ver la foto en grande</button>` : ''}
       <button class="btn ghost" id="cd-cerrar2">Cerrar</button>
     </div>
   </div></div>`;
@@ -2566,16 +2566,16 @@ function abrirCanvaDetalle(x){
     $('#cd-foto').onclick = () => abrirFotoCanva(x);
     $('#cd-ver').onclick = () => abrirFotoCanva(x);
   }
-  $('#cd-copiar').onclick = () => copiar(textoFichaSinMiniCel(x), 'ðŸ“‹ Ficha completa copiada');
+  $('#cd-copiar').onclick = () => copiar(textoFichaSinMiniCel(x), '📋 Ficha completa copiada');
   $('#cd-info').onclick = async () => {
     const texto = textoFichaSinMiniCel(x);
     try {
-      toast('ðŸ§¾ Armando la fichaâ€¦');
+      toast('🧾 Armando la ficha…');
       const blob = await fichaSinMiniaturaCel(x);
-      await entregarImagen(blob, 'ðŸ§¾ Ficha copiada â€” pegala en el chat', texto);
+      await entregarImagen(blob, '🧾 Ficha copiada — pegala en el chat', texto);
       setTimeout(() => abrirWhatsApp(texto, ''), 700);
     } catch(e) {
-      await copiar(texto, 'ðŸ“‹ CopiÃ© el texto: pegala en WhatsApp');
+      await copiar(texto, '📋 Copié el texto: pegala en WhatsApp');
       abrirWhatsApp(texto, '');
     }
   };
@@ -2591,7 +2591,7 @@ function abrirFotoCanva(x){
     </div>
     <div style="position:fixed;left:0;right:0;bottom:0;padding:14px;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))">
       <div style="font-weight:700;font-size:14px">${esc(x.nombre)}</div>
-      <div style="font-size:12px;opacity:.8;margin-top:2px">TocÃ¡ la foto para cerrar</div>
+      <div style="font-size:12px;opacity:.8;margin-top:2px">Tocá la foto para cerrar</div>
     </div>
   </div>`;
   registrarCapa(() => { wrap.innerHTML = ''; });
@@ -2734,17 +2734,17 @@ function pintarSinMini(app){
   const dists = [...new Set(items.map(x => String(x.distribuidor || '').trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'es'));
   app.innerHTML = `
     <div class="stock-filtros" id="sm-filtros">
-      <div class="buscador"><span>ðŸ”</span><input id="sm-q" placeholder="Buscar por nombre, marca o descripciÃ³nâ€¦" value="${esc(sinminiFiltro)}" autocomplete="off"></div>
+      <div class="buscador"><span>🔍</span><input id="sm-q" placeholder="Buscar por nombre, marca o descripción…" value="${esc(sinminiFiltro)}" autocomplete="off"></div>
       <div style="display:flex;gap:8px;align-items:center;padding:2px 2px 8px">
         <select id="sm-dist" style="flex:1;min-width:0">
-          <option value="todos">Todos Â· mÃ¡s barato primero</option>
+          <option value="todos">Todos · más barato primero</option>
           ${dists.map(d => `<option value="${esc(d)}"${sinminiDist === d ? ' selected' : ''}>${esc(d)}</option>`).join('')}
         </select>
       </div>
-      <div class="hint" style="padding:0 2px 8px">${agruparProdCel(items.filter(x => !invDeSinMini(x))).length} perfumes Â· ${dists.length} distribuidor${dists.length === 1 ? '' : 'es'} Â· CatÃ¡logo de proveedores, sin foto</div>
+      <div class="hint" style="padding:0 2px 8px">${agruparProdCel(items.filter(x => !invDeSinMini(x))).length} perfumes · ${dists.length} distribuidor${dists.length === 1 ? '' : 'es'} · Catálogo de proveedores, sin foto</div>
     </div>
-    ${sinminiError ? `<div class="card" style="border-color:var(--red)"><div class="hint" style="color:var(--red)">${esc(sinminiError)}</div><button class="btn ghost sm" id="sm-ref" style="margin-top:8px">âŸ³ Reintentar</button></div>` : ''}
-    ${!items.length && !sinminiError ? `<div class="card"><div class="hint">Cargando catÃ¡logo de distribuidoresâ€¦</div></div>` : ''}
+    ${sinminiError ? `<div class="card" style="border-color:var(--red)"><div class="hint" style="color:var(--red)">${esc(sinminiError)}</div><button class="btn ghost sm" id="sm-ref" style="margin-top:8px">⟳ Reintentar</button></div>` : ''}
+    ${!items.length && !sinminiError ? `<div class="card"><div class="hint">Cargando catálogo de distribuidores…</div></div>` : ''}
     <div id="sm-lista"></div>`;
   $('#sm-q').addEventListener('input', e => { sinminiFiltro = e.target.value; pintarListaSinMini(); });
   $('#sm-dist').addEventListener('change', e => { sinminiDist = e.target.value; pintarListaSinMini(); });
@@ -2789,36 +2789,36 @@ function pintarListaSinMini(){
   else filas.sort((a,b) => norm(a.x.nombre).localeCompare(norm(b.x.nombre), 'es'));
   cont.innerHTML = diferenciasCelHTML() + (filas.length ? filas.map(({ x, ofertas }) => {
     const costoPct = num(x.costo_crc) > 0 ? Math.round((num(x.precio_venta_crc) / num(x.costo_crc) - 1) * 1000) / 10 : 0;
-    const otras = ofertas.map(o => `${esc(o.distribuidor)} ${money(o.costo_crc)}`).join(' Â· ');
+    const otras = ofertas.map(o => `${esc(o.distribuidor)} ${money(o.costo_crc)}`).join(' · ');
     const ft = fotoUrl(x);
     return `<div class="prod prod-foto" data-sm-id="${esc(String(x.id))}">
       <div class="foto" data-sm-foto="${esc(String(x.id))}" style="cursor:zoom-in">${ft ? `<img src="${esc(ft)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='./icons/icon-192-v2.png';this.classList.add('logo-fallback')">` : `<img src="./icons/icon-192-v2.png" alt="" class="logo-fallback">`}</div>
       <div class="info">
         <div class="nom">${esc(x.nombre)}</div>
-        <div class="mar">${esc(x.marca||'')}${x.ml ? ' Â· ' + esc(x.ml) + ' ml' : ''}</div>
+        <div class="mar">${esc(x.marca||'')}${x.ml ? ' · ' + esc(x.ml) + ' ml' : ''}</div>
         <div class="fila">
           <span class="precio">${money(x.precio_venta_crc)}</span>
           <span class="pagos">2 pagos ${money(x.precio_pagos_crc)}</span>
         </div>
         <div class="fila" style="margin-top:3px">
-          <span style="font-size:12px;color:var(--blue)">ðŸ’µ Costo ${money(x.costo_crc)}</span>
+          <span style="font-size:12px;color:var(--blue)">💵 Costo ${money(x.costo_crc)}</span>
           <span style="font-size:12px;color:var(--green)">Margen ${costoPct}%</span>
         </div>
         <div class="fila" style="margin-top:6px;gap:6px;flex-wrap:wrap">
-          <span class="stock cero">ðŸ“· Sin Canva</span>
-          <span class="tag">${esc(x.categoria||'â€”')}</span>
-          ${!x.descripcion ? `<span class="tag" style="color:var(--gold2)">ðŸ“ sin texto</span>` : ''}
-          <span class="tag">ðŸ¬ ${esc(x.distribuidor || '')}</span>
-          ${todos ? `<span class="tag" style="color:var(--green)">ðŸ† MÃ¡s barato</span>` : ''}
+          <span class="stock cero">📷 Sin Canva</span>
+          <span class="tag">${esc(x.categoria||'—')}</span>
+          ${!x.descripcion ? `<span class="tag" style="color:var(--gold2)">📝 sin texto</span>` : ''}
+          <span class="tag">🏬 ${esc(x.distribuidor || '')}</span>
+          ${todos ? `<span class="tag" style="color:var(--green)">🏆 Más barato</span>` : ''}
         </div>
-        ${ofertas.length ? `<div class="hint" style="margin-top:4px">TambiÃ©n: ${otras}</div>` : ''}
+        ${ofertas.length ? `<div class="hint" style="margin-top:4px">También: ${otras}</div>` : ''}
         <div class="fila" style="gap:6px;flex-wrap:wrap;margin-top:8px">
-          <button class="btn ghost sm" data-sm-copiar="${esc(String(x.id))}">ðŸ“‹ Copiar ficha</button>
-          <button class="btn sm" data-sm-wa="${esc(String(x.id))}">ðŸ“² Enviar por WhatsApp</button>
+          <button class="btn ghost sm" data-sm-copiar="${esc(String(x.id))}">📋 Copiar ficha</button>
+          <button class="btn sm" data-sm-wa="${esc(String(x.id))}">📲 Enviar por WhatsApp</button>
         </div>
       </div>
     </div>`;
-  }).join('') : `<div class="card"><div class="hint">No hay productos que coincidan con la bÃºsqueda.</div></div>`);
+  }).join('') : `<div class="card"><div class="hint">No hay productos que coincidan con la búsqueda.</div></div>`);
   cont.querySelectorAll('[data-sm-foto]').forEach(el => {
     el.onclick = () => {
       const x = (sinmini.items || []).find(z => String(z.id) === el.dataset.smFoto);
@@ -2836,7 +2836,7 @@ function pintarListaSinMini(){
   cont.querySelectorAll('[data-sm-copiar]').forEach(b => {
     b.onclick = () => {
       const x = (sinmini.items || []).find(z => String(z.id) === b.dataset.smCopiar);
-      if(x) copiar(textoFichaSinMiniCel(x), 'ðŸ“‹ Ficha completa copiada');
+      if(x) copiar(textoFichaSinMiniCel(x), '📋 Ficha completa copiada');
     };
   });
   cont.querySelectorAll('[data-sm-wa]').forEach(b => {
@@ -2845,12 +2845,12 @@ function pintarListaSinMini(){
       if(!x) return;
       const texto = textoFichaSinMiniCel(x);
       try {
-        toast('ðŸ§¾ Armando la fichaâ€¦');
+        toast('🧾 Armando la ficha…');
         const blob = await fichaSinMiniaturaCel(x);
-        await entregarImagen(blob, 'ðŸ§¾ Ficha copiada â€” pegala en el chat', texto);
+        await entregarImagen(blob, '🧾 Ficha copiada — pegala en el chat', texto);
         setTimeout(() => abrirWhatsApp(texto, ''), 700);
       } catch(e) {
-        await copiar(texto, 'ðŸ“‹ CopiÃ© el texto: pegala en WhatsApp');
+        await copiar(texto, '📋 Copié el texto: pegala en WhatsApp');
         abrirWhatsApp(texto, '');
       }
     };
@@ -2866,12 +2866,12 @@ function textoCobro(c){
   if(sel.v) return textoCobroCel(sel.v);
   const cli = (c && c.ventas) ? c : { nombre: (c && (c.cliente || c.nombre)) || '', ventas: c ? [c] : [] };
   const total = (cli.ventas || []).reduce((s, v) => s + num(v.saldo), 0);
-  return `Â¡Hola ${primerNombreDe(cli.nombre)}! ðŸ‘‹\nTenÃ©s un saldo pendiente de ${money(total)}.`;
+  return `¡Hola ${primerNombreDe(cli.nombre)}! 👋\nTenés un saldo pendiente de ${money(total)}.`;
 }
 
-// Mientras la PC no aplica un abono, Google todavÃ­a muestra el saldo viejo.
-// Esto descuenta los abonos reciÃ©n hechos para que la venta no reaparezca
-// en Por cobrar despuÃ©s de haberla cobrado.
+// Mientras la PC no aplica un abono, Google todavía muestra el saldo viejo.
+// Esto descuenta los abonos recién hechos para que la venta no reaparezca
+// en Por cobrar después de haberla cobrado.
 function aplicarAbonosPendientes(lista){
   if(!abonosPendientes.length) return lista;
   const out = [];
@@ -2880,7 +2880,7 @@ function aplicarAbonosPendientes(lista){
     const pend = abonosPendientes.filter(a => String(a.venta_id) === String(c.venta_id));
     if(!pend.length){ out.push(c); continue; }
     const noAplicados = pend.filter(a => !(num(c.saldo) <= num(a.saldoAntes) - num(a.monto) + 0.5));
-    if(!noAplicados.length){ out.push(c); continue; }  // la PC ya lo aplicÃ³
+    if(!noAplicados.length){ out.push(c); continue; }  // la PC ya lo aplicó
     const total = noAplicados.reduce((s,a) => s + num(a.monto), 0);
     const saldo = Math.max(0, num(c.saldo) - total);
     if(saldo > 0.5){
@@ -2894,13 +2894,13 @@ function aplicarAbonosPendientes(lista){
     }
   }
   // Un abono pendiente se quita solo cuando la PC lo confirma (el saldo baja o la
-  // venta sale de la lista). No tiene vencimiento: si la PC estÃ¡ apagada, queda.
+  // venta sale de la lista). No tiene vencimiento: si la PC está apagada, queda.
   abonosPendientes = quedan;
   guardarLS(LS.abonosPend, abonosPendientes);
   return out;
 }
 
-// Abonos registrados desde el celular que la PC todavÃ­a no confirmÃ³.
+// Abonos registrados desde el celular que la PC todavía no confirmó.
 function abonosEsperandoPC(venta_id){
   return abonosPendientes.filter(a => String(a.venta_id) === String(venta_id));
 }
@@ -2910,15 +2910,15 @@ async function cargarCobros(mostrar){
   if(!t){ if(mostrar) toast('Falta la clave en Ajustes', 'error'); return; }
   if(cargandoCobros) return;
   cargandoCobros = true;
-  if(mostrar) toast('Actualizandoâ€¦');
+  if(mostrar) toast('Actualizando…');
   try {
-    // Cobros (pendientes) y NÃºmeros (historial, para la pestaÃ±a Cobrados).
+    // Cobros (pendientes) y Números (historial, para la pestaña Cobrados).
     // Se piden juntos para que al terminar un cobro la venta pase de lado sola.
     const [rc, rn] = await Promise.allSettled([
       fetch(API + '?action=cobros&token=' + encodeURIComponent(t) + '&t=' + Date.now()),
       fetch(API + '?action=numeros&token=' + encodeURIComponent(t) + '&t=' + Date.now())
     ]);
-    if(rc.status !== 'fulfilled') throw (rc.reason || new Error('Sin seÃ±al'));
+    if(rc.status !== 'fulfilled') throw (rc.reason || new Error('Sin señal'));
     const j = await rc.value.json();
     if(!j || !j.ok) throw new Error((j && j.error) || 'No se pudo leer la lista');
     cobros = Array.isArray(j.cobros) ? j.cobros : [];
@@ -2943,7 +2943,7 @@ async function cargarCobros(mostrar){
     if(mostrar) toast('Cobros actualizados');
   } catch(e) {
     cobrosError = /desconocida/i.test(e.message)
-      ? 'Falta actualizar el script de Google (versiÃ³n 1.1).'
+      ? 'Falta actualizar el script de Google (versión 1.1).'
       : e.message;
     if(vista === 'cobros' || vista === 'numeros') render();
     if(mostrar) toast(cobrosError, 'error');
@@ -2952,8 +2952,8 @@ async function cargarCobros(mostrar){
   }
 }
 
-// Ventas ya pagadas: las oficiales vienen en NUMEROS.ventas y las del telÃ©fono
-// que todavÃ­a no aplicÃ³ la PC se sacan de la copia local.
+// Ventas ya pagadas: las oficiales vienen en NUMEROS.ventas y las del teléfono
+// que todavía no aplicó la PC se sacan de la copia local.
 function ventasCobradasCel(){
   const base = (nums && Array.isArray(nums.ventas)) ? nums.ventas : [];
   const oficiales = base.filter(v => num(v.saldo) <= 0.5);
@@ -2966,10 +2966,10 @@ function ventasCobradasCel(){
 
 function filaCobradoCel(v){
   const fecha = v.fecha ? String(v.fecha).slice(0,10).split('-').reverse().join('/') : '';
-  const cant = num(v.cantidad) > 1 ? ' Â· ' + num(v.cantidad) + ' u.' : '';
+  const cant = num(v.cantidad) > 1 ? ' · ' + num(v.cantidad) + ' u.' : '';
   const telOk = String(v.telefono || '').replace(/\D/g,'').length >= 8;
   return `<div class="prod" style="cursor:default">
-    <div class="foto" style="font-size:20px">âœ…</div>
+    <div class="foto" style="font-size:20px">✅</div>
     <div class="info">
       <div class="nom" style="color:var(--green)">${esc(v.cliente)}</div>
       <div class="mar">${esc(v.perfume || '')}${cant}</div>
@@ -2984,9 +2984,9 @@ function filaCobradoCel(v){
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;align-items:center;align-self:center">
-      ${telOk ? `<span data-gracias-cobrado="${esc(v.id)}" style="font-size:20px;color:var(--gold2);cursor:pointer" title="Mandar agradecimiento">ðŸ™</span>` : ''}
-      ${v.local && v.pendiente ? `<span data-factura-cobrado="${esc(v.id)}" style="font-size:18px;color:var(--green);cursor:pointer" title="Factura">ðŸ“²</span>` : ''}
-      ${v.local && v.pendiente ? `<span data-editar-cobrado="${esc(v.id)}" style="font-size:18px;color:var(--gold2);cursor:pointer" title="Editar cliente (esperando la PC)">âœŽ</span>` : ''}
+      ${telOk ? `<span data-gracias-cobrado="${esc(v.id)}" style="font-size:20px;color:var(--gold2);cursor:pointer" title="Mandar agradecimiento">🙏</span>` : ''}
+      ${v.local && v.pendiente ? `<span data-factura-cobrado="${esc(v.id)}" style="font-size:18px;color:var(--green);cursor:pointer" title="Factura">📲</span>` : ''}
+      ${v.local && v.pendiente ? `<span data-editar-cobrado="${esc(v.id)}" style="font-size:18px;color:var(--gold2);cursor:pointer" title="Editar cliente (esperando la PC)">✎</span>` : ''}
     </div>
   </div>`;
 }
@@ -3013,7 +3013,7 @@ function pintarCobros(app){
   app.innerHTML = `
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
       <h3 style="margin:0;flex:1">Cobros</h3>
-      <button class="btn ghost sm" id="cb-ref" title="Actualizar">âŸ³</button>
+      <button class="btn ghost sm" id="cb-ref" title="Actualizar">⟳</button>
     </div>
     <div class="card" style="display:flex;gap:10px;align-items:center">
       <div style="flex:1">
@@ -3029,10 +3029,10 @@ function pintarCobros(app){
       <button class="btn ${esCobrados ? 'ghost' : ''} sm" data-cb-f="porcobrar">Por cobrar ${pendientes.length}</button>
       <button class="btn ${esCobrados ? '' : 'ghost'} sm" data-cb-f="cobrados">Cobrados ${cobrados.length}</button>
     </div>
-    ${!esCobrados && atras ? `<div class="aviso">âš ï¸ ${atras} con abono vencido. Tocalo para mandarle el recordatorio.</div>` : ''}
+    ${!esCobrados && atras ? `<div class="aviso">⚠️ ${atras} con abono vencido. Tocalo para mandarle el recordatorio.</div>` : ''}
     ${cobrosError ? `<div class="aviso">${esc(cobrosError)}</div>` : ''}
-    ${esCobrados && !nums ? `<div class="aviso">${numsError ? esc(numsError) : 'Cargando las ventas cobradasâ€¦'}</div>` : ''}
-    <div class="buscador"><span>ðŸ”</span><input id="cb-q" placeholder="Buscar cliente o perfumeâ€¦" autocomplete="off"></div>
+    ${esCobrados && !nums ? `<div class="aviso">${numsError ? esc(numsError) : 'Cargando las ventas cobradas…'}</div>` : ''}
+    <div class="buscador"><span>🔍</span><input id="cb-q" placeholder="Buscar cliente o perfume…" autocomplete="off"></div>
     <div id="cb-confirmacion" class="aviso ok" style="display:none"></div>
     <div id="cb-lista"></div>`;
 
@@ -3042,10 +3042,10 @@ function pintarCobros(app){
       !q || norm(c.cliente).includes(q) || norm(c.producto || c.perfume).includes(q));
     const cont = $('#cb-lista');
     if(!lista.length){
-      const em = esCobrados ? 'âœ…' : 'ðŸ”';
+      const em = esCobrados ? '✅' : '🔍';
       const txt = esCobrados
-        ? 'TodavÃ­a no hay ventas cobradas.'
-        : (q ? 'No encontrÃ© ese cliente.' : 'No hay clientes con saldo pendiente.');
+        ? 'Todavía no hay ventas cobradas.'
+        : (q ? 'No encontré ese cliente.' : 'No hay clientes con saldo pendiente.');
       cont.innerHTML = `<div class="vacio"><span class="em">${em}</span>${txt}</div>`;
       return;
     }
@@ -3085,25 +3085,25 @@ function pintarCobros(app){
       const atrasado = num(c.atrasado) === 1;
       const esLocal = String(c.venta_id).startsWith('local-');
       const fecha = c.proximo ? String(c.proximo).slice(0,10).split('-').reverse().join('/') : '';
-      const cant = num(c.cantidad) > 1 ? ' Â· ' + num(c.cantidad) + ' u.' : '';
+      const cant = num(c.cantidad) > 1 ? ' · ' + num(c.cantidad) + ' u.' : '';
       return `<div class="prod" data-cobro="${esc(c.venta_id)}">
-        <div class="foto" style="font-size:20px">ðŸ’°</div>
+        <div class="foto" style="font-size:20px">💰</div>
         <div class="info">
           <div class="nom" style="color:${atrasado ? 'var(--red)' : 'var(--green)'}">${esc(c.cliente)}</div>
           <div class="mar">${esc(c.producto || '')}${cant}</div>
           <div class="fila">
             <span class="precio">${money(c.saldo)}</span>
-            <span class="pagos">${fecha ? (atrasado ? 'venciÃ³ ' : 'vence ') + fecha : ''}</span>
+            <span class="pagos">${fecha ? (atrasado ? 'venció ' : 'vence ') + fecha : ''}</span>
           </div>
           <div class="fila" style="margin-top:4px;gap:6px;flex-wrap:wrap">
             <span class="tag">Abonado ${money(c.abonado)} de ${money(c.total)}</span>
-            ${abonosEsperandoPC(c.venta_id).length ? `<span class="tag" style="color:var(--gold2)">â³ Abono de ${money(abonosEsperandoPC(c.venta_id).reduce((s, a) => s + num(a.monto), 0))} esperando la PC</span>` : ''}
+            ${abonosEsperandoPC(c.venta_id).length ? `<span class="tag" style="color:var(--gold2)">⏳ Abono de ${money(abonosEsperandoPC(c.venta_id).reduce((s, a) => s + num(a.monto), 0))} esperando la PC</span>` : ''}
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;align-items:center;align-self:center">
-          ${abonosOn() && !esLocal ? (abonosEsperandoPC(c.venta_id).length ? `<span style="font-size:20px;opacity:.35" title="Esperando que la PC confirme el abono anterior">ðŸ’µ</span>` : `<span data-abonar="${esc(c.venta_id)}" style="font-size:20px;color:var(--gold2);cursor:pointer" title="Registrar abono">ðŸ’µ</span>`) : ''}
-          <span data-editar-cobro="${esc(c.venta_id)}" style="font-size:18px;color:var(--gold2);cursor:pointer" title="${esLocal ? 'Editar cliente (esperando la PC)' : 'Editar cobro'}">âœŽ</span>
-          <span style="font-size:19px;color:var(--green);cursor:pointer" title="Mandar recordatorio">ðŸ“²</span>
+          ${abonosOn() && !esLocal ? (abonosEsperandoPC(c.venta_id).length ? `<span style="font-size:20px;opacity:.35" title="Esperando que la PC confirme el abono anterior">💵</span>` : `<span data-abonar="${esc(c.venta_id)}" style="font-size:20px;color:var(--gold2);cursor:pointer" title="Registrar abono">💵</span>`) : ''}
+          <span data-editar-cobro="${esc(c.venta_id)}" style="font-size:18px;color:var(--gold2);cursor:pointer" title="${esLocal ? 'Editar cliente (esperando la PC)' : 'Editar cobro'}">✎</span>
+          <span style="font-size:19px;color:var(--green);cursor:pointer" title="Mandar recordatorio">📲</span>
         </div>
       </div>`;
     }).join('');
@@ -3161,10 +3161,10 @@ function mostrarCobroPagado(c, monto){
   const el = $('#cb-confirmacion');
   if(!el) return;
   const telOk = String(c.telefono || '').replace(/\D/g,'').length >= 8;
-  el.innerHTML = `<div>âœ… Pago de ${money(monto)} registrado Â· ${esc(c.cliente)}</div>
-    <div style="font-size:12px;margin-top:4px">ðŸŽ‰ La venta quedÃ³ <b>pagada</b>. Te preparÃ© el agradecimiento en WhatsApp: pegÃ¡ y enviÃ¡.</div>
+  el.innerHTML = `<div>✅ Pago de ${money(monto)} registrado · ${esc(c.cliente)}</div>
+    <div style="font-size:12px;margin-top:4px">🎉 La venta quedó <b>pagada</b>. Te preparé el agradecimiento en WhatsApp: pegá y enviá.</div>
     <div class="acciones" style="margin-top:8px;justify-content:flex-end;gap:8px;flex-wrap:wrap">
-      ${telOk ? '<button class="btn sm" id="cb-gracias-pagada">ðŸ™ Reenviar agradecimiento</button>' : ''}
+      ${telOk ? '<button class="btn sm" id="cb-gracias-pagada">🙏 Reenviar agradecimiento</button>' : ''}
       <button class="btn ghost sm" id="cb-cerrar-pagada">Cerrar</button>
     </div>`;
   el.style.display = '';
@@ -3181,7 +3181,7 @@ function mostrarCobroPagado(c, monto){
   if(bc) bc.onclick = () => { el.style.display = 'none'; };
 }
 
-// Refresca Cobros cuando el aviso ya se cerrÃ³ (o a los 150 s como mÃ¡ximo),
+// Refresca Cobros cuando el aviso ya se cerró (o a los 150 s como máximo),
 // para que la venta aparezca en Cobrados sin borrar el agradecimiento.
 function programarRefrescoCobros(intentos = 0){
   setTimeout(() => {
@@ -3195,10 +3195,10 @@ function programarRefrescoCobros(intentos = 0){
   }, 25000);
 }
 
-// Rehace el plan de un cobro despuÃ©s de un abono con la MISMA regla que la PC:
+// Rehace el plan de un cobro después de un abono con la MISMA regla que la PC:
 // la cuota que toca queda pagada (aunque sea parcial), el faltante se suma al
-// Ãºltimo pago y, si el pago parcial era el Ãºltimo, se abre una cuota nueva en
-// la prÃ³xima quincena (sin recargo). Sirve para que la factura que se manda por
+// último pago y, si el pago parcial era el último, se abre una cuota nueva en
+// la próxima quincena (sin recargo). Sirve para que la factura que se manda por
 // WhatsApp salga bien al instante, sin esperar a que la PC publique COBROS.
 function reflowCobroCel(c, monto, fecha){
   const total = num(c && c.total);
@@ -3219,7 +3219,7 @@ function reflowCobroCel(c, monto, fecha){
     t: String((x && (x.t || x.tipo)) || 'abono'),
   })).filter(x => x.m > 0.5 && x.f);
 
-  // Sin plan (cachÃ© viejo) no se toca nada raro: solo se descuenta el saldo.
+  // Sin plan (caché viejo) no se toca nada raro: solo se descuenta el saldo.
   if(!filas.length || !(total > 0)){
     return Object.assign({}, c, {
       abonado: num(c && c.abonado) + num(monto),
@@ -3311,13 +3311,13 @@ async function enviarFacturaAbonoCel(cobro){
   const tel = String(cobro.telefono || '').replace(/\D/g, '');
   try {
     const r = await facturaCelDocumento(cobro, 'factura');
-    await entregarImagen(r.png, 'ðŸ§¾ Factura copiada â€” pegala en el chat', r.texto);
+    await entregarImagen(r.png, '🧾 Factura copiada — pegala en el chat', r.texto);
     if(tel) setTimeout(() => abrirWhatsApp(r.texto, tel), 700);
   } catch(e){
-    // Si el telÃ©fono no pudo armar la imagen, al menos manda el texto.
+    // Si el teléfono no pudo armar la imagen, al menos manda el texto.
     try {
       const txt = textoDocumentoCel(cobro, 'factura');
-      await copiar(txt, 'ðŸ“‹ CopiÃ© el mensaje del abono');
+      await copiar(txt, '📋 Copié el mensaje del abono');
       if(tel) setTimeout(() => abrirWhatsApp(txt, tel), 400);
     } catch(e2){ toast('No pude mandar el WhatsApp: ' + (e2.message || e.message), 'error'); }
   }
@@ -3327,7 +3327,7 @@ function abrirAbono(c){
   if(!c) return;
   const esperando = abonosEsperandoPC(c.venta_id);
   if(esperando.length){
-    return toast('Ya hay un abono de ' + money(esperando.reduce((s, a) => s + num(a.monto), 0)) + ' esperando la PC. EsperÃ¡ a que se confirme.', 'error');
+    return toast('Ya hay un abono de ' + money(esperando.reduce((s, a) => s + num(a.monto), 0)) + ' esperando la PC. Esperá a que se confirme.', 'error');
   }
   const saldo = num(c.saldo);
   const pend = Math.max(num(c.pendientes), 1);
@@ -3339,12 +3339,12 @@ function abrirAbono(c){
     <div class="hoja">
       <div class="agarre"></div>
       <h2>Registrar abono</h2>
-      <div class="sub">${esc(c.cliente)} Â· ${esc(c.producto || '')}</div>
+      <div class="sub">${esc(c.cliente)} · ${esc(c.producto || '')}</div>
       <div class="aviso" style="margin:12px 0">Saldo pendiente: <b>${money(saldo)}</b></div>
-      <label class="f"><span>Monto del abono â‚¡</span><input id="ab-monto" type="number" min="1" step="100" value="${sugerido}" inputmode="numeric"></label>
+      <label class="f"><span>Monto del abono ₡</span><input id="ab-monto" type="number" min="1" step="100" value="${sugerido}" inputmode="numeric"></label>
       <label class="f"><span>Fecha</span><input id="ab-fecha" type="date" value="${fechaHoy}"></label>
       <div id="ab-resumen" class="hint"></div>
-      <div class="hint" style="margin:4px 0">El abono se acomoda solo: la cuota que toca queda pagada (aunque sea parcial) y lo que falte se suma al Ãºltimo pago.</div>
+      <div class="hint" style="margin:4px 0">El abono se acomoda solo: la cuota que toca queda pagada (aunque sea parcial) y lo que falte se suma al último pago.</div>
       <div style="display:grid;gap:8px;margin-top:10px">
         <button class="btn" id="ab-guardar">Registrar abono</button>
         <button class="btn ghost" id="ab-cancelar">Cancelar</button>
@@ -3355,7 +3355,7 @@ function abrirAbono(c){
   registrarCapa(() => { wrap.innerHTML = ''; });
   const act = () => {
     const m = Math.min(num($('#ab-monto').value), saldo);
-    $('#ab-resumen').textContent = m > 0 ? `QuedarÃ­a un saldo de ${money(Math.max(0, saldo - m))}` : '';
+    $('#ab-resumen').textContent = m > 0 ? `Quedaría un saldo de ${money(Math.max(0, saldo - m))}` : '';
   };
   $('#ab-monto').addEventListener('input', act);
   act();
@@ -3365,10 +3365,10 @@ function abrirAbono(c){
     const t = token();
     if(!t) return toast('Falta la clave en Acceso', 'error');
     const monto = Math.min(num($('#ab-monto').value), saldo);
-    if(!(monto > 0)) return toast('EscribÃ­ el monto del abono', 'error');
+    if(!(monto > 0)) return toast('Escribí el monto del abono', 'error');
     const fecha = $('#ab-fecha').value || fechaHoy;
     const btn = $('#ab-guardar');
-    btn.disabled = true; btn.textContent = 'Registrandoâ€¦';
+    btn.disabled = true; btn.textContent = 'Registrando…';
     try {
       const marca = '[[KQV:' + JSON.stringify({ venta_id: Number(c.venta_id), repartir: true }) + ']]';
       const r = await fetch(API, {
@@ -3382,17 +3382,17 @@ function abrirAbono(c){
         })
       });
       const j = await r.json();
-      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazÃ³ el abono');
+      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazó el abono');
       cerrar();
       const restante = Math.max(0, saldo - monto);
       // Plan nuevo con la regla de la PC (cuota pagada aunque sea parcial,
-      // faltante al Ãºltimo pago y cuota nueva si era el Ãºltimo).
+      // faltante al último pago y cuota nueva si era el último).
       const cobroNuevo = reflowCobroCel(c, monto, fecha);
       // Guarda el abono como pendiente hasta que la PC lo refleje en COBROS,
-      // asÃ­ la venta no reaparece con el saldo viejo al refrescar.
+      // así la venta no reaparece con el saldo viejo al refrescar.
       abonosPendientes.push({ venta_id: Number(c.venta_id), monto, saldoAntes: saldo, fecha, ts: Date.now() });
       guardarLS(LS.abonosPend, abonosPendientes);
-      // Refleja el abono de inmediato en el telÃ©fono: si terminÃ³ de pagar,
+      // Refleja el abono de inmediato en el teléfono: si terminó de pagar,
       // la venta sale de Por cobrar y se ofrece el agradecimiento en el acto.
       const idx = cobros.findIndex(x => String(x.venta_id) === String(c.venta_id));
       if(idx >= 0){
@@ -3403,10 +3403,10 @@ function abrirAbono(c){
       if(vista === 'cobros') render();
       if(restante <= 0.5){
         mostrarCobroPagado(c, monto);
-        // Agradecimiento automÃ¡tico: sticker listo + WhatsApp del cliente.
+        // Agradecimiento automático: sticker listo + WhatsApp del cliente.
         setTimeout(() => enviarGraciasAutomatica(c), 500);
       } else {
-        mostrarConfirmacionCobro(`âœ… Abono de ${money(monto)} anotado Â· ${c.cliente} Â· Saldo ${money(restante)}`);
+        mostrarConfirmacionCobro(`✅ Abono de ${money(monto)} anotado · ${c.cliente} · Saldo ${money(restante)}`);
         // Igual que la PC: factura con el remanente al WhatsApp del cliente.
         setTimeout(() => enviarFacturaAbonoCel(cobroNuevo), 600);
       }
@@ -3419,22 +3419,22 @@ function abrirAbono(c){
   };
 }
 
-// Corregir el cliente de una venta que todavÃ­a estÃ¡ esperando a la PC.
-// No toca nada de la PC: se guarda en el telÃ©fono y viaja como movimiento
-// "nota", asÃ­ la PC lo aplica sola cuando abra la app.
+// Corregir el cliente de una venta que todavía está esperando a la PC.
+// No toca nada de la PC: se guarda en el teléfono y viaja como movimiento
+// "nota", así la PC lo aplica sola cuando abra la app.
 function abrirEditarClienteLocal(c){
   if(!c) return;
   const movId = String(c.venta_id || '').replace(/^local-/, '');
   const venta = ventasLocales().find(x => String(x.id) === movId);
-  if(!venta) return toast('No encontrÃ© esa venta en este telÃ©fono', 'error');
+  if(!venta) return toast('No encontré esa venta en este teléfono', 'error');
   const wrap = $('#hoja-wrap');
   wrap.innerHTML = `<div class="hoja-fondo"><div class="hoja">
     <div class="agarre"></div>
     <h2>Editar cliente</h2>
     <div class="sub">${esc(c.producto || '')}</div>
-    <div class="aviso" style="margin:12px 0">Esta venta todavÃ­a no llegÃ³ a la computadora. El cambio queda guardado acÃ¡ y se aplica solo cuando la PC abra.</div>
+    <div class="aviso" style="margin:12px 0">Esta venta todavía no llegó a la computadora. El cambio queda guardado acá y se aplica solo cuando la PC abra.</div>
     <label class="f"><span>Cliente</span><input id="el-cli" value="${esc(venta.cliente || '')}" autocomplete="off"></label>
-    <label class="f"><span>TelÃ©fono</span><input id="el-tel" type="tel" value="${esc(venta.telefono || '')}" inputmode="tel" autocomplete="off"></label>
+    <label class="f"><span>Teléfono</span><input id="el-tel" type="tel" value="${esc(venta.telefono || '')}" inputmode="tel" autocomplete="off"></label>
     <div style="display:grid;gap:8px;margin-top:10px">
       <button class="btn" id="el-guardar">Guardar cambios</button>
       <button class="btn ghost" id="el-cancelar">Cancelar</button>
@@ -3450,9 +3450,9 @@ function abrirEditarClienteLocal(c){
     const cliente = $('#el-cli').value.trim();
     const telefono = $('#el-tel').value.trim();
     if(!cliente) return toast('Falta el nombre del cliente', 'error');
-    if(!telefono) return toast('Falta el telÃ©fono del cliente', 'error');
+    if(!telefono) return toast('Falta el teléfono del cliente', 'error');
     const btn = $('#el-guardar');
-    btn.disabled = true; btn.textContent = 'Guardandoâ€¦';
+    btn.disabled = true; btn.textContent = 'Guardando…';
     try {
       const marca = '[[KQV:' + JSON.stringify({ venta_editar_mov: movId, cliente, telefono }) + ']]';
       const r = await fetch(API, {
@@ -3466,7 +3466,7 @@ function abrirEditarClienteLocal(c){
         })
       });
       const j = await r.json();
-      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazÃ³ la correcciÃ³n');
+      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazó la corrección');
       const lista = ventasLocales();
       const idx = lista.findIndex(x => String(x.id) === movId);
       if(idx >= 0){
@@ -3479,7 +3479,7 @@ function abrirEditarClienteLocal(c){
       }
       cerrar();
       if(vista === 'cobros') render();
-      mostrarConfirmacionCobro(`âœ… Cliente corregido Â· ${cliente}. Se aplica solo cuando la PC abra.`);
+      mostrarConfirmacionCobro(`✅ Cliente corregido · ${cliente}. Se aplica solo cuando la PC abra.`);
     } catch(e){
       toast(e.message || 'No se pudo guardar', 'error');
       btn.disabled = false; btn.textContent = 'Guardar cambios';
@@ -3487,7 +3487,7 @@ function abrirEditarClienteLocal(c){
   };
 }
 
-// Editar un cobro existente: cliente, telÃ©fono y plan de pagos.
+// Editar un cobro existente: cliente, teléfono y plan de pagos.
 function abrirEditarCobro(c){
   if(!c) return;
   const totalBase = num(c.total);
@@ -3518,7 +3518,7 @@ function abrirEditarCobro(c){
     <h2>Editar cobro</h2>
     <div class="sub">${esc(c.producto || '')}</div>
     <label class="f"><span>Cliente</span><input id="ec-cli" value="${esc(c.cliente || '')}" autocomplete="off"></label>
-    <label class="f"><span>TelÃ©fono</span><input id="ec-tel" type="tel" value="${esc(c.telefono || '')}" inputmode="tel" autocomplete="off"></label>
+    <label class="f"><span>Teléfono</span><input id="ec-tel" type="tel" value="${esc(c.telefono || '')}" inputmode="tel" autocomplete="off"></label>
     <label class="f"><span>Forma de pago</span><select id="ec-tipo">
       <option value="pagos">A 2 pagos</option>
       <option value="pagos3">A 3 pagos</option>
@@ -3526,17 +3526,17 @@ function abrirEditarCobro(c){
       <option value="pagos5">A 5 pagos</option>
       <option value="pagos_sin_recargo">A 2 pagos sin recargo</option>
       <option value="un_pago_abono">A 1 pago con abono (sin recargo)</option>
-      <option value="un_pago_interes">A 1 pago con interÃ©s (15%)</option>
+      <option value="un_pago_interes">A 1 pago con interés (15%)</option>
     </select></label>
     <div class="aviso" id="ec-info" style="margin:10px 0"></div>
     ${conPagos ? `
-    <div class="titulo" style="margin:10px 0 6px">âž• Agregar perfume a esta cuenta</div>
+    <div class="titulo" style="margin:10px 0 6px">➕ Agregar perfume a esta cuenta</div>
     <label class="f"><span>Perfume</span>
-      <input id="ec-prod" list="ec-prod-list" placeholder="EscribÃ­ el nombreâ€¦" autocomplete="off">
+      <input id="ec-prod" list="ec-prod-list" placeholder="Escribí el nombre…" autocomplete="off">
       <datalist id="ec-prod-list">${datos.inventario.filter(p => stockLocalDe(p) > 0).map(p => `<option value="${esc(p.nombre)}">${esc(money(p.precio_crc))}</option>`).join('')}</datalist>
     </label>
     <div style="display:grid;grid-template-columns:1fr 86px;gap:8px;align-items:end">
-      <button class="btn ghost sm" id="ec-prod-add" type="button">âž• Agregar a la cuenta</button>
+      <button class="btn ghost sm" id="ec-prod-add" type="button">➕ Agregar a la cuenta</button>
       <label class="f"><span>Cant.</span><input id="ec-prod-cant" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
     </div>
     <div id="ec-nuevos" class="hint" style="margin:6px 0"></div>
@@ -3545,11 +3545,11 @@ function abrirEditarCobro(c){
     <div id="ec-plan"></div>
     <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
       <span id="ec-suma" class="hint" style="flex:1"></span>
-      <button class="btn ghost sm" id="ec-repartir" type="button">âš– Repartir</button>
+      <button class="btn ghost sm" id="ec-repartir" type="button">⚖ Repartir</button>
     </div>
     <div class="hint" id="ec-aviso"></div>
     <div style="display:grid;gap:8px;margin-top:10px">
-      <button class="btn ghost" id="ec-proforma" type="button">ðŸ“„ Proforma</button>
+      <button class="btn ghost" id="ec-proforma" type="button">📄 Proforma</button>
       <button class="btn" id="ec-guardar">Guardar cambios</button>
       <button class="btn ghost" id="ec-cancelar">Cancelar</button>
     </div>
@@ -3570,7 +3570,7 @@ function abrirEditarCobro(c){
     const el = $('#ec-info');
     if(el){
       const rec = recargoDe(tipo);
-      let html = `<b>Pendiente:</b> ${money(conPagos ? saldoBase : totalBase)} Â· <b>Ya pagado:</b> ${money(pagadoBase)}`;
+      let html = `<b>Pendiente:</b> ${money(conPagos ? saldoBase : totalBase)} · <b>Ya pagado:</b> ${money(pagadoBase)}`;
       if(nuevos.length){
         const n = planDe(tipo);
         html += `<br><b>Perfume${nuevos.length === 1 ? '' : 's'} nuevo${nuevos.length === 1 ? '' : 's'}:</b> ${money(totalNuevos())} (${n} pago${n === 1 ? '' : 's'}${rec > 0 ? ` +${rec}%` : ''})`;
@@ -3581,10 +3581,10 @@ function abrirEditarCobro(c){
     const cont = $('#ec-nuevos');
     if(cont){
       cont.innerHTML = nuevos.map((n, i) => `<div style="display:flex;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)">
-        <span style="flex:1;min-width:0">${esc(n.nombre)} Ã— ${n.cantidad}</span>
+        <span style="flex:1;min-width:0">${esc(n.nombre)} × ${n.cantidad}</span>
         <b>${money(num(n.precio_crc) * n.cantidad)}</b>
-        <span data-ec-quitar="${i}" style="color:var(--red);cursor:pointer;padding:0 4px">âœ•</span>
-      </div>`).join('') || '<span class="muted">TodavÃ­a no agregaste ningÃºn perfume.</span>';
+        <span data-ec-quitar="${i}" style="color:var(--red);cursor:pointer;padding:0 4px">✕</span>
+      </div>`).join('') || '<span class="muted">Todavía no agregaste ningún perfume.</span>';
       cont.querySelectorAll('[data-ec-quitar]').forEach(b => {
         b.onclick = () => {
           nuevos.splice(+b.dataset.ecQuitar, 1);
@@ -3600,10 +3600,10 @@ function abrirEditarCobro(c){
     const dif = Math.round(objetivoPend() - s);
     const el = $('#ec-suma'), aviso = $('#ec-aviso');
     if(el){
-      el.textContent = dif === 0 ? `Pendiente en el plan ${money(s)} Â· cuadra âœ“` : `Pendiente en el plan ${money(s)} Â· ${dif > 0 ? 'falta' : 'sobra'} ${money(Math.abs(dif))}`;
+      el.textContent = dif === 0 ? `Pendiente en el plan ${money(s)} · cuadra ✓` : `Pendiente en el plan ${money(s)} · ${dif > 0 ? 'falta' : 'sobra'} ${money(Math.abs(dif))}`;
       el.style.color = dif === 0 ? 'var(--green)' : 'var(--gold2)';
     }
-    if(aviso) aviso.textContent = dif === 0 ? '' : 'Al guardar se ajusta el Ãºltimo pago pendiente.';
+    if(aviso) aviso.textContent = dif === 0 ? '' : 'Al guardar se ajusta el último pago pendiente.';
   };
 
   // Rehace SOLO los pagos pendientes (los pagados no se tocan). En una cuenta
@@ -3644,7 +3644,7 @@ function abrirEditarCobro(c){
         if(!filas[i] || filas[i].pagada || !inp.value) return;
         filas[i].fecha = inp.value;
         // Los pagos pendientes que siguen se corren solos a las quincenas siguientes
-        // (ej.: el 1.Âº pasa al 16/12 y el 2.Âº pasa al 01/01). Los montos no cambian.
+        // (ej.: el 1.º pasa al 16/12 y el 2.º pasa al 01/01). Los montos no cambian.
         const siguientes = filas.map((f, k) => (!f.pagada && k > i) ? k : -1).filter(k => k >= 0);
         if(siguientes.length){
           const fechas = cuotasProg(inp.value, siguientes.length + 1).slice(1);
@@ -3673,9 +3673,9 @@ function abrirEditarCobro(c){
       const q = norm($('#ec-prod').value);
       const p = datos.inventario.find(x => norm(x.nombre) === q)
         || datos.inventario.find(x => q && norm(x.nombre).includes(q));
-      if(!p) return toast('ElegÃ­ un perfume de la lista', 'error');
-      if(nuevos.some(n => String(n.producto_id) === String(p.id))) return toast('Ese perfume ya estÃ¡ agregado', 'error');
-      if(String(c.producto || '').split(' + ').some(n => norm(n) === norm(p.nombre))) return toast('Ese perfume ya estÃ¡ en la cuenta', 'error');
+      if(!p) return toast('Elegí un perfume de la lista', 'error');
+      if(nuevos.some(n => String(n.producto_id) === String(p.id))) return toast('Ese perfume ya está agregado', 'error');
+      if(String(c.producto || '').split(' + ').some(n => norm(n) === norm(p.nombre))) return toast('Ese perfume ya está en la cuenta', 'error');
       const cant = Math.max(1, Math.round(num($('#ec-prod-cant').value) || 1));
       const st = stockLocalDe(p);
       if(cant > st) return toast(`Solo hay ${st} de ${p.nombre}`, 'error');
@@ -3697,8 +3697,8 @@ function abrirEditarCobro(c){
   if(btnPro) btnPro.onclick = async () => {
     const nombreCli = $('#ec-cli').value.trim() || c.cliente || '';
     const tel = $('#ec-tel').value.trim() || c.telefono || '';
-    // La cuenta vieja va como una lÃ­nea con su precio de contado aproximado
-    // (el telÃ©fono no tiene el detalle de precios de la venta original).
+    // La cuenta vieja va como una línea con su precio de contado aproximado
+    // (el teléfono no tiene el detalle de precios de la venta original).
     const oldNombres = String(c.producto || '').split(' + ').map(s => s.trim()).filter(Boolean);
     const nViejos = Math.max(1, oldNombres.length);
     const recViejo = recargoDe(String(c.tipo_pago || 'pagos'));
@@ -3723,9 +3723,9 @@ function abrirEditarCobro(c){
       proformaLabels: true,
     };
     try {
-      toast('ðŸ“„ Armando la proformaâ€¦');
+      toast('📄 Armando la proforma…');
       const r = await facturaCelDocumento(vPro, 'proforma');
-      await entregarImagen(r.png, 'ðŸ“„ Proforma copiada â€” pegala en el chat', r.texto);
+      await entregarImagen(r.png, '📄 Proforma copiada — pegala en el chat', r.texto);
       if(tel) setTimeout(() => abrirWhatsApp(r.texto, tel), 700);
     } catch(e){ toast('No pude armar la proforma: ' + e.message, 'error'); }
   };
@@ -3735,7 +3735,7 @@ function abrirEditarCobro(c){
     const cliente = $('#ec-cli').value.trim();
     const telefono = $('#ec-tel').value.trim();
     if(!cliente) return toast('Falta el nombre del cliente', 'error');
-    if(!telefono) return toast('Falta el telÃ©fono del cliente', 'error');
+    if(!telefono) return toast('Falta el teléfono del cliente', 'error');
     const nuevas = filas.map(f => ({ fecha: f.fecha, monto: Math.round(num(f.monto)), tipo: 'abono', pagada: !!f.pagada }));
     const s = nuevas.reduce((a,f)=>a+f.monto,0);
     const dif = Math.round(total - s);
@@ -3745,11 +3745,11 @@ function abrirEditarCobro(c){
       }
     }
     if(nuevas.some(f => f.monto <= 0)) return toast('Los montos deben ser mayores a cero', 'error');
-    if(nuevas.some(f => !/^\d{4}-\d{2}-\d{2}$/.test(f.fecha))) return toast('RevisÃ¡ las fechas de pago', 'error');
+    if(nuevas.some(f => !/^\d{4}-\d{2}-\d{2}$/.test(f.fecha))) return toast('Revisá las fechas de pago', 'error');
     const fv = String(c.fecha_venta || '').slice(0, 10);
     if(fv && nuevas.some(f => f.fecha < fv)) return toast('Las fechas no pueden ser anteriores a la venta', 'error');
     const btn = $('#ec-guardar');
-    btn.disabled = true; btn.textContent = 'Guardandoâ€¦';
+    btn.disabled = true; btn.textContent = 'Guardando…';
     try {
       const marcaObj = { venta_editar: 1, venta_id: Number(c.venta_id), cliente, telefono, tipo_pago: tipo, cuotas: nuevas };
       if(conPagos){
@@ -3769,7 +3769,7 @@ function abrirEditarCobro(c){
         })
       });
       const j = await r.json();
-      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazÃ³ la ediciÃ³n');
+      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazó la edición');
       const idx = cobros.findIndex(x => String(x.venta_id) === String(c.venta_id));
       if(idx >= 0){
         const prox = nuevas.find(f => !f.pagada);
@@ -3789,7 +3789,7 @@ function abrirEditarCobro(c){
       cerrar();
       // window.render: la de esta hoja se llama igual y ya no existe al cerrarla.
       if(vista === 'cobros') window.render();
-      toast('âœ… Cobro enviado a la PC');
+      toast('✅ Cobro enviado a la PC');
       programarRefrescoCobros();
     } catch(e){
       toast(e.message || 'No se pudo editar', 'error');
@@ -3798,29 +3798,29 @@ function abrirEditarCobro(c){
   };
 }
 
-/* ---------------- Mis nÃºmeros (privado: con clave) ---------------- */
+/* ---------------- Mis números (privado: con clave) ---------------- */
 async function cargarNumeros(mostrar){
   const t = token();
   if(!t){ if(mostrar) toast('Falta la clave en Acceso', 'error'); return; }
   if(cargandoNums) return;
   cargandoNums = true;
-  if(mostrar) toast('Actualizandoâ€¦');
+  if(mostrar) toast('Actualizando…');
   try {
-    // Para la pestaÃ±a "Por cobrar" hacen falta los planes de cobro y los costos
+    // Para la pestaña "Por cobrar" hacen falta los planes de cobro y los costos
     if(!cobros.length && !cargandoCobros) cargarCobros(false);
     if(!costos && !cargandoCostos) cargarCostos(false);
     const r = await fetch(API + '?action=numeros&token=' + encodeURIComponent(t) + '&t=' + Date.now());
     const j = await r.json();
-    if(!j || !j.ok) throw new Error((j && j.error) || 'No se pudo leer Mis nÃºmeros');
+    if(!j || !j.ok) throw new Error((j && j.error) || 'No se pudo leer Mis números');
     nums = j.numeros || null;
     numsError = '';
     guardarLS(LS.numeros, { nums: nums, guardado: Date.now() });
     if(vista === 'numeros' || vista === 'cobros') render();
-    if(mostrar) toast('NÃºmeros actualizados');
+    if(mostrar) toast('Números actualizados');
   } catch(e) {
     numsError = /desconocida/i.test(e.message)
-      ? 'Falta actualizar el script de Google (versiÃ³n 1.5).'
-      : (e.message || 'Sin seÃ±al');
+      ? 'Falta actualizar el script de Google (versión 1.5).'
+      : (e.message || 'Sin señal');
     if(vista === 'numeros' || vista === 'cobros') render();
     if(mostrar) toast(numsError, 'error');
   } finally {
@@ -3828,7 +3828,7 @@ async function cargarNumeros(mostrar){
   }
 }
 
-// Sticker de agradecimiento (mismo diseÃ±o que la PC)
+// Sticker de agradecimiento (mismo diseño que la PC)
 async function imagenGraciasCel(v){
   let logo = await cargarBitmap('./logo-gracias.png');
   if(!logo) logo = await cargarBitmap('./logo.png');
@@ -3836,8 +3836,8 @@ async function imagenGraciasCel(v){
   const W = 2000;
   const logoH = Math.round(W * logo.height / logo.width);
   const nombre = primerNombreDe(v.cliente).toUpperCase();
-  const producto = (String(v.perfume || '') + (num(v.cantidad) > 1 ? ' Ã— ' + num(v.cantidad) : '')).trim();
-  const saludo = nombre ? `Â¡GRACIAS, ${nombre}!` : 'Â¡GRACIAS POR TU COMPRA!';
+  const producto = (String(v.perfume || '') + (num(v.cantidad) > 1 ? ' × ' + num(v.cantidad) : '')).trim();
+  const saludo = nombre ? `¡GRACIAS, ${nombre}!` : '¡GRACIAS POR TU COMPRA!';
 
   const cv = document.createElement('canvas');
   const ctx = cv.getContext('2d');
@@ -3868,38 +3868,38 @@ async function imagenGraciasCel(v){
 
 async function enviarGraciasCel(v){
   const tel = String(v.telefono || '').replace(/\D/g, '');
-  if(tel.length < 8) return toast('Ese cliente no tiene telÃ©fono', 'error');
-  toast('ðŸ™ Armando el agradecimientoâ€¦');
+  if(tel.length < 8) return toast('Ese cliente no tiene teléfono', 'error');
+  toast('🙏 Armando el agradecimiento…');
   let blob = null;
   try { blob = await imagenGraciasCel(v); } catch(e){ blob = null; }
   if(!blob) return toast('No pude armar la imagen', 'error');
-  await entregarImagen(blob, 'ðŸ™ Agradecimiento listo â€” pegalo en el chat');
+  await entregarImagen(blob, '🙏 Agradecimiento listo — pegalo en el chat');
   setTimeout(() => abrirWhatsApp('', tel), 700);
 }
 
 // Al terminar de pagar: deja el sticker listo y abre el WhatsApp del cliente.
-// WhatsApp no permite que una app web envÃ­e sola: solo falta pegar y enviar.
+// WhatsApp no permite que una app web envíe sola: solo falta pegar y enviar.
 async function enviarGraciasAutomatica(v){
   const tel = String(v.telefono || '').replace(/\D/g, '');
   if(tel.length < 8) return false;
   let blob = null;
   try { blob = await imagenGraciasCel(v); } catch(e){ blob = null; }
   if(blob){
-    await entregarImagen(blob, 'ðŸ™ Agradecimiento copiado â€” pegalo y enviÃ¡');
+    await entregarImagen(blob, '🙏 Agradecimiento copiado — pegalo y enviá');
   } else {
-    await copiar(`Â¡Gracias, ${primerNombreDe(v.cliente)}! ðŸ™`, 'ðŸ™ Texto copiado â€” pegalo y enviÃ¡');
+    await copiar(`¡Gracias, ${primerNombreDe(v.cliente)}! 🙏`, '🙏 Texto copiado — pegalo y enviá');
   }
   setTimeout(() => abrirWhatsApp('', tel), 700);
   return true;
 }
 
-/* ---------------- promociÃ³n: clientes potenciales ---------------- */
+/* ---------------- promoción: clientes potenciales ---------------- */
 let promo = null, promoError = '', cargandoPromo = false, promoFiltro = '', promoVisible = [];
 
 function promoSoloDig(s){ return String(s || '').replace(/\D/g, ''); }
 function promoSinAcento(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
 
-// Lista de la PC + las ventas del celular que todavÃ­a la PC no aplicÃ³ (â³).
+// Lista de la PC + las ventas del celular que todavía la PC no aplicó (⏳).
 function promoListaCel(){
   const filas = [];
   const yaEsta = (nombre, tel) => filas.some(f =>
@@ -3908,7 +3908,7 @@ function promoListaCel(){
   for(const v of ventasLocales()){
     const nombre = String(v.cliente || '').trim();
     if(!nombre || yaEsta(nombre, v.telefono)) continue;
-    filas.push({ id: 'loc-' + v.id, nombre, tel: v.telefono || '', nota: 'ComprÃ³: ' + (v.perfume || ''), creado: v.fecha_venta || '', espera: true });
+    filas.push({ id: 'loc-' + v.id, nombre, tel: v.telefono || '', nota: 'Compró: ' + (v.perfume || ''), creado: v.fecha_venta || '', espera: true });
   }
   for(const p of (Array.isArray(promo) ? promo : [])){
     const nombre = String(p.nombre || '').trim();
@@ -3923,20 +3923,20 @@ async function cargarPromo(mostrar){
   if(!t){ if(mostrar) toast('Falta la clave en Acceso', 'error'); return; }
   if(cargandoPromo) return;
   cargandoPromo = true;
-  if(mostrar) toast('Actualizandoâ€¦');
+  if(mostrar) toast('Actualizando…');
   try {
     const r = await fetch(API + '?action=promocion&token=' + encodeURIComponent(t) + '&t=' + Date.now());
     const j = await r.json();
-    if(!j || !j.ok) throw new Error((j && j.error) || 'No se pudo leer PromociÃ³n');
+    if(!j || !j.ok) throw new Error((j && j.error) || 'No se pudo leer Promoción');
     promo = Array.isArray(j.promocion) ? j.promocion : [];
     promoError = '';
     guardarLS(LS.promo, { promo, guardado: Date.now() });
     if(vista === 'promo') render();
-    if(mostrar) toast('PromociÃ³n actualizada');
+    if(mostrar) toast('Promoción actualizada');
   } catch(e) {
     promoError = /desconocida/i.test(e.message)
-      ? 'Falta actualizar el script de Google (versiÃ³n 1.6).'
-      : (e.message || 'Sin seÃ±al');
+      ? 'Falta actualizar el script de Google (versión 1.6).'
+      : (e.message || 'Sin señal');
     if(vista === 'promo') render();
     if(mostrar) toast(promoError, 'error');
   } finally {
@@ -3954,20 +3954,20 @@ function pintarPromoLista(){
         <div style="display:flex;align-items:center;gap:8px">
           <div style="flex:1;min-width:0">
             <div style="font-weight:700;font-size:14px">${esc(f.nombre)}</div>
-            <div style="font-size:12px;color:var(--muted)">${f.tel ? esc(f.tel) : 'Sin telÃ©fono'}${f.creado ? ' Â· ' + esc(fmtFechaCorta(f.creado)) : ''}</div>
+            <div style="font-size:12px;color:var(--muted)">${f.tel ? esc(f.tel) : 'Sin teléfono'}${f.creado ? ' · ' + esc(fmtFechaCorta(f.creado)) : ''}</div>
             ${f.nota ? `<div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(f.nota)}</div>` : ''}
           </div>
-          <button class="btn ghost sm" data-wa="${i}" ${promoSoloDig(f.tel).length < 8 ? 'disabled' : ''}>ðŸ’¬</button>
+          <button class="btn ghost sm" data-wa="${i}" ${promoSoloDig(f.tel).length < 8 ? 'disabled' : ''}>💬</button>
         </div>
       </div>`).join('')
-    : `<p class="hint" style="margin:8px 0">${q ? 'No encontrÃ© ese cliente.' : 'TodavÃ­a no hay clientes en PromociÃ³n.'}</p>`;
+    : `<p class="hint" style="margin:8px 0">${q ? 'No encontré ese cliente.' : 'Todavía no hay clientes en Promoción.'}</p>`;
 }
 
 function pintarPromo(app){
   if(!token()){
     app.innerHTML = `<div class="card">
-      <h3>PromociÃ³n</h3>
-      <p class="hint" style="margin:8px 0 14px">Esta secciÃ³n es privada: entra con la clave del dueÃ±o.</p>
+      <h3>Promoción</h3>
+      <p class="hint" style="margin:8px 0 14px">Esta sección es privada: entra con la clave del dueño.</p>
       <button class="btn" id="pr-ir">Ir a Ajustes</button>
     </div>`;
     $('#pr-ir').onclick = () => cambiarVista('ajustes');
@@ -3981,21 +3981,21 @@ function pintarPromo(app){
   if(!promo){
     if(!promoError) setTimeout(() => cargarPromo(false), 80);
     app.innerHTML = `<div class="card">
-      <h3>PromociÃ³n</h3>
+      <h3>Promoción</h3>
       ${promoError
         ? `<div class="aviso" style="margin:8px 0 10px">${esc(promoError)}</div>`
-        : `<p class="hint" style="margin:8px 0 12px">Cargando clientesâ€¦</p>`}
-      <button class="btn ghost" id="pr-ref">âŸ³ Actualizar</button>
+        : `<p class="hint" style="margin:8px 0 12px">Cargando clientes…</p>`}
+      <button class="btn ghost" id="pr-ref">⟳ Actualizar</button>
     </div>`;
     $('#pr-ref').onclick = () => cargarPromo(true);
     return;
   }
 
   app.innerHTML = `<div class="card">
-    <h3>PromociÃ³n</h3>
-    <p class="hint" style="margin:6px 0 10px">Clientes para futuras ventas. TocÃ¡ ðŸ’¬ para escribirles. Los â³ son de tus ventas del celular que la PC todavÃ­a no aplicÃ³.</p>
-    <div class="buscador"><span>ðŸ”</span><input id="pr-q" placeholder="Buscar clienteâ€¦" value="${esc(promoFiltro)}" autocomplete="off"></div>
-    <div style="display:flex;justify-content:flex-end;margin:8px 0"><button class="btn ghost sm" id="pr-ref">âŸ³ Actualizar</button></div>
+    <h3>Promoción</h3>
+    <p class="hint" style="margin:6px 0 10px">Clientes para futuras ventas. Tocá 💬 para escribirles. Los ⏳ son de tus ventas del celular que la PC todavía no aplicó.</p>
+    <div class="buscador"><span>🔍</span><input id="pr-q" placeholder="Buscar cliente…" value="${esc(promoFiltro)}" autocomplete="off"></div>
+    <div style="display:flex;justify-content:flex-end;margin:8px 0"><button class="btn ghost sm" id="pr-ref">⟳ Actualizar</button></div>
     <div id="pr-lista"></div>
   </div>`;
   $('#pr-q').addEventListener('input', e => { promoFiltro = e.target.value; pintarPromoLista(); });
@@ -4016,7 +4016,7 @@ function cajaNum(etiqueta, valor, color){
   </div>`;
 }
 
-/* Mis nÃºmeros: fechas, dona y costo por venta */
+/* Mis números: fechas, dona y costo por venta */
 function sumarDiasISO(iso, dias){
   const d = new Date(String(iso) + 'T12:00:00');
   d.setDate(d.getDate() + dias);
@@ -4043,7 +4043,7 @@ function donaCel(titulo, partes, centro, sub){
       <div class="ley">${ley}</div>
     </div>`;
 }
-// Costo de una venta segÃºn la hoja privada COSTOS (null si no se puede saber)
+// Costo de una venta según la hoja privada COSTOS (null si no se puede saber)
 function costoVentaCel(v){
   const filas = (costos && Array.isArray(costos.costos)) ? costos.costos : [];
   if(!filas.length) return null;
@@ -4066,8 +4066,8 @@ function categoriaCelDe(nombre){
 function pintarNumeros(app){
   if(!token()){
     app.innerHTML = `<div class="card">
-      <h3>Mis nÃºmeros</h3>
-      <p class="hint" style="margin:8px 0 14px">Esta secciÃ³n es privada: entra con la clave del dueÃ±o.</p>
+      <h3>Mis números</h3>
+      <p class="hint" style="margin:8px 0 14px">Esta sección es privada: entra con la clave del dueño.</p>
       <button class="btn" id="nu-ir">Ir a Ajustes</button>
     </div>`;
     $('#nu-ir').onclick = () => cambiarVista('ajustes');
@@ -4077,11 +4077,11 @@ function pintarNumeros(app){
   if(!nums){
     if(!numsError) setTimeout(() => cargarNumeros(false), 80);
     app.innerHTML = `<div class="card">
-      <h3>Mis nÃºmeros</h3>
+      <h3>Mis números</h3>
       ${numsError
         ? `<div class="aviso" style="margin:8px 0 10px">${esc(numsError)}</div>`
-        : `<p class="hint" style="margin:8px 0 12px">Cargando tus nÃºmerosâ€¦</p>`}
-      <button class="btn ghost" id="nu-ref">âŸ³ Actualizar</button>
+        : `<p class="hint" style="margin:8px 0 12px">Cargando tus números…</p>`}
+      <button class="btn ghost" id="nu-ref">⟳ Actualizar</button>
     </div>`;
     $('#nu-ref').onclick = () => cargarNumeros(true);
     return;
@@ -4108,7 +4108,7 @@ function pintarNumeros(app){
   const porCobrar = ventas.reduce((s,v)=> s + num(v.saldo), 0);
   const unidades = ventas.reduce((s,v)=> s + (num(v.cantidad) || 1), 0);
 
-  // NÃºmeros que cambian segÃºn la pestaÃ±a (igual que en la PC)
+  // Números que cambian según la pestaña (igual que en la PC)
   let tarjetas = '', extra = '', dona = '';
 
   if(numsFiltro === 'todas'){
@@ -4118,7 +4118,7 @@ function pintarNumeros(app){
       cajaNum('Por cobrar', money(porCobrar), porCobrar > 0.5 ? 'var(--red)' : 'var(--green)') +
       cajaNum('Ganancia cobrada', money(r.ganancia_cobrada), 'var(--green)');
     extra = `<span><b>${ventas.length}</b> ventas</span><span><b>${unidades}</b> perfumes vendidos</span><span>Ticket promedio <b>${money(ventas.length ? totalVendido / ventas.length : 0)}</b></span>`;
-    dona = donaCel('Â¿CÃ³mo estÃ¡ mi plata?', [
+    dona = donaCel('¿Cómo está mi plata?', [
       { nombre:'Cobrado', valor: cobrado, color:'var(--green)' },
       { nombre:'Por cobrar', valor: porCobrar, color:'var(--red)' },
     ], money(totalVendido), 'Total vendido');
@@ -4135,13 +4135,13 @@ function pintarNumeros(app){
       conCosto++;
       ganancia += Math.max(0, num(v.total) - c);
     }
-    const valorGanancia = conCosto ? (sinCosto ? 'â‰ˆ ' + money(ganancia) : money(ganancia)) : 'â€”';
+    const valorGanancia = conCosto ? (sinCosto ? '≈ ' + money(ganancia) : money(ganancia)) : '—';
     tarjetas =
       cajaNum('Cobrado de las pagadas', money(cobradoPag), 'var(--green)') +
       cajaNum('Ganancia real', valorGanancia, 'var(--green)') +
       cajaNum('Ventas pagadas', pagadas.length, 'var(--gold2)') +
       cajaNum('Ticket promedio', money(pagadas.length ? cobradoPag / pagadas.length : 0), 'var(--gold2)');
-    extra = `<span><b>${unidadesPag}</b> perfumes vendidos</span><span><b>${totalVendido > 0 ? Math.round(totalPagado / totalVendido * 100) : 0}%</b> del total ya estÃ¡ pago</span>`;
+    extra = `<span><b>${unidadesPag}</b> perfumes vendidos</span><span><b>${totalVendido > 0 ? Math.round(totalPagado / totalVendido * 100) : 0}%</b> del total ya está pago</span>`;
     const acum = {};
     for(const v of pagadas){
       const nombres = String(v.perfume || '').split(' + ').filter(Boolean);
@@ -4156,13 +4156,13 @@ function pintarNumeros(app){
     const partes = Object.keys(acum)
       .sort((a,b)=> orden.indexOf(a) - orden.indexOf(b))
       .map(c => ({ nombre:c, valor:acum[c], color: colores[c] || 'var(--panel3)' }));
-    dona = donaCel('Â¿QuÃ© se estÃ¡ vendiendo?', partes, money(totalPagado), 'Vendido y pagado');
+    dona = donaCel('¿Qué se está vendiendo?', partes, money(totalPagado), 'Vendido y pagado');
   }
 
   else {
     const abonado = deben.reduce((s,v)=> s + num(v.cobrado), 0);
     const clientes = new Set(deben.map(v => String(v.telefono || '').replace(/\D/g,'') || norm(v.cliente || '')).filter(Boolean));
-    // Planes de cobro: los oficiales (COBROS) + las ventas del telÃ©fono que la PC todavÃ­a no aplicÃ³
+    // Planes de cobro: los oficiales (COBROS) + las ventas del teléfono que la PC todavía no aplicó
     const pendientes = [];
     for(const c of (cobros || [])){
       if(num(c.saldo) <= 0.5) continue;
@@ -4200,17 +4200,17 @@ function pintarNumeros(app){
     const recuperado = abonado + porCobrar > 0 ? Math.round(abonado / (abonado + porCobrar) * 100) : 100;
     tarjetas =
       cajaNum('Total por cobrar', money(porCobrar), porCobrar > 0.5 ? 'var(--red)' : 'var(--green)') +
-      cajaNum('âš ï¸ Vencido', money(vencido), vencido > 0.5 ? 'var(--red)' : 'var(--green)') +
-      cajaNum('Vence en 7 dÃ­as', money(vence7), 'var(--gold2)') +
+      cajaNum('⚠️ Vencido', money(vencido), vencido > 0.5 ? 'var(--red)' : 'var(--green)') +
+      cajaNum('Vence en 7 días', money(vence7), 'var(--gold2)') +
       cajaNum('Ya abonado', money(abonado), 'var(--blue)');
     extra = `<span><b>${clientes.size}</b> clientes con saldo</span>`
       + `<span><b>${deben.length}</b> ventas con saldo</span>`
       + `<span>Recuperado <b>${recuperado}%</b></span>`
       + (clientesVencidos.size ? `<span style="color:var(--red)"><b>${clientesVencidos.size}</b> atrasado${clientesVencidos.size === 1 ? '' : 's'}</span>` : '');
-    dona = donaCel('Â¿QuÃ© tan urgente es?', [
+    dona = donaCel('¿Qué tan urgente es?', [
       { nombre:'Vencido', valor: vencido, color:'var(--red)' },
-      { nombre:'Vence en 7 dÃ­as', valor: vence7, color:'var(--gold)' },
-      { nombre:'MÃ¡s adelante', valor: futuro, color:'var(--blue)' },
+      { nombre:'Vence en 7 días', valor: vence7, color:'var(--gold)' },
+      { nombre:'Más adelante', valor: futuro, color:'var(--blue)' },
       { nombre:'Sin fecha', valor: sinFecha, color:'var(--muted)' },
     ], money(porCobrar), 'Por cobrar');
   }
@@ -4218,11 +4218,11 @@ function pintarNumeros(app){
   app.innerHTML = `
     <div class="card">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-        <h3 style="margin:0;flex:1">Mis nÃºmeros</h3>
-        <button class="btn ghost sm" id="nu-ref">âŸ³</button>
+        <h3 style="margin:0;flex:1">Mis números</h3>
+        <button class="btn ghost sm" id="nu-ref">⟳</button>
       </div>
 
-      <!-- Estas pestaÃ±as mandan: cambian los nÃºmeros, la dona y el historial -->
+      <!-- Estas pestañas mandan: cambian los números, la dona y el historial -->
       <div class="seg">
         <button data-num-f="todas" class="${numsFiltro === 'todas' ? 'on' : ''}">Todas ${ventas.length}</button>
         <button data-num-f="pagadas" class="${numsFiltro === 'pagadas' ? 'on' : ''}">Pagadas ${pagadas.length}</button>
@@ -4232,11 +4232,11 @@ function pintarNumeros(app){
       <div class="dos">${tarjetas}</div>
       <div class="chips-num">${extra}</div>
       ${dona}
-      <div class="hint" style="margin-top:10px">Actualizado ${nums.actualizado ? hace(new Date(nums.actualizado).getTime()) : 'â€”'}${locales.length ? ` Â· ${locales.length} venta${locales.length === 1 ? '' : 's'} del telÃ©fono esperando la PC` : ''}</div>
+      <div class="hint" style="margin-top:10px">Actualizado ${nums.actualizado ? hace(new Date(nums.actualizado).getTime()) : '—'}${locales.length ? ` · ${locales.length} venta${locales.length === 1 ? '' : 's'} del teléfono esperando la PC` : ''}</div>
     </div>
 
     <div class="card">
-      <h3>ðŸ“¦ Inventario</h3>
+      <h3>📦 Inventario</h3>
       <div class="dos">
         ${cajaNum('Unidades en stock', num(r.unidades_stock))}
         ${cajaNum('Invertido en stock', money(r.invertido_stock), 'var(--blue)')}
@@ -4257,7 +4257,7 @@ function pintarNumeros(app){
       ${lista.length ? lista.map(v => `<div class="prod" style="cursor:default">
         <div class="info">
           <div class="nom">${esc(v.cliente)}${v.referencia ? ` <span style="color:var(--muted);font-weight:400;font-size:11px">(${esc(v.referencia)})</span>` : ''}</div>
-          <div class="mar">${esc(v.perfume)}${num(v.cantidad) > 1 ? ' Â· ' + num(v.cantidad) + ' u.' : ''}</div>
+          <div class="mar">${esc(v.perfume)}${num(v.cantidad) > 1 ? ' · ' + num(v.cantidad) + ' u.' : ''}</div>
           <div class="fila">
             <span class="precio">${money(v.total)}</span>
             <span class="pagos">${fecha(v.fecha)}</span>
@@ -4269,14 +4269,14 @@ function pintarNumeros(app){
             ${num(v.saldo) > 0.5 ? `<span class="tag" style="color:var(--red)">Saldo ${money(v.saldo)}</span>` : ''}
           </div>
           ${v.local && v.pendiente ? `<div class="fila" style="margin-top:6px;gap:6px;flex-wrap:wrap">
-            ${num(v.saldo) > 0.5 ? `<button class="btn ghost sm" data-factura-local="${esc(v.id)}">ðŸ“² Factura</button>` : ''}
-            <button class="btn ghost sm" data-gracias-local="${esc(v.id)}">ðŸ™ Agradecimiento</button>
+            ${num(v.saldo) > 0.5 ? `<button class="btn ghost sm" data-factura-local="${esc(v.id)}">📲 Factura</button>` : ''}
+            <button class="btn ghost sm" data-gracias-local="${esc(v.id)}">🙏 Agradecimiento</button>
           </div>` : ''}
         </div>
         ${!v.local && num(v.saldo) <= 0.5 && String(v.telefono || '').replace(/\D/g,'').length >= 8
-          ? `<button class="btn ghost sm" data-gracias="${esc(v.id)}" title="Enviar agradecimiento por WhatsApp" style="align-self:center;font-size:18px;padding:8px 10px;margin-left:2px">ðŸ™</button>`
+          ? `<button class="btn ghost sm" data-gracias="${esc(v.id)}" title="Enviar agradecimiento por WhatsApp" style="align-self:center;font-size:18px;padding:8px 10px;margin-left:2px">🙏</button>`
           : ''}
-      </div>`).join('') : `<div class="vacio"><span class="em">ðŸ“Š</span>No hay ventas en este grupo.</div>`}
+      </div>`).join('') : `<div class="vacio"><span class="em">📊</span>No hay ventas en este grupo.</div>`}
     </div>`;
 
   $('#nu-ref').onclick = () => cargarNumeros(true);
@@ -4306,8 +4306,8 @@ function pintarNumeros(app){
   });
 }
 
-/* ---------------- Cotizar (solo dueÃ±o) ----------------
-   Cotiza y manda por WhatsApp. NO guarda nada: ni en el telÃ©fono ni en
+/* ---------------- Cotizar (solo dueño) ----------------
+   Cotiza y manda por WhatsApp. NO guarda nada: ni en el teléfono ni en
    Google. No toca stock, ventas ni cobros. */
 const COT_PLANES = [
   { tipo:'contado', etiqueta:'Contado' },
@@ -4354,7 +4354,7 @@ function precioSugeridoCel(costoUsd, p){
   return null;
 }
 
-// Plan de la cotizaciÃ³n: mismo recargo y mismas fechas que una venta.
+// Plan de la cotización: mismo recargo y mismas fechas que una venta.
 function planCotizacion(cot){
   const tipo = (cot && cot.tipo) || 'contado';
   const n = planDe(tipo);
@@ -4374,7 +4374,7 @@ function planCotizacion(cot){
   return { tipo, n, rec, total, cuotas };
 }
 
-// Primera quincena (dÃ­a 1 o 16) posterior a una fecha.
+// Primera quincena (día 1 o 16) posterior a una fecha.
 function siguienteQuincenaCot(fecha){
   const f = /^\d{4}-\d{2}-\d{2}$/.test(String(fecha || '')) ? fecha : hoyISO();
   return cuotasProg(f, 2)[1] || f;
@@ -4422,19 +4422,19 @@ function cotKpisHtml(){
   const costo = cotCostoCrc();
   const ganC = precio - costo;
   const pctC = precio > 0 ? (ganC / precio) * 100 : 0;
-  // "Precio a pagos": el plan elegido; si estÃ¡ en Contado, el de 2 pagos (el normal).
+  // "Precio a pagos": el plan elegido; si está en Contado, el de 2 pagos (el normal).
   const plan = planCotizacion({ tipo: planDe(cot.tipo) > 0 ? cot.tipo : 'pagos', precioContado: precio });
   const gan = Math.round(plan.total) - costo;
   const pct = plan.total > 0 ? (gan / plan.total) * 100 : 0;
   const iguales = plan.cuotas.every(c => Math.round(c.monto) === Math.round(plan.cuotas[0].monto));
   const detallePago = plan.n
-    ? `${plan.n} pago${plan.n === 1 ? '' : 's'} ${iguales ? 'de ' + money(plan.cuotas[0].monto) : 'desiguales'}${plan.rec > 0 ? ' Â· +' + plan.rec + '%' : ' Â· sin recargo'}`
+    ? `${plan.n} pago${plan.n === 1 ? '' : 's'} ${iguales ? 'de ' + money(plan.cuotas[0].monto) : 'desiguales'}${plan.rec > 0 ? ' · +' + plan.rec + '%' : ' · sin recargo'}`
     : '';
   return `<div class="cot-kpis">
-    <div><small>Te costÃ³</small><b>${money(costo)}</b><span>${usd(cot.costoUsd)}</span></div>
-    <div><small>Venta contado</small><b>${money(precio)}</b><span>Ganancia ${money(ganC)} Â· ${pctC.toFixed(1)}%</span></div>
+    <div><small>Te costó</small><b>${money(costo)}</b><span>${usd(cot.costoUsd)}</span></div>
+    <div><small>Venta contado</small><b>${money(precio)}</b><span>Ganancia ${money(ganC)} · ${pctC.toFixed(1)}%</span></div>
     <div><small>Precio a pagos</small><b>${money(plan.total)}</b><span>${detallePago}</span></div>
-    <div><small>Ganancia</small><b style="color:${gan >= 0 ? 'var(--green)' : 'var(--red)'}">${money(gan)}</b><span>${pct.toFixed(1)}% Â· a ${plan.n} pago${plan.n === 1 ? '' : 's'}</span></div>
+    <div><small>Ganancia</small><b style="color:${gan >= 0 ? 'var(--green)' : 'var(--red)'}">${money(gan)}</b><span>${pct.toFixed(1)}% · a ${plan.n} pago${plan.n === 1 ? '' : 's'}</span></div>
   </div>`;
 }
 
@@ -4453,14 +4453,14 @@ function cotDetallePlanHtml(){
     ? `Adelanto ${money(plan.adelanto)} + saldo ${money(plan.saldo)}`
     : (iguales ? `${plan.n} pagos de ${money(pagos[0].monto)}` : `${plan.n} pagos (montos abajo)`);
   const filas = plan.cuotas.filter(c => Math.round(c.monto) > 0).map(c => `<div class="cot-cuota${c.pagada ? ' pagada' : ''}">
-    <span>${esc(c.etiqueta)}${c.pagada ? ' âœ“' : ''}</span><span>${fmtFechaCorta(c.vencimiento)}</span><b>${money(c.monto)}</b>
+    <span>${esc(c.etiqueta)}${c.pagada ? ' ✓' : ''}</span><span>${fmtFechaCorta(c.vencimiento)}</span><b>${money(c.monto)}</b>
   </div>`).join('');
   return `<div class="aviso" style="margin-top:8px">
     <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
       <b>${plan.n ? `A ${plan.n} pagos` : 'Contado + adelanto'}: ${money(plan.total)}</b>
       ${plan.rec > 0 ? `<span class="hint">+${plan.rec}% recargo</span>` : ''}
     </div>
-    <div class="hint" style="margin:3px 0 4px">${resumen} Â· Ganancia ${money(gan)}</div>
+    <div class="hint" style="margin:3px 0 4px">${resumen} · Ganancia ${money(gan)}</div>
     ${filas}
     <div class="cot-cuota total"><span>TOTAL</span><span></span><b>${money(plan.total)}</b></div>
   </div>`;
@@ -4481,7 +4481,7 @@ function cotRefresh(){
   guardarBorradorCot();
 }
 
-// Borrador: guarda el texto de la cotizaciÃ³n para que no se pierda al ir a
+// Borrador: guarda el texto de la cotización para que no se pierda al ir a
 // Google y volver. La foto NO se guarda (solo vive en memoria).
 function guardarBorradorCot(){
   try {
@@ -4512,9 +4512,9 @@ function pintarResultadoCotizacion(){
   cotEstado.adelanto = Math.max(0, Math.round(num(cotEstado.adelanto)));
   cotEstado.adelantoPagado = !!cotEstado.adelantoPagado;
   const origen = cotEstado.precioActual > 0
-    ? 'Usa tu precio actual del sistema (lo podÃ©s cambiar)'
+    ? 'Usa tu precio actual del sistema (lo podés cambiar)'
     : (cotEstado.margenTabla != null
-      ? `Precio sugerido por tu tabla de mÃ¡rgenes (${cotEstado.margenTabla.toFixed(1)}%)`
+      ? `Precio sugerido por tu tabla de márgenes (${cotEstado.margenTabla.toFixed(1)}%)`
       : 'Precio calculado con tu costo');
   cont.innerHTML = `<div class="card">
     <div class="titulo" style="margin:0 0 2px;font-size:15px">${esc(cotEstado.producto)}</div>
@@ -4523,7 +4523,7 @@ function pintarResultadoCotizacion(){
     <label class="f"><span>Precio de contado</span>
       <input id="ct-precio" type="number" min="0" step="1000" inputmode="numeric" value="${cotPrecioContado()}">
     </label>
-    <div class="titulo" style="margin:4px 0 6px">CÃ³mo lo ofrecÃ©s</div>
+    <div class="titulo" style="margin:4px 0 6px">Cómo lo ofrecés</div>
     <div class="chips" id="ct-planes">
       ${COT_PLANES.map(x => `<button type="button" class="chip" data-plan="${x.tipo}">${x.etiqueta}</button>`).join('')}
     </div>
@@ -4536,16 +4536,16 @@ function pintarResultadoCotizacion(){
     <div class="cot-aviso oculto" id="ct-adelanto-aviso">El adelanto tiene que ser menor que el total.</div>
     <div id="ct-plan-detalle"></div>
     <div style="border-top:1px solid var(--line);margin:14px 0 12px"></div>
-    <div class="titulo" style="margin:0 0 6px">Foto para la cotizaciÃ³n</div>
+    <div class="titulo" style="margin:0 0 6px">Foto para la cotización</div>
     <div class="cot-foto-app">
-      <div class="prev" id="ct-foto-prev" role="button" title="Buscar fotos en Google">${cotEstado.foto ? `<img src="${esc(cotEstado.foto)}" alt="">` : 'ðŸ–¼'}</div>
+      <div class="prev" id="ct-foto-prev" role="button" title="Buscar fotos en Google">${cotEstado.foto ? `<img src="${esc(cotEstado.foto)}" alt="">` : '🖼'}</div>
       <div class="cuerpo">
-        <div class="hint" style="margin-bottom:6px">Copiala de Google ImÃ¡genes y pegala acÃ¡, o subila de la galerÃ­a. La foto <b>no se guarda</b>: solo se usa en esta cotizaciÃ³n.</div>
+        <div class="hint" style="margin-bottom:6px">Copiala de Google Imágenes y pegala acá, o subila de la galería. La foto <b>no se guarda</b>: solo se usa en esta cotización.</div>
         <div class="fila" style="gap:6px;flex-wrap:wrap">
-          <button class="btn ghost sm" type="button" id="ct-subir">ðŸ“· Subir foto</button>
-          <button class="btn ghost sm" type="button" id="ct-pegar">ðŸ“‹ Pegar imagen</button>
-          <button class="btn ghost sm" type="button" id="ct-fotos">ðŸ–¼ Buscar en Google</button>
-          ${cotEstado.foto ? `<button class="btn ghost sm" type="button" id="ct-quitar-foto">âœ•</button>` : ''}
+          <button class="btn ghost sm" type="button" id="ct-subir">📷 Subir foto</button>
+          <button class="btn ghost sm" type="button" id="ct-pegar">📋 Pegar imagen</button>
+          <button class="btn ghost sm" type="button" id="ct-fotos">🖼 Buscar en Google</button>
+          ${cotEstado.foto ? `<button class="btn ghost sm" type="button" id="ct-quitar-foto">✕</button>` : ''}
         </div>
         <div class="hint" id="ct-busqueda" style="margin-top:6px">${cotTextoBusquedaHtml()}</div>
         <input type="file" id="ct-foto-file" accept="image/*" class="oculto">
@@ -4556,10 +4556,10 @@ function pintarResultadoCotizacion(){
       <input id="ct-cliente" list="ct-cli-list" placeholder="Nombre del cliente" autocomplete="off">
       <datalist id="ct-cli-list"></datalist>
     </label>
-    <label class="f"><span>TelÃ©fono</span><input id="ct-tel" type="tel" placeholder="8888 8888" inputmode="tel" autocomplete="off"></label>
-    <div class="hint" style="margin:-4px 0 10px">No se guarda: solo se manda la cotizaciÃ³n por WhatsApp.</div>
-    <button class="btn" id="ct-wa">ðŸ“² Enviar cotizaciÃ³n por WhatsApp</button>
-    <button class="btn ghost" id="ct-copiar" style="margin-top:8px">ðŸ“‹ Copiar el texto</button>
+    <label class="f"><span>Teléfono</span><input id="ct-tel" type="tel" placeholder="8888 8888" inputmode="tel" autocomplete="off"></label>
+    <div class="hint" style="margin:-4px 0 10px">No se guarda: solo se manda la cotización por WhatsApp.</div>
+    <button class="btn" id="ct-wa">📲 Enviar cotización por WhatsApp</button>
+    <button class="btn ghost" id="ct-copiar" style="margin-top:8px">📋 Copiar el texto</button>
   </div>`;
 
   $('#ct-precio').addEventListener('input', () => {
@@ -4595,7 +4595,7 @@ function pintarResultadoCotizacion(){
     if(f && f.tel) $('#ct-tel').value = f.tel;
   });
   $('#ct-wa').onclick = enviarCotizacionWhatsApp;
-  $('#ct-copiar').onclick = () => copiar(textoCotizacionCel(), 'ðŸ“‹ CotizaciÃ³n copiada');
+  $('#ct-copiar').onclick = () => copiar(textoCotizacionCel(), '📋 Cotización copiada');
   $('#ct-subir').onclick = () => $('#ct-foto-file').click();
   $('#ct-foto-file').onchange = async ev => {
     const f = ev.target.files && ev.target.files[0];
@@ -4605,7 +4605,7 @@ function pintarResultadoCotizacion(){
   const qf = $('#ct-quitar-foto');
   if(qf) qf.onclick = () => {
     cotEstado.foto = '';
-    $('#ct-resultado .cot-foto-app .prev').innerHTML = 'ðŸ–¼';
+    $('#ct-resultado .cot-foto-app .prev').innerHTML = '🖼';
     qf.remove();
     toast('Foto quitada');
   };
@@ -4618,7 +4618,7 @@ function pintarResultadoCotizacion(){
   cotRefresh();
 }
 
-// Busca el perfume en Google ImÃ¡genes: "Yum Yum EDP 100 ml" â†’ "Yum Yum perfume".
+// Busca el perfume en Google Imágenes: "Yum Yum EDP 100 ml" → "Yum Yum perfume".
 function cotBusquedaFotos(nombre){
   let q = String(nombre || '').trim();
   q = q.replace(/\bEau de (Parfum|Toilette)\b/gi, ' ')
@@ -4637,8 +4637,8 @@ function cotUrlFotos(nombre){
 function cotTextoBusquedaHtml(){
   const q = cotBusquedaFotos(cotEstado && cotEstado.producto);
   return q
-    ? `Google ImÃ¡genes va a buscar: <b style="color:var(--text)">${esc(q)} perfume</b>`
-    : 'EscribÃ­ el perfume para buscarlo en Google ImÃ¡genes.';
+    ? `Google Imágenes va a buscar: <b style="color:var(--text)">${esc(q)} perfume</b>`
+    : 'Escribí el perfume para buscarlo en Google Imágenes.';
 }
 function abrirFotosCot(){
   const url = cotUrlFotos();
@@ -4646,7 +4646,7 @@ function abrirFotosCot(){
   if(!w) location.href = url;
 }
 
-// Achica la imagen y la guarda SOLO en memoria (nunca en el telÃ©fono ni en Google).
+// Achica la imagen y la guarda SOLO en memoria (nunca en el teléfono ni en Google).
 function cotGuardarFotoImg(img){
   const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
   const escala = Math.min(1, 900 / Math.max(w0, h0));
@@ -4661,10 +4661,10 @@ function cotGuardarFotoImg(img){
   if(prev) prev.innerHTML = `<img src="${esc(cotEstado.foto)}" alt="">`;
 }
 
-// Pega la imagen que tenÃ©s copiada (Google ImÃ¡genes, cualquier pÃ¡gina).
+// Pega la imagen que tenés copiada (Google Imágenes, cualquier página).
 async function cotPegarImagen(){
   if(!navigator.clipboard || !navigator.clipboard.read){
-    return toast('Este navegador no deja pegar imÃ¡genes. UsÃ¡ ðŸ“· Subir foto', 'error');
+    return toast('Este navegador no deja pegar imágenes. Usá 📷 Subir foto', 'error');
   }
   try {
     const items = await navigator.clipboard.read();
@@ -4679,13 +4679,13 @@ async function cotPegarImagen(){
     }
     toast('El portapapeles no tiene una imagen copiada', 'error');
   } catch(e){
-    toast('No pude leer el portapapeles. CopiÃ¡ la imagen de nuevo o usÃ¡ ðŸ“· Subir foto', 'error');
+    toast('No pude leer el portapapeles. Copiá la imagen de nuevo o usá 📷 Subir foto', 'error');
   }
 }
 
 async function cotPonerFoto(file){
-  if(!file || !/^image\//i.test(file.type || '')) return toast('ElegÃ­ una imagen', 'error');
-  toast('ðŸ–¼ Preparando la fotoâ€¦');
+  if(!file || !/^image\//i.test(file.type || '')) return toast('Elegí una imagen', 'error');
+  toast('🖼 Preparando la foto…');
   try {
     const dataUrl = await new Promise((res, rej) => {
       const fr = new FileReader();
@@ -4697,7 +4697,7 @@ async function cotPonerFoto(file){
       const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = dataUrl;
     });
     cotGuardarFotoImg(img);
-    toast('ðŸ–¼ Foto lista para la cotizaciÃ³n');
+    toast('🖼 Foto lista para la cotización');
   } catch(e){
     toast('No pude leer la imagen: ' + e.message, 'error');
   }
@@ -4710,8 +4710,8 @@ function textoCotizacionCel(){
   const contado = cotPrecioContado();
   const nombre = primerNombreDe(($('#ct-cliente') || {}).value || '');
   const unir = arr => arr.length <= 1 ? (arr[0] || '') : `${arr.slice(0, -1).join(', ')} y ${arr[arr.length - 1]}`;
-  let t = nombre ? `Â¡Hola ${nombre}! ðŸ‘‹\n` : 'Â¡Hola! ðŸ‘‹\n';
-  t += `Te paso la cotizaciÃ³n del perfume *${cot.producto}*.\n`;
+  let t = nombre ? `¡Hola ${nombre}! 👋\n` : '¡Hola! 👋\n';
+  t += `Te paso la cotización del perfume *${cot.producto}*.\n`;
   t += `Al contado: ${money(contado)}.`;
   const pagos = plan.cuotas.filter(c => c.tipo === 'pago' && Math.round(c.monto) > 0);
   if(plan.adelanto > 0){
@@ -4721,7 +4721,7 @@ function textoCotizacionCel(){
     let linea = `\nAdelanto de ${money(plan.adelanto)} el ${fmtFechaCorta(plan.cuotas[0].vencimiento)}`;
     if(plan.n){
       const det = `${plan.n} pago${plan.n === 1 ? '' : 's'} de ${iguales ? money(montos[0]) : unir(montos.map(m => money(m)))}`;
-      linea += `, y el saldo en ${det} â€” ${unir(fechas)}`;
+      linea += `, y el saldo en ${det} — ${unir(fechas)}`;
     } else if(pagos.length){
       linea += `, y el saldo de ${money(plan.saldo)} el ${fechas[0]}`;
     }
@@ -4732,9 +4732,9 @@ function textoCotizacionCel(){
     const fechas = plan.cuotas.map(c => fmtFechaCorta(c.vencimiento));
     const iguales = montos.every(m => m === montos[0]);
     const det = iguales ? `${plan.n} pago${plan.n === 1 ? '' : 's'} de ${money(montos[0])}` : `pagos de ${unir(montos.map(m => money(m)))}`;
-    t += `\nO a ${plan.n} pagos (${money(plan.total)}): ${det} â€” ${unir(fechas)}.`;
+    t += `\nO a ${plan.n} pagos (${money(plan.total)}): ${det} — ${unir(fechas)}.`;
   }
-  t += '\n\nCualquier duda me avisÃ¡s ðŸ™Œ';
+  t += '\n\nCualquier duda me avisás 🙌';
   return t;
 }
 
@@ -4756,7 +4756,7 @@ async function imagenCotizacionCel(){
   const abonado = plan.adelantoPagado ? plan.adelanto : 0;
   const opts = {
     proforma: true,
-    titulo: 'COTIZACIÃ“N',
+    titulo: 'COTIZACIÓN',
     numero: cotNumero(),
     etiquetaCabecera: usaPlan ? (plan.n ? 'A PAGOS' : 'ADELANTO + SALDO') : 'TOTAL A PAGAR',
     montoCabecera: plan.total,
@@ -4765,7 +4765,7 @@ async function imagenCotizacionCel(){
     vencimiento: primeraPend ? primeraPend.vencimiento : (cot.fecha || hoyISO()),
     saldo: plan.total - abonado,
     abonado,
-    etiquetaCliente: 'CotizaciÃ³n para',
+    etiquetaCliente: 'Cotización para',
     config: datos.config || {},
     logo: './logo.png',
     foto: cotEstado.foto || '',
@@ -4788,13 +4788,13 @@ async function enviarCotizacionWhatsApp(){
   }
   const tel = String(($('#ct-tel') || {}).value || '').trim();
   const texto = textoCotizacionCel();
-  toast('ðŸ§¾ Armando la cotizaciÃ³nâ€¦');
+  toast('🧾 Armando la cotización…');
   try {
     const blob = await imagenCotizacionCel();
-    await entregarImagen(blob, 'ðŸ§¾ CotizaciÃ³n copiada â€” pegala en el chat', texto);
+    await entregarImagen(blob, '🧾 Cotización copiada — pegala en el chat', texto);
     setTimeout(() => abrirWhatsApp(texto, tel), 700);
   } catch(e){
-    await copiar(texto, 'ðŸ“‹ CopiÃ© el texto: pegala en WhatsApp');
+    await copiar(texto, '📋 Copié el texto: pegala en WhatsApp');
     abrirWhatsApp(texto, tel);
   }
 }
@@ -4819,17 +4819,17 @@ function calcularCotizacion(){
   const pid = $('#ct-prod').value;
   const p = pid ? datos.inventario.find(x => String(x.id) === String(pid)) : null;
   const nombre = p ? p.nombre : $('#ct-buscar').value.trim();
-  if(!nombre) return toast('ElegÃ­ o escribÃ­ un perfume', 'error');
+  if(!nombre) return toast('Elegí o escribí un perfume', 'error');
   const monto = num($('#ct-monto').value);
-  if(!(monto > 0)) return toast('EscribÃ­ cuÃ¡nto te cuesta', 'error');
+  if(!(monto > 0)) return toast('Escribí cuánto te cuesta', 'error');
   const moneda = $('#ct-moneda').value === 'USD' ? 'USD' : 'CRC';
   const tc = tcCel();
   const costoUsd = moneda === 'USD' ? monto : monto / tc;
   const costoCrc = moneda === 'CRC' ? monto : monto * tc;
   const sug = precioSugeridoCel(costoUsd, p);
   const precioActual = p ? Math.round(num(p.precio_crc)) : 0;
-  // Si el perfume ya estÃ¡ en el sistema manda su precio real; si es nuevo,
-  // se usa la tabla de mÃ¡rgenes.
+  // Si el perfume ya está en el sistema manda su precio real; si es nuevo,
+  // se usa la tabla de márgenes.
   const precioContado = precioActual > 0 ? precioActual : (sug ? sug.precio : mil(costoCrc));
   cotEstado = {
     producto: nombre,
@@ -4859,18 +4859,18 @@ function pintarCotizar(app){
   app.innerHTML = `
     <div class="card">
       <h3>Cotizar</h3>
-      <p class="hint" style="margin-bottom:10px">PonÃ© el perfume y cuÃ¡nto te cuesta. Te digo en cuÃ¡nto venderlo, la ganancia y cÃ³mo queda a pagos. <b style="color:var(--text)">No se guarda nada</b>: es solo para cotizar y mandar por WhatsApp.</p>
+      <p class="hint" style="margin-bottom:10px">Poné el perfume y cuánto te cuesta. Te digo en cuánto venderlo, la ganancia y cómo queda a pagos. <b style="color:var(--text)">No se guarda nada</b>: es solo para cotizar y mandar por WhatsApp.</p>
       <label class="f" style="position:relative"><span>Perfume</span>
-        <input id="ct-buscar" placeholder="BuscÃ¡ en el sistema o escribÃ­ uno nuevo" autocomplete="off">
+        <input id="ct-buscar" placeholder="Buscá en el sistema o escribí uno nuevo" autocomplete="off">
         <input type="hidden" id="ct-prod">
         <div id="ct-sug" class="sugerencias-app oculto"></div>
       </label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <label class="f"><span>Costo</span><input id="ct-monto" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></label>
-        <label class="f"><span>Moneda</span><select id="ct-moneda"><option value="CRC">â‚¡ Colones</option><option value="USD">$ DÃ³lares</option></select></label>
+        <label class="f"><span>Moneda</span><select id="ct-moneda"><option value="CRC">₡ Colones</option><option value="USD">$ Dólares</option></select></label>
       </div>
-      <div class="hint" id="ct-tc" style="margin:6px 0 10px">Tipo de cambio: â‚¡${tc}</div>
-      <button class="btn" id="ct-calcular">Calcular cotizaciÃ³n</button>
+      <div class="hint" id="ct-tc" style="margin:6px 0 10px">Tipo de cambio: ₡${tc}</div>
+      <button class="btn" id="ct-calcular">Calcular cotización</button>
     </div>
     <div id="ct-resultado"></div>`;
 
@@ -4897,7 +4897,7 @@ function pintarCotizar(app){
   });
   $('#ct-calcular').onclick = calcularCotizacion;
 
-  // Restaura la cotizaciÃ³n en curso (si volviste de Google, no se perdiÃ³ nada).
+  // Restaura la cotización en curso (si volviste de Google, no se perdió nada).
   const b = leerBorradorCot();
   if(b){
     if(b.busqueda) $('#ct-buscar').value = b.busqueda;
@@ -4931,9 +4931,9 @@ async function subirNotaAuto(n){
     });
     const j = await r.json();
     if(j && j.ok){ n.subida = true; n.idRemoto = j.id; n.error = ''; guardarNotas(); return true; }
-    n.error = (j && j.error) || 'Google rechazÃ³ la nota';
+    n.error = (j && j.error) || 'Google rechazó la nota';
   } catch(e){
-    n.error = e.message || 'Sin seÃ±al';
+    n.error = e.message || 'Sin señal';
   }
   guardarNotas();
   return false;
@@ -4950,7 +4950,7 @@ async function subirNotasPendientes(silencioso){
   }
   guardarNotas();
   if(vista === 'notas') pintarListaNotas();
-  if(ok) toast(`â˜ï¸ ${ok} nota${ok===1?'':'s'} subida${ok===1?'':'s'} a la PC`);
+  if(ok) toast(`☁️ ${ok} nota${ok===1?'':'s'} subida${ok===1?'':'s'} a la PC`);
   else if(!silencioso) toast('No se pudo subir: ' + mensajeGoogle(pend[0] && pend[0].error), 'error');
 }
 
@@ -4960,18 +4960,18 @@ function pintarNotas(app){
   app.innerHTML = `
     <div class="card">
       <h3>Pedir un perfume</h3>
-      <p class="hint" style="margin-bottom:10px">Llega a la PC como pedido. AhÃ­ lo revisÃ¡s y lo cargÃ¡s al inventario.</p>
+      <p class="hint" style="margin-bottom:10px">Llega a la PC como pedido. Ahí lo revisás y lo cargás al inventario.</p>
       <label class="f"><span>Perfume</span><input id="p-nombre" placeholder="Ej: Eros Flame" autocomplete="off"></label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <label class="f"><span>Marca</span><input id="p-marca" placeholder="Versace" autocomplete="off"></label>
         <label class="f"><span>ml</span><input id="p-ml" type="number" min="1" inputmode="numeric"></label>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <label class="f"><span>GÃ©nero</span><select id="p-cat">
-          <option value="">ElegÃ­...</option><option>Hombre</option><option>Mujer</option><option>Unisex</option>
+        <label class="f"><span>Género</span><select id="p-cat">
+          <option value="">Elegí...</option><option>Hombre</option><option>Mujer</option><option>Unisex</option>
         </select></label>
-        <label class="f"><span>ConcentraciÃ³n</span><select id="p-conc">
-          <option value="">ElegÃ­...</option><option>EDT</option><option>EDP</option><option>Parfum</option>
+        <label class="f"><span>Concentración</span><select id="p-conc">
+          <option value="">Elegí...</option><option>EDT</option><option>EDP</option><option>Parfum</option>
           <option>Elixir</option><option>Extrait</option><option value="__no__">No aplica</option>
         </select></label>
       </div>
@@ -4985,7 +4985,7 @@ function pintarNotas(app){
     <div class="card">
       <h3>Nueva nota</h3>
       <p class="hint" style="margin-bottom:10px">Se sube sola a la PC y aparece <b>arriba en Inventario</b>. <b>No</b> toca el inventario ni las ventas.</p>
-      <textarea id="n-texto" rows="4" placeholder="Ej: David abonÃ³ â‚¡10.000, revisar el 1â€¦"></textarea>
+      <textarea id="n-texto" rows="4" placeholder="Ej: David abonó ₡10.000, revisar el 1…"></textarea>
       <div style="display:grid;gap:8px;margin-top:10px">
         <button class="btn" id="n-guardar">Guardar nota</button>
       </div>
@@ -4994,14 +4994,14 @@ function pintarNotas(app){
     <div class="card">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
         <h3 style="flex:1;margin:0">Mis notas</h3>
-        ${pendientes ? `<button class="btn ghost sm" id="n-subir-todas">â˜ï¸ Subir ${pendientes}</button>` : ""}
+        ${pendientes ? `<button class="btn ghost sm" id="n-subir-todas">☁️ Subir ${pendientes}</button>` : ""}
       </div>
       <div id="n-lista"></div>
     </div>`;
 
   $('#n-guardar').onclick = async () => {
     const t = $('#n-texto').value.trim();
-    if(!t) return toast('EscribÃ­ la nota primero', 'error');
+    if(!t) return toast('Escribí la nota primero', 'error');
     const nota = {
       local: Date.now() + '-' + Math.random().toString(36).slice(2,6),
       ts: Date.now(),
@@ -5015,14 +5015,14 @@ function pintarNotas(app){
     if(vista === 'notas') render();
     const ok = await subirNotaAuto(nota);
     if(vista === 'notas') render();
-    toast(ok ? 'â˜ï¸ Nota subida: ya se ve en la PC' : 'ðŸ“ Guardada en el telÃ©fono (se sube sola con seÃ±al)', ok ? '' : 'error');
+    toast(ok ? '☁️ Nota subida: ya se ve en la PC' : '📝 Guardada en el teléfono (se sube sola con señal)', ok ? '' : 'error');
   };
 
   $('#p-enviar').onclick = async () => {
     const t = token();
     if(!t) return toast('Falta la clave en Acceso', 'error');
     const nombre = $('#p-nombre').value.trim();
-    if(!nombre) return toast('EscribÃ­ el nombre del perfume', 'error');
+    if(!nombre) return toast('Escribí el nombre del perfume', 'error');
     const pd = {
       marca: $('#p-marca').value.trim(),
       categoria: $('#p-cat').value,
@@ -5033,7 +5033,7 @@ function pintarNotas(app){
     };
     const marca = '[[KQV:' + JSON.stringify(Object.assign({ pedido: true }, pd)) + ']]';
     const btn = $('#p-enviar');
-    btn.disabled = true; btn.textContent = 'Enviandoâ€¦';
+    btn.disabled = true; btn.textContent = 'Enviando…';
     try {
       const r = await fetch(API, {
         method:'POST',
@@ -5046,8 +5046,8 @@ function pintarNotas(app){
         })
       });
       const j = await r.json();
-      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazÃ³ el pedido');
-      toast('ðŸ“¦ Pedido enviado: revisalo en la PC');
+      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazó el pedido');
+      toast('📦 Pedido enviado: revisalo en la PC');
       ['p-nombre','p-marca','p-ml','p-usd'].forEach(id => $('#'+id).value = '');
       $('#p-cat').value = ''; $('#p-conc').value = ''; $('#p-cant').value = 1;
     } catch(e){
@@ -5068,7 +5068,7 @@ function pintarListaNotas(){
   const cont = $('#n-lista');
   if(!cont) return;
   if(!notas.length){
-    cont.innerHTML = `<div class="hint">TodavÃ­a no escribiste notas.</div>`;
+    cont.innerHTML = `<div class="hint">Todavía no escribiste notas.</div>`;
     return;
   }
   cont.innerHTML = notas.map((n, i) => {
@@ -5076,12 +5076,12 @@ function pintarListaNotas(){
     return `<div class="mini" style="align-items:flex-start">
       <div class="c">
         <b style="white-space:pre-wrap;font-weight:500;font-size:13.5px">${esc(n.texto)}</b>
-        <small>${esc(f)} Â· ${n.subida ? 'âœ… en la PC' : 'â³ esperando subir'}${n.error ? ' Â· ' + esc(n.error) : ''}</small>
+        <small>${esc(f)} · ${n.subida ? '✅ en la PC' : '⏳ esperando subir'}${n.error ? ' · ' + esc(n.error) : ''}</small>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-        <button class="btn ghost sm" data-wa="${i}" title="Mandar a mi WhatsApp">ðŸ“²</button>
-        ${n.subida ? "" : `<button class="btn ghost sm" data-subir="${i}" title="Subir a Google">â˜ï¸</button>`}
-        <button class="btn ghost sm" data-borrar="${i}" title="Borrar">ðŸ—‘</button>
+        <button class="btn ghost sm" data-wa="${i}" title="Mandar a mi WhatsApp">📲</button>
+        ${n.subida ? "" : `<button class="btn ghost sm" data-subir="${i}" title="Subir a Google">☁️</button>`}
+        <button class="btn ghost sm" data-borrar="${i}" title="Borrar">🗑</button>
       </div>
     </div>`;
   }).join("");
@@ -5092,10 +5092,10 @@ function pintarListaNotas(){
   cont.querySelectorAll("[data-subir]").forEach(b => {
     b.onclick = async () => {
       const n = notas[Number(b.dataset.subir)];
-      b.disabled = true; b.textContent = 'â€¦';
+      b.disabled = true; b.textContent = '…';
       const ok = await subirNotaAuto(n);
       if(vista === 'notas') pintarListaNotas();
-      toast(ok ? 'â˜ï¸ Nota subida a la PC' : 'No se pudo subir: ' + mensajeGoogle(n && n.error), ok ? '' : 'error');
+      toast(ok ? '☁️ Nota subida a la PC' : 'No se pudo subir: ' + mensajeGoogle(n && n.error), ok ? '' : 'error');
     };
   });
   cont.querySelectorAll("[data-borrar]").forEach(b => {
@@ -5105,7 +5105,7 @@ function pintarListaNotas(){
 
 function mensajeGoogle(e){
   const m = String((e && e.message) || e || '');
-  if(/desconocida/i.test(m)) return 'Falta actualizar el script de Google (versiÃ³n 1.2).';
+  if(/desconocida/i.test(m)) return 'Falta actualizar el script de Google (versión 1.2).';
   return m;
 }
 
@@ -5117,15 +5117,15 @@ function numeroNegocio(){
 function enviarNotaWhatsApp(n){
   if(!n) return;
   const f = new Date(n.ts).toLocaleString('es-CR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
-  const txt = `ðŸ“ Recordatorio Â· King Quepoa\n\n${n.texto}\n\n${f}`;
+  const txt = `📝 Recordatorio · King Quepoa\n\n${n.texto}\n\n${f}`;
   abrirWhatsApp(txt, numeroNegocio());
 }
 
 async function borrarNota(i){
   const n = notas[i];
   if(!n) return;
-  const donde = n.subida ? 'del telÃ©fono y de Google' : 'del telÃ©fono';
-  if(!confirm(`Â¿Borrar esta nota ${donde}?`)) return;
+  const donde = n.subida ? 'del teléfono y de Google' : 'del teléfono';
+  if(!confirm(`¿Borrar esta nota ${donde}?`)) return;
 
   if(n.subida && n.idRemoto){
     const t = token();
@@ -5139,7 +5139,7 @@ async function borrarNota(i){
       const j = await r.json();
       if(!j || !j.ok) throw new Error((j && j.error) || 'No se pudo borrar en Google');
     } catch(e){
-      toast('No se borrÃ³ en Google: ' + mensajeGoogle(e), 'error');
+      toast('No se borró en Google: ' + mensajeGoogle(e), 'error');
       return;
     }
   }
@@ -5152,10 +5152,10 @@ async function borrarNota(i){
 
 async function subirNota(n, btn){  if(!n) return;
   const t = token();
-  if(!t) return toast('PonÃ© la clave en Ajustes', 'error');
+  if(!t) return toast('Poné la clave en Ajustes', 'error');
   const texto = btn.textContent;
   btn.disabled = true;
-  btn.textContent = 'â€¦';
+  btn.textContent = '…';
   try {
     const r = await fetch(API, {
       method:'POST',
@@ -5168,7 +5168,7 @@ async function subirNota(n, btn){  if(!n) return;
     n.idRemoto = j.id;
     guardarNotas();
     render();
-    toast('â˜ï¸ Nota subida a Google');
+    toast('☁️ Nota subida a Google');
   } catch(e){
     toast(mensajeGoogle(e), 'error');
     btn.disabled = false;
@@ -5176,21 +5176,21 @@ async function subirNota(n, btn){  if(!n) return;
   }
 }
 
-/* ---------------- catÃ¡logo ---------------- */
+/* ---------------- catálogo ---------------- */
 function pintarCatalogo(app){
   if(!app) app = $('#app');
   const txt = textoCatalogo();
   app.innerHTML = `
     <div class="card">
-      <h3>CatÃ¡logo para enviar</h3>
-      <p class="hint">Solo perfumes con stock. Es el mismo texto que copiÃ¡s en la PC.</p>
+      <h3>Catálogo para enviar</h3>
+      <p class="hint">Solo perfumes con stock. Es el mismo texto que copiás en la PC.</p>
       <pre class="catalogo" id="cat-txt">${esc(txt)}</pre>
       <div class="acciones" style="display:grid;gap:8px">
-        <button class="btn" id="c-copiar">ðŸ“‹ Copiar catÃ¡logo</button>
-        <button class="btn ghost" id="c-wa">ðŸ“² Enviar por WhatsApp</button>
+        <button class="btn" id="c-copiar">📋 Copiar catálogo</button>
+        <button class="btn ghost" id="c-wa">📲 Enviar por WhatsApp</button>
       </div>
     </div>`;
-  $('#c-copiar').onclick = () => copiar(txt, 'CatÃ¡logo copiado');
+  $('#c-copiar').onclick = () => copiar(txt, 'Catálogo copiado');
   $('#c-wa').onclick = () => abrirWhatsApp(txt, '');
 }
 
@@ -5199,11 +5199,11 @@ function pintarAjustes(app){
   app.innerHTML = `
     <div class="card">
       <h3>Clave de Google</h3>
-      <p class="hint" style="margin-bottom:10px">Se pega una sola vez en este telÃ©fono. Sirve para ver los saldos, anotar abonos y vender.</p>
-      <label class="f"><span>Clave (token)</span><input id="a-token" type="password" placeholder="Pegala acÃ¡" autocomplete="new-password"></label>
+      <p class="hint" style="margin-bottom:10px">Se pega una sola vez en este teléfono. Sirve para ver los saldos, anotar abonos y vender.</p>
+      <label class="f"><span>Clave (token)</span><input id="a-token" type="password" placeholder="Pegala acá" autocomplete="new-password"></label>
       <div style="display:grid;gap:8px">
         <button class="btn" id="a-guardar">Guardar clave</button>
-        <button class="btn ghost" id="a-probar">ðŸ”Œ Probar conexiÃ³n</button>
+        <button class="btn ghost" id="a-probar">🔌 Probar conexión</button>
       </div>
     </div>
 
@@ -5211,9 +5211,9 @@ function pintarAjustes(app){
       <h3>Datos</h3>
       <p class="hint" id="a-datos"></p>
       <div style="display:grid;gap:8px;margin-top:10px">
-        <button class="btn ghost" id="a-actualizar">âŸ³ Actualizar inventario</button>
-        <button class="btn ghost" id="a-actualizar-app">ðŸ”„ Buscar actualizaciÃ³n de la app</button>
-        <button class="btn ghost" id="a-instarar" ${instalarEvento?'':'hidden'}>ðŸ“² Instalar en el telÃ©fono</button>
+        <button class="btn ghost" id="a-actualizar">⟳ Actualizar inventario</button>
+        <button class="btn ghost" id="a-actualizar-app">🔄 Buscar actualización de la app</button>
+        <button class="btn ghost" id="a-instarar" ${instalarEvento?'':'hidden'}>📲 Instalar en el teléfono</button>
         <p class="hint" id="a-instalar-tip" style="margin-top:2px"></p>
         <button class="btn rojo" id="a-limpiar">Borrar datos guardados</button>
       </div>
@@ -5221,24 +5221,24 @@ function pintarAjustes(app){
 
     <div class="card">
       <h3>Vender y cobrar</h3>
-      <label class="f"><span style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:13px"><input type="checkbox" id="a-abonos" style="width:auto"> Permitir abonos desde el telÃ©fono</span></label>
-      <p class="hint">Si lo apagÃ¡s, en Cobros solo se pueden mandar recordatorios.</p>
+      <label class="f"><span style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:13px"><input type="checkbox" id="a-abonos" style="width:auto"> Permitir abonos desde el teléfono</span></label>
+      <p class="hint">Si lo apagás, en Cobros solo se pueden mandar recordatorios.</p>
     </div>
 
     <div class="card">
       <h3>Pedir un perfume</h3>
-      <p class="hint" style="margin-bottom:10px">Llega a la PC como pedido. AhÃ­ lo revisÃ¡s y lo cargÃ¡s al inventario.</p>
+      <p class="hint" style="margin-bottom:10px">Llega a la PC como pedido. Ahí lo revisás y lo cargás al inventario.</p>
       <label class="f"><span>Perfume</span><input id="p-nombre" placeholder="Ej: Eros Flame" autocomplete="off"></label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <label class="f"><span>Marca</span><input id="p-marca" placeholder="Versace" autocomplete="off"></label>
         <label class="f"><span>ml</span><input id="p-ml" type="number" min="1" inputmode="numeric"></label>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <label class="f"><span>GÃ©nero</span><select id="p-cat">
-          <option value="">ElegÃ­...</option><option>Hombre</option><option>Mujer</option><option>Unisex</option>
+        <label class="f"><span>Género</span><select id="p-cat">
+          <option value="">Elegí...</option><option>Hombre</option><option>Mujer</option><option>Unisex</option>
         </select></label>
-        <label class="f"><span>ConcentraciÃ³n</span><select id="p-conc">
-          <option value="">ElegÃ­...</option><option>EDT</option><option>EDP</option><option>Parfum</option>
+        <label class="f"><span>Concentración</span><select id="p-conc">
+          <option value="">Elegí...</option><option>EDT</option><option>EDP</option><option>Parfum</option>
           <option>Elixir</option><option>Extrait</option><option value="__no__">No aplica</option>
         </select></label>
       </div>
@@ -5250,36 +5250,36 @@ function pintarAjustes(app){
     </div>
 
     <div class="card">
-      <h3>CÃ³mo funciona</h3>
+      <h3>Cómo funciona</h3>
       <p class="hint">
-        Esta app <b>muestra el catÃ¡logo</b> y, con la clave, <b>registra ventas</b>. Las ventas entran solas al sistema en menos de un minuto (si la PC estÃ¡ encendida).<br><br>
-        La PC publica sola los cambios, y esta app los ve al abrir o al tocar âŸ³.<br><br>
+        Esta app <b>muestra el catálogo</b> y, con la clave, <b>registra ventas</b>. Las ventas entran solas al sistema en menos de un minuto (si la PC está encendida).<br><br>
+        La PC publica sola los cambios, y esta app los ve al abrir o al tocar ⟳.<br><br>
         Sin clave, la app es solo para mirar: no muestra cobros, ventas ni ajustes.
       </p>
     </div>
 
-    <p class="hint" style="text-align:center;padding:8px 0 4px">VersiÃ³n ${VERSION}</p>`;
+    <p class="hint" style="text-align:center;padding:8px 0 4px">Versión ${VERSION}</p>`;
 
   $('#a-token').value = token();
   const esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   const tip = $('#a-instalar-tip');
   if(tip){
     tip.textContent = instalarEvento
-      ? 'TocÃ¡ el botÃ³n y confirmÃ¡. Queda como una app mÃ¡s.'
+      ? 'Tocá el botón y confirmá. Queda como una app más.'
       : (esIOS
-          ? 'En iPhone: tocÃ¡ Compartir (â¬†ï¸) abajo y elegÃ­ "Agregar a pantalla de inicio".'
-          : 'En Chrome: menÃº â‹® (arriba a la derecha) â†’ "Instalar aplicaciÃ³n" o "Agregar a pantalla principal".');
+          ? 'En iPhone: tocá Compartir (⬆️) abajo y elegí "Agregar a pantalla de inicio".'
+          : 'En Chrome: menú ⋮ (arriba a la derecha) → "Instalar aplicación" o "Agregar a pantalla principal".');
   }
   $('#a-datos').textContent = datos.guardado
-    ? (datos.inventario.length + ' perfumes Â· actualizado ' + hace(datos.guardado))
-    : 'Sin datos guardados todavÃ­a.';
+    ? (datos.inventario.length + ' perfumes · actualizado ' + hace(datos.guardado))
+    : 'Sin datos guardados todavía.';
 
   const chkAbonos = $('#a-abonos');
   if(chkAbonos){
     chkAbonos.checked = abonosOn();
     chkAbonos.onchange = e => {
       guardarAbonosOn(e.target.checked);
-      toast(e.target.checked ? 'âœ… Abonos desde el telÃ©fono activados' : 'Abonos desde el telÃ©fono desactivados');
+      toast(e.target.checked ? '✅ Abonos desde el teléfono activados' : 'Abonos desde el teléfono desactivados');
     };
   }
 
@@ -5287,7 +5287,7 @@ function pintarAjustes(app){
     const t = token();
     if(!t) return toast('Falta la clave en Acceso', 'error');
     const nombre = $('#p-nombre').value.trim();
-    if(!nombre) return toast('EscribÃ­ el nombre del perfume', 'error');
+    if(!nombre) return toast('Escribí el nombre del perfume', 'error');
     const pd = {
       marca: $('#p-marca').value.trim(),
       categoria: $('#p-cat').value,
@@ -5298,7 +5298,7 @@ function pintarAjustes(app){
     };
     const marca = '[[KQV:' + JSON.stringify(Object.assign({ pedido: true }, pd)) + ']]';
     const btn = $('#p-enviar');
-    btn.disabled = true; btn.textContent = 'Enviandoâ€¦';
+    btn.disabled = true; btn.textContent = 'Enviando…';
     try {
       const r = await fetch(API, {
         method:'POST',
@@ -5311,8 +5311,8 @@ function pintarAjustes(app){
         })
       });
       const j = await r.json();
-      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazÃ³ el pedido');
-      toast('ðŸ“¦ Pedido enviado: revisalo en la PC');
+      if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazó el pedido');
+      toast('📦 Pedido enviado: revisalo en la PC');
       ['p-nombre','p-marca','p-ml','p-usd'].forEach(id => $('#'+id).value = '');
       $('#p-cat').value = ''; $('#p-conc').value = ''; $('#p-cant').value = 1;
     } catch(e){
@@ -5326,7 +5326,7 @@ function pintarAjustes(app){
     const t = $('#a-token').value.trim();
     guardarToken(t);
     if(!t){
-      // Al borrar la clave, no dejamos costos privados guardados en el telÃ©fono.
+      // Al borrar la clave, no dejamos costos privados guardados en el teléfono.
       try { localStorage.removeItem(LS.costos); } catch(e){}
       costos = null;
     }
@@ -5338,25 +5338,25 @@ function pintarAjustes(app){
 
   $('#a-probar').onclick = async () => {
     const t = $('#a-token').value.trim();
-    if(!t) return toast('PegÃ¡ la clave primero', 'error');
+    if(!t) return toast('Pegá la clave primero', 'error');
     guardarToken(t);
     aplicarRol();
     render();
-    toast('Probandoâ€¦');
+    toast('Probando…');
     try {
       const r = await fetch(API + '?action=movimientos&token=' + encodeURIComponent(t) + '&limite=1&t=' + Date.now());
       const j = await r.json();
-      if(j && j.ok) toast('âœ… ConexiÃ³n correcta');
+      if(j && j.ok) toast('✅ Conexión correcta');
       else toast((j && j.error) || 'La clave no funciona', 'error');
-    } catch(e){ toast('Sin conexiÃ³n', 'error'); }
+    } catch(e){ toast('Sin conexión', 'error'); }
   };
 
   $('#a-actualizar').onclick = () => sincronizar(false);
 
   // Borra la copia guardada de la app y vuelve a bajarla desde GitHub.
-  // No toca el catÃ¡logo ni los datos guardados (inventario, cobros, abonos pendientes).
+  // No toca el catálogo ni los datos guardados (inventario, cobros, abonos pendientes).
   $('#a-actualizar-app').onclick = async () => {
-    if(!confirm('Se va a volver a descargar la app desde internet. Tus datos guardados no se borran. Â¿SeguÃ­s?')) return;
+    if(!confirm('Se va a volver a descargar la app desde internet. Tus datos guardados no se borran. ¿Seguís?')) return;
     try {
       if('serviceWorker' in navigator){
         const regs = await navigator.serviceWorker.getRegistrations();
@@ -5380,8 +5380,8 @@ function pintarAjustes(app){
 
   $('#a-limpiar').onclick = () => {
     const pendientesAbonos = abonosPendientes.length;
-    const aviso = pendientesAbonos ? `\n\nâš ï¸ Hay ${pendientesAbonos} abono(s) que la PC todavÃ­a no confirmÃ³. Si los borrÃ¡s acÃ¡, la PC los va a aplicar igual cuando revise Google, pero el telÃ©fono dejarÃ¡ de mostrarlos.` : '';
-    if(!confirm('Borra el catÃ¡logo y los registros guardados en este telÃ©fono. No borra nada en Google.' + aviso)) return;
+    const aviso = pendientesAbonos ? `\n\n⚠️ Hay ${pendientesAbonos} abono(s) que la PC todavía no confirmó. Si los borrás acá, la PC los va a aplicar igual cuando revise Google, pero el teléfono dejará de mostrarlos.` : '';
+    if(!confirm('Borra el catálogo y los registros guardados en este teléfono. No borra nada en Google.' + aviso)) return;
     try {
       localStorage.removeItem(LS.datos);
       localStorage.removeItem(LS.notas);
@@ -5403,15 +5403,15 @@ function pintarAjustes(app){
   };
 }
 
-/* ---------------- botÃ³n AtrÃ¡s / gesto del telÃ©fono ----------------
-   En Android el gesto de atrÃ¡s dispara el "atrÃ¡s" del navegador.
-   Antes la app no tenÃ­a historial propio, asÃ­ que el gesto la cerraba
+/* ---------------- botón Atrás / gesto del teléfono ----------------
+   En Android el gesto de atrás dispara el "atrás" del navegador.
+   Antes la app no tenía historial propio, así que el gesto la cerraba
    entera. Ahora cada hoja (perfume, stock, abono, editar cobro, acceso)
    deja una entrada en el historial: el gesto solo cierra la hoja.
-   Cada cambio de secciÃ³n tambiÃ©n deja una entrada, asÃ­ el gesto vuelve
-   a la secciÃ³n anterior en vez de salir de la app. */
-const capasAtras = [];     // hojas abiertas, en orden (la Ãºltima manda)
-let atrasIgnorado = false; // el "atrÃ¡s" lo provocamos nosotros al cerrar
+   Cada cambio de sección también deja una entrada, así el gesto vuelve
+   a la sección anterior en vez de salir de la app. */
+const capasAtras = [];     // hojas abiertas, en orden (la última manda)
+let atrasIgnorado = false; // el "atrás" lo provocamos nosotros al cerrar
 
 function registrarCapa(cerrar, grupo = 'hoja'){
   const i = capasAtras.findIndex(c => c.grupo === grupo);
@@ -5424,7 +5424,7 @@ function registrarCapa(cerrar, grupo = 'hoja'){
   try { history.pushState({ kqCapa: grupo }, '', ''); } catch(e){}
 }
 
-// Cierre desde un botÃ³n: cierra la hoja y consume su entrada de historial.
+// Cierre desde un botón: cierra la hoja y consume su entrada de historial.
 function cerrarCapa(){
   const capa = capasAtras.pop();
   if(!capa) return;
@@ -5435,7 +5435,7 @@ function cerrarCapa(){
   }
 }
 
-// Cambia de secciÃ³n y deja una entrada para que el gesto vuelva a la anterior.
+// Cambia de sección y deja una entrada para que el gesto vuelva a la anterior.
 function cambiarVista(v, empujar = true){
   if(!v) return;
   const cambia = v !== vista;
@@ -5461,8 +5461,8 @@ function vistaDesdeURL(){
   window.scrollTo(0,0);
 }
 
-/* ---------------- navegaciÃ³n ---------------- */
-// Alto real del encabezado (incluye el Ã¡rea segura del telÃ©fono): el buscador
+/* ---------------- navegación ---------------- */
+// Alto real del encabezado (incluye el área segura del teléfono): el buscador
 // fijo de Stock se pega justo debajo.
 function medirHeader(){
   const h = document.querySelector('header');
@@ -5495,7 +5495,7 @@ $('#btn-sync').addEventListener('click', () => {
 window.addEventListener('online', () => { pintarEstado(); });
 window.addEventListener('offline', () => pintarEstado(true));
 
-// Gesto/botÃ³n AtrÃ¡s: primero cierra la hoja abierta; si no hay hoja, navega.
+// Gesto/botón Atrás: primero cierra la hoja abierta; si no hay hoja, navega.
 window.addEventListener('popstate', () => {
   if(atrasIgnorado){ atrasIgnorado = false; return; }
   if(capasAtras.length){ cerrarCapa(); return; }
@@ -5538,7 +5538,7 @@ document.addEventListener('click', ev => {
   const gco = leerLS(LS.costos, null);
   if(gco && Array.isArray(gco.costos)) costos = gco;
 
-  // La lista vieja "Para comprar" de Cotizar ya no existe: se borra del telÃ©fono.
+  // La lista vieja "Para comprar" de Cotizar ya no existe: se borra del teléfono.
   try { localStorage.removeItem(LS_POR_COMPRAR_VIEJO); } catch(e){}
 
   // Permite cargar la clave una sola vez desde un enlace:  ...?clave=XXXX
@@ -5550,15 +5550,15 @@ document.addEventListener('click', ev => {
       params.delete('clave');
       const q = params.toString();
       history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
-      setTimeout(() => toast('Clave guardada en este telÃ©fono'), 600);
+      setTimeout(() => toast('Clave guardada en este teléfono'), 600);
     }
   } catch(e){}
 
   const h = location.hash.replace('#','');
   if(['stock','vender','cobros','numeros','cotizar','catalogo','ajustes'].includes(h)) vista = h;
 
-  // La primera pantalla tambiÃ©n lleva estado, para que el gesto de atrÃ¡s
-  // sepa cuÃ¡l es la secciÃ³n actual y no cierre la app de golpe.
+  // La primera pantalla también lleva estado, para que el gesto de atrás
+  // sepa cuál es la sección actual y no cierre la app de golpe.
   try { history.replaceState({ kqVista: vista }, '', location.hash || '#' + vista); } catch(e){}
 
   render();
@@ -5566,8 +5566,8 @@ document.addEventListener('click', ev => {
   setTimeout(medirHeader, 300);
   pintarEstado(!navigator.onLine);
 
-  // Al abrir, busca sola una versiÃ³n nueva de la app y la aplica (sin tocar datos).
-  // Solo recarga una vez por versiÃ³n, para no entrar en bucle.
+  // Al abrir, busca sola una versión nueva de la app y la aplica (sin tocar datos).
+  // Solo recarga una vez por versión, para no entrar en bucle.
   setTimeout(async () => {
     if(!navigator.onLine) return;
     try {
@@ -5600,7 +5600,7 @@ document.addEventListener('click', ev => {
         swReg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
         window.__kqSWReg = swReg;
         if(swReg.update) swReg.update();
-        // Si el navegador activa una versiÃ³n nueva, recargamos una sola vez.
+        // Si el navegador activa una versión nueva, recargamos una sola vez.
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if(window.__kqRecargando) return;
           window.__kqRecargando = true;
@@ -5608,7 +5608,7 @@ document.addEventListener('click', ev => {
         });
       } catch(e){}
     });
-    // Al volver a la app, revisar si hay una versiÃ³n nueva.
+    // Al volver a la app, revisar si hay una versión nueva.
     document.addEventListener('visibilitychange', () => {
       if(document.visibilityState === 'visible' && swReg && swReg.update) swReg.update();
     });
