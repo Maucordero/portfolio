@@ -318,7 +318,7 @@
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.51.0';
+const VERSION = '1.52.0';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
 const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1' };
@@ -762,7 +762,13 @@ function pintarLista(){
             <span class="precio">${money(x.precio_venta_crc)}</span>
             <span class="pagos">2 pagos ${money(x.precio_pagos_crc)}</span>
           </div>
-          <div class="fila" style="margin-top:4px"><span class="tag" style="color:var(--gold2)">📷 Sin Canva</span></div>
+          <div class="fila" style="margin-top:4px;gap:6px;flex-wrap:wrap">
+            <span class="tag" style="color:var(--gold2)">📷 Sin Canva</span>
+            <span class="tag">${esc(x.categoria||'—')}</span>
+            ${FichaKQ.faltantes(x).length
+              ? `<span class="tag" style="color:var(--red);border-color:rgba(240,87,93,.35)">📝 ficha pendiente</span>`
+              : `<span class="tag" style="color:var(--green)">✓ ficha completa</span>`}
+          </div>
         </div>
       </div>`).join('')}`);
     cont.querySelectorAll('[data-canva-id]').forEach(el => {
@@ -2522,7 +2528,7 @@ async function cargarSinMini(mostrar, luego){
 }
 
 function textoFichaSinMiniCel(x){
-  return FichaKQ.texto(x, { envios: (datos.config || {}).envios });
+  return FichaKQ.texto(x, { envios: (datos.config || {}).envios, recargo: (datos.config || {}).recargo_pagos });
 }
 
 async function fichaSinMiniaturaCel(x){
@@ -2537,7 +2543,10 @@ function abrirCanvaDetalle(x){
   const ft = fotoUrl(x);
   const costo = num(x.costo_crc);
   const venta = num(x.precio_venta_crc);
+  const pagos = num(x.precio_pagos_crc);
   const margen = costo > 0 ? Math.round((venta / costo - 1) * 1000) / 10 : 0;
+  const faltan = FichaKQ.faltantes(x);
+  const aviso = () => faltan.length && !confirm(`La ficha de ${x.nombre} está incompleta.\n\nFalta: ${faltan.join(', ')}.\n\nVa a salir con menos detalle que la del inventario. ¿Enviarla igual?`);
   const wrap = $('#hoja-wrap');
   wrap.innerHTML = `<div class="hoja-fondo"><div class="hoja">
     <div class="agarre"></div>
@@ -2546,11 +2555,21 @@ function abrirCanvaDetalle(x){
     ${ft ? `<div id="cd-foto" style="margin:10px 0;cursor:zoom-in"><img src="${esc(ft)}" alt="" style="width:100%;border-radius:12px;border:1px solid var(--line)"></div>` : ''}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
       <div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">Contado</small><b style="display:block;font-size:15px;color:var(--gold2)">${money(venta)}</b></div>
-      <div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">A 2 pagos</small><b style="display:block;font-size:15px">${money(x.precio_pagos_crc)}</b></div>
+      <div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">A 2 pagos</small><b style="display:block;font-size:15px">${money(pagos)}</b></div>
       ${esDueno() ? `<div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">Costo</small><b style="display:block;font-size:14px;color:var(--blue)">${money(costo)}</b></div>
       <div style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px"><small class="hint">Margen</small><b style="display:block;font-size:14px;color:var(--green)">${margen}%</b></div>` : ''}
     </div>
-    ${x.descripcion ? `<div class="aviso" style="margin-bottom:8px">${esc(x.descripcion)}</div>` : `<div class="hint" style="margin-bottom:8px">Todavía no tiene descripción: se completa al pasarlo al Stock.</div>`}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:10px 0;font-size:13px">
+      <div><small class="hint">Categoría</small><div>${esc(x.categoria || '—')}</div></div>
+      <div><small class="hint">Presentación</small><div>${x.ml ? esc(x.ml) + ' ml' : '<span style="color:var(--red)">falta</span>'}</div></div>
+      <div><small class="hint">Concentración</small><div>${esc(x.concentracion || '—')}</div></div>
+      <div><small class="hint">Familia</small><div>${esc(x.familia || '—')}</div></div>
+      <div><small class="hint">Publicado</small><div>${x.fecha_publicacion ? esc(fmtFecha(x.fecha_publicacion)) : '—'}</div></div>
+    </div>
+    ${faltan.length
+      ? `<div class="aviso" style="margin-bottom:8px;border-color:rgba(240,87,93,.45);color:var(--red)">⚠ Ficha pendiente: falta ${esc(faltan.join(', '))}. Se completa en la PC para que salga igual al inventario.</div>`
+      : `<div class="aviso" style="margin-bottom:8px;border-color:rgba(62,207,142,.45);color:var(--green)">✓ Ficha completa: sale igual que la del inventario.</div>`}
+    <div style="max-height:180px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;font-size:12.5px;margin-bottom:8px">${x.descripcion ? esc(x.descripcion) : 'Todavía no tiene descripción: se completa al investigar el perfume.'}</div>
     <div style="display:grid;gap:8px">
       <button class="btn" id="cd-info">📲 Enviar info por WhatsApp</button>
       <button class="btn ghost" id="cd-copiar">📋 Copiar ficha</button>
@@ -2566,8 +2585,9 @@ function abrirCanvaDetalle(x){
     $('#cd-foto').onclick = () => abrirFotoCanva(x);
     $('#cd-ver').onclick = () => abrirFotoCanva(x);
   }
-  $('#cd-copiar').onclick = () => copiar(textoFichaSinMiniCel(x), '📋 Ficha completa copiada');
+  $('#cd-copiar').onclick = () => { if(aviso()) return; copiar(textoFichaSinMiniCel(x), '📋 Ficha completa copiada'); };
   $('#cd-info').onclick = async () => {
+    if(aviso()) return;
     const texto = textoFichaSinMiniCel(x);
     try {
       toast('🧾 Armando la ficha…');
@@ -2741,7 +2761,7 @@ function pintarSinMini(app){
           ${dists.map(d => `<option value="${esc(d)}"${sinminiDist === d ? ' selected' : ''}>${esc(d)}</option>`).join('')}
         </select>
       </div>
-      <div class="hint" style="padding:0 2px 8px">${agruparProdCel(items.filter(x => !invDeSinMini(x))).length} perfumes · ${dists.length} distribuidor${dists.length === 1 ? '' : 'es'} · Catálogo de proveedores, sin foto</div>
+      <div class="hint" style="padding:0 2px 8px">${agruparProdCel(items.filter(x => !invDeSinMini(x))).length} perfumes · ${dists.length} distribuidor${dists.length === 1 ? '' : 'es'} · Misma ficha que el inventario</div>
     </div>
     ${sinminiError ? `<div class="card" style="border-color:var(--red)"><div class="hint" style="color:var(--red)">${esc(sinminiError)}</div><button class="btn ghost sm" id="sm-ref" style="margin-top:8px">⟳ Reintentar</button></div>` : ''}
     ${!items.length && !sinminiError ? `<div class="card"><div class="hint">Cargando catálogo de distribuidores…</div></div>` : ''}
@@ -2807,6 +2827,9 @@ function pintarListaSinMini(){
         <div class="fila" style="margin-top:6px;gap:6px;flex-wrap:wrap">
           <span class="stock cero">📷 Sin Canva</span>
           <span class="tag">${esc(x.categoria||'—')}</span>
+          ${FichaKQ.faltantes(x).length
+            ? `<span class="tag" style="color:var(--red);border-color:rgba(240,87,93,.35)">📝 ficha pendiente</span>`
+            : `<span class="tag" style="color:var(--green)">✓ ficha completa</span>`}
           ${!x.descripcion ? `<span class="tag" style="color:var(--gold2)">📝 sin texto</span>` : ''}
           <span class="tag">🏬 ${esc(x.distribuidor || '')}</span>
           ${todos ? `<span class="tag" style="color:var(--green)">🏆 Más barato</span>` : ''}
