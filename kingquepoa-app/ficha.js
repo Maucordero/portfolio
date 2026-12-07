@@ -174,5 +174,18 @@
     return await new Promise(res => cv.toBlob(res, "image/png"));
   }
 
-  window.FichaKQ = { texto, imagen, precios, money, emoji };
+  // Datos mínimos para que la ficha se vea IGUAL en Stock y en Canva.
+  function faltantes(p){
+    const f = [];
+    if (!p || !String(p.nombre || "").trim()) f.push("nombre");
+    if (!p || !p.categoria) f.push("género");
+    if (!p || !p.ml) f.push("ml");
+    if (!p || !p.concentracion) f.push("concentración");
+    if (!p || !p.familia) f.push("familia");
+    if (!p || !String(p.descripcion || "").trim()) f.push("descripción");
+    return f;
+  }
+  function completa(p){ return faltantes(p).length === 0; }
+
+  window.FichaKQ = { texto, imagen, precios, money, emoji, faltantes, completa };
 })();
