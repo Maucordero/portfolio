@@ -318,10 +318,10 @@
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.52.0';
+const VERSION = '1.53.0';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
-const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1' };
+const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1', canvaPreciosPend:'kq_canva_precios_pend_v1' };
 // Clave vieja de la lista "Para comprar" de Cotizar (se borra sola al abrir).
 const LS_POR_COMPRAR_VIEJO = 'kq_por_comprar_v1';
 // Borrador de la cotización en curso (solo el texto; la foto NUNCA se guarda).
@@ -334,6 +334,7 @@ let abonosPendientes = [];
 let nums = null, numsError = '', numsFiltro = 'todas', cargandoNums = false;
 let costos = null, costosError = '', cargandoCostos = false;
 let sinmini = leerLS(LS.sinmini, null) || { items:[], guardado:null };
+let canvaPreciosPend = leerLS(LS.canvaPreciosPend, []);
 let sinminiError = '', cargandoSinMini = false, sinminiFiltro = '', sinminiDist = 'todos', sinminiIntentado = false;
 let cotEstado = null;   // cotización en pantalla (no se guarda en ningún lado)
 let vista = 'stock';
@@ -2512,7 +2513,7 @@ async function cargarSinMini(mostrar, luego){
     const r = await fetch(API + '?action=sinmini&token=' + encodeURIComponent(t) + '&t=' + Date.now());
     const j = await r.json();
     if(!j || !j.ok) throw new Error((j && j.error) || 'No se pudo leer el catálogo de distribuidores');
-    sinmini = { items: Array.isArray(j.sinmini) ? j.sinmini : [], guardado: Date.now() };
+    sinmini = { items: reconciliarPreciosCanva(Array.isArray(j.sinmini) ? j.sinmini : []), guardado: Date.now() };
     sinminiError = '';
     guardarLS(LS.sinmini, sinmini);
     if(vista === 'sinmini') render();
@@ -2525,6 +2526,52 @@ async function cargarSinMini(mostrar, luego){
   } finally {
     cargandoSinMini = false;
   }
+}
+
+function guardarPreciosCanvaPend(){ guardarLS(LS.canvaPreciosPend, canvaPreciosPend); }
+function reconciliarPreciosCanva(items){
+  const pendientes=Array.isArray(canvaPreciosPend)?canvaPreciosPend:[];
+  const porId=new Map(items.map(x=>[String(x.id),{...x}]));
+  const quedan=[];
+  for(const p of pendientes){
+    const x=porId.get(String(p.id));
+    if(!x) { quedan.push(p); continue; }
+    const fechaRemota=String(x.fecha_publicacion||'').slice(0,10);
+    const horaRemota=String(x.actualizado||'').slice(0,16),horaPendiente=String(p.fechaHora||'').slice(0,16);
+    const confirmado=fechaRemota>p.fecha||(fechaRemota===p.fecha&&(
+      (num(x.costo_crc)===num(p.precio))||(horaRemota&&horaPendiente&&horaRemota>=horaPendiente)
+    ));
+    if(!x.precio_pendiente_local&&confirmado) continue;
+    x.costo_crc=num(p.precio);
+    x.fecha_publicacion=p.fecha;
+    x.actualizado=p.fechaHora ? `${p.fechaHora}:00` : x.actualizado;
+    x.precio_pendiente_local=true;
+    const tc=tcCel();
+    const estimado=tc>0?precioSugeridoCel(num(p.precio)/tc,x):null;
+    if(estimado){
+      x.precio_venta_crc=estimado.precio;
+      x.precio_pagos_crc=mil(estimado.precio*(1+num((datos.config||{}).recargo_pagos)/100));
+    }
+    quedan.push(p);
+  }
+  canvaPreciosPend=quedan;
+  guardarPreciosCanvaPend();
+  return [...porId.values()];
+}
+function restaurarPreciosCanvaPendientes(){
+  for(const p of (Array.isArray(canvaPreciosPend)?canvaPreciosPend:[])){
+    const x=(sinmini.items||[]).find(z=>String(z.id)===String(p.id));
+    if(!x||x.precio_pendiente_local)continue;
+    const fecha=String(x.fecha_publicacion||'').slice(0,10);
+    if(fecha>p.fecha||(fecha===p.fecha&&num(x.costo_crc)===num(p.precio)))continue;
+    x.costo_crc=num(p.precio);x.fecha_publicacion=p.fecha;x.actualizado=p.fechaHora?`${p.fechaHora}:00`:x.actualizado;x.precio_pendiente_local=true;
+    const tc=tcCel(),estimado=tc>0?precioSugeridoCel(num(p.precio)/tc,x):null;
+    if(estimado){x.precio_venta_crc=estimado.precio;x.precio_pagos_crc=mil(estimado.precio*(1+num((datos.config||{}).recargo_pagos)/100));}
+  }
+}
+function horaLocalInput(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
 function textoFichaSinMiniCel(x){
@@ -2569,9 +2616,11 @@ function abrirCanvaDetalle(x){
     ${faltan.length
       ? `<div class="aviso" style="margin-bottom:8px;border-color:rgba(240,87,93,.45);color:var(--red)">⚠ Ficha pendiente: falta ${esc(faltan.join(', '))}. Se completa en la PC para que salga igual al inventario.</div>`
       : `<div class="aviso" style="margin-bottom:8px;border-color:rgba(62,207,142,.45);color:var(--green)">✓ Ficha completa: sale igual que la del inventario.</div>`}
-    <div style="max-height:180px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;font-size:12.5px;margin-bottom:8px">${x.descripcion ? esc(x.descripcion) : 'Todavía no tiene descripción: se completa al investigar el perfume.'}</div>
-    <div style="display:grid;gap:8px">
-      <button class="btn" id="cd-info">📲 Enviar info por WhatsApp</button>
+     <div style="max-height:180px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;font-size:12.5px;margin-bottom:8px">${x.descripcion ? esc(x.descripcion) : 'Todavía no tiene descripción: se completa al investigar el perfume.'}</div>
+     ${x.precio_pendiente_local ? `<div class="aviso" style="margin-bottom:8px;border-color:rgba(255,190,80,.45);color:var(--gold2)">⏳ Precio enviado. Se confirma cuando la PC lo sincronice con el catálogo.</div>` : ''}
+     <div style="display:grid;gap:8px">
+       ${esDueno() ? `<button class="btn ghost" id="cd-precio">💲 Actualizar precio del distribuidor</button>` : ''}
+       <button class="btn" id="cd-info">📲 Enviar info por WhatsApp</button>
       <button class="btn ghost" id="cd-copiar">📋 Copiar ficha</button>
       ${ft ? `<button class="btn ghost" id="cd-ver">🔍 Ver la foto en grande</button>` : ''}
       <button class="btn ghost" id="cd-cerrar2">Cerrar</button>
@@ -2580,6 +2629,7 @@ function abrirCanvaDetalle(x){
   registrarCapa(() => { wrap.innerHTML = ''; });
   const cerrar = () => cerrarCapa();
   $('#cd-cerrar2').onclick = cerrar;
+  const bp=$('#cd-precio'); if(bp) bp.onclick=()=>abrirPrecioCanvaCel(x);
   $('.hoja-fondo').addEventListener('click', e => { if(e.target.classList.contains('hoja-fondo')) cerrar(); });
   if(ft){
     $('#cd-foto').onclick = () => abrirFotoCanva(x);
@@ -2597,6 +2647,59 @@ function abrirCanvaDetalle(x){
     } catch(e) {
       await copiar(texto, '📋 Copié el texto: pegala en WhatsApp');
       abrirWhatsApp(texto, '');
+    }
+  };
+}
+
+function abrirPrecioCanvaCel(x){
+  if(!x||!esDueno()) return toast('Necesitás el acceso del dueño','error');
+  const wrap=$('#hoja-wrap');
+  wrap.innerHTML=`<div class="hoja-fondo"><div class="hoja">
+    <div class="agarre"></div><h2>Actualizar precio de Canva</h2>
+    <div class="sub">${esc(x.nombre)} · ${esc(x.distribuidor||'')}</div>
+    <div class="aviso" style="margin:10px 0">Precio actual: <b>${money(x.costo_crc)}</b></div>
+    <label class="f"><span>Nuevo precio del proveedor (₡)</span><input id="cp-precio" type="number" min="1" max="20000000" step="1" inputmode="numeric" value="${Math.round(num(x.costo_crc))}"></label>
+    <label class="f"><span>Fecha y hora de la publicación</span><input id="cp-fecha" type="datetime-local" max="${horaLocalInput()}" value="${horaLocalInput()}"></label>
+    <div class="hint" style="margin:8px 0">Los cambios pequeños también se guardan. Poné la fecha/hora del mensaje para que una publicación vieja no reemplace una nueva. La PC aplica el movimiento y publica el catálogo; si la importación automática está apagada, aplicalo en Vender → Del celular.</div>
+    <div class="acciones"><button class="btn" id="cp-guardar">Guardar precio</button><button class="btn ghost" id="cp-cancelar">Cancelar</button></div>
+  </div></div>`;
+  registrarCapa(()=>{wrap.innerHTML='';});
+  const cerrar=()=>cerrarCapa();
+  $('#cp-cancelar').onclick=cerrar;
+  $('.hoja-fondo').addEventListener('click',e=>{if(e.target.classList.contains('hoja-fondo'))cerrar();});
+  $('#cp-guardar').onclick=async()=>{
+    const t=token(),precio=Math.round(num($('#cp-precio').value)),fechaHora=String($('#cp-fecha').value||'');
+    if(!t)return toast('Falta la clave en Acceso','error');
+    if(!(precio>0&&precio<=20000000))return toast('Escribí un precio mayor que cero','error');
+    if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(fechaHora)||new Date(fechaHora).getTime()>Date.now()+60000)return toast('Revisá la fecha y hora de la publicación','error');
+    const fecha=fechaHora.slice(0,10);
+    if(String(x.fecha_publicacion||'')>fecha)return toast('Esa publicación es anterior a la fecha guardada; no se aplicó','error');
+    const horaGuardada=String(x.actualizado||'').match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/);
+    if(String(x.fecha_publicacion||'').slice(0,10)===fecha&&horaGuardada&&fechaHora<=horaGuardada[0])return toast('La hora de esa publicación no es más nueva; no se aplicó','error');
+    if(precio===Math.round(num(x.costo_crc))&&fecha===String(x.fecha_publicacion||''))return toast('Ese precio y fecha ya están guardados');
+    const btn=$('#cp-guardar');btn.disabled=true;btn.textContent='Enviando…';
+    try{
+      const marca='[[KQV:'+JSON.stringify({canva_precio:1,fecha_publicacion:fecha,fecha_hora_publicacion:fechaHora})+']]';
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
+        action:'movimiento',token:t,tipo:'canva_precio',perfume_id:x.id,perfume:x.nombre,monto:precio,
+        primera_cuota:fecha,nota:'Precio de proveedor actualizado desde Canva móvil '+marca,dispositivo:'app-celular'
+      })});
+      const j=await r.json();if(!j||!j.ok)throw new Error((j&&j.error)||'Google rechazó el cambio');
+      canvaPreciosPend=canvaPreciosPend.filter(p=>String(p.id)!==String(x.id));
+      canvaPreciosPend.push({id:x.id,precio,fecha,fechaHora,movId:j.id});guardarPreciosCanvaPend();
+      const items=(sinmini.items||[]).map(p=>{
+        if(String(p.id)!==String(x.id))return p;
+        const nuevo={...p,costo_crc:precio,fecha_publicacion:fecha,actualizado:`${fechaHora}:00`,precio_pendiente_local:true};
+        const tc=tcCel(),estimado=tc>0?precioSugeridoCel(precio/tc,nuevo):null;
+        if(estimado){nuevo.precio_venta_crc=estimado.precio;nuevo.precio_pagos_crc=mil(estimado.precio*(1+num((datos.config||{}).recargo_pagos)/100));}
+        return nuevo;
+      });
+      sinmini.items=items;sinmini.guardado=Date.now();guardarLS(LS.sinmini,sinmini);
+      cerrar();render();toast('✅ Precio enviado; queda pendiente de aplicar y sincronizar en la PC.');
+    }catch(e){
+      const msg=String(e.message||'');
+      toast(/Tipo inválido.*canva_precio/i.test(msg)?'Actualizá el Apps Script a Code.gs 2.5.0 para aceptar cambios de precio Canva.':(msg||'No se pudo enviar el precio'),'error');
+      btn.disabled=false;btn.textContent='Guardar precio';
     }
   };
 }
@@ -2749,6 +2852,7 @@ function diferenciasCelHTML(){
 
 function pintarSinMini(app){
   if(!esDueno()){ vista = 'stock'; return render(); }
+  restaurarPreciosCanvaPendientes();
   const items = Array.isArray(sinmini.items) ? sinmini.items : [];
   if(!items.length && !sinminiIntentado && !cargandoSinMini && token()){ sinminiIntentado = true; setTimeout(() => cargarSinMini(false), 80); }
   const dists = [...new Set(items.map(x => String(x.distribuidor || '').trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'es'));
@@ -2758,6 +2862,7 @@ function pintarSinMini(app){
       <div style="display:flex;gap:8px;align-items:center;padding:2px 2px 8px">
         <select id="sm-dist" style="flex:1;min-width:0">
           <option value="todos">Todos · más barato primero</option>
+          <option value="stock"${sinminiDist==='stock'?' selected':''}>📦 Inventario principal (${(datos.inventario||[]).length})</option>
           ${dists.map(d => `<option value="${esc(d)}"${sinminiDist === d ? ' selected' : ''}>${esc(d)}</option>`).join('')}
         </select>
       </div>
@@ -2786,7 +2891,23 @@ function esMasNuevaProdCel(a, b){
 function pintarListaSinMini(){
   const cont = $('#sm-lista');
   if(!cont) return;
+  restaurarPreciosCanvaPendientes();
   const q = normalizarProdCel(sinminiFiltro).trim();
+  if(sinminiDist==='stock'){
+    const stock=(datos.inventario||[]).filter(p=>!q||[p.nombre,p.marca,p.familia,p.descripcion].some(s=>normalizarProdCel(s||'').includes(q)));
+    cont.innerHTML=stock.length?stock.map(p=>{
+      const ft=fotoUrl(p),st=stockLocalDe(p);
+      return `<div class="prod prod-foto" data-sm-stock-id="${esc(String(p.id))}">
+        <div class="foto" data-sm-stock-foto="${esc(String(p.id))}" style="cursor:zoom-in">${ft?`<img src="${esc(ft)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='./icons/icon-192-v2.png';this.classList.add('logo-fallback')">`:`<img src="./icons/icon-192-v2.png" alt="" class="logo-fallback">`}</div>
+        <div class="info"><div class="nom">${esc(p.nombre)}</div><div class="mar">${esc(p.marca||'')}${p.ml?' · '+esc(p.ml)+' ml':''}</div>
+          <div class="fila"><span class="precio">${money(p.precio_crc)}</span><span class="pagos">2 pagos ${money(p.precio_pagos_crc)}</span></div>
+          <div class="fila" style="margin-top:6px;gap:6px;flex-wrap:wrap"><span class="stock ${st<=0?'cero':''}">${st>0?st+' en stock':'Agotado'}</span><span class="tag">${esc(p.categoria||'—')}</span><span class="tag">📦 Inventario principal</span></div>
+          ${FichaKQ.faltantes(p).length?`<div class="hint" style="color:var(--red);margin-top:5px">📝 Ficha pendiente: ${esc(FichaKQ.faltantes(p).join(', '))}</div>`:''}</div></div>`;
+    }).join(''):`<div class="card"><div class="hint">No hay productos del Inventario principal que coincidan con la búsqueda.</div></div>`;
+    cont.querySelectorAll('[data-sm-stock-id]').forEach(el=>el.onclick=ev=>{if(ev.target.closest('[data-sm-stock-foto]'))return;const p=datos.inventario.find(z=>String(z.id)===String(el.dataset.smStockId));if(p)abrirProducto(p);});
+    cont.querySelectorAll('[data-sm-stock-foto]').forEach(el=>el.onclick=()=>{const p=datos.inventario.find(z=>String(z.id)===String(el.dataset.smStockFoto));if(p){const f=fotoUrl(p);if(f){const w=$('#hoja-wrap');w.innerHTML=`<div class="hoja-fondo" style="background:rgba(0,0,0,.92)"><div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px" id="stock-foto-cerrar"><img src="${esc(f)}" alt="" style="max-width:100%;max-height:88vh;object-fit:contain"></div></div>`;registrarCapa(()=>{w.innerHTML='';});$('#stock-foto-cerrar').onclick=()=>cerrarCapa();}}});
+    return;
+  }
   const todos = sinminiDist === 'todos';
   const items = (Array.isArray(sinmini.items) ? sinmini.items : []).filter(x => (todos || String(x.distribuidor || '') === sinminiDist) && !invDeSinMini(x));
   const conRel = items.map(x => ({ x, r: relevanciaProdCel(x, q) }));
@@ -2832,6 +2953,7 @@ function pintarListaSinMini(){
             : `<span class="tag" style="color:var(--green)">✓ ficha completa</span>`}
           ${!x.descripcion ? `<span class="tag" style="color:var(--gold2)">📝 sin texto</span>` : ''}
           <span class="tag">🏬 ${esc(x.distribuidor || '')}</span>
+          ${x.precio_pendiente_local?`<span class="tag" style="color:var(--gold2)">⏳ Pendiente de PC</span>`:''}
           ${todos ? `<span class="tag" style="color:var(--green)">🏆 Más barato</span>` : ''}
         </div>
         ${ofertas.length ? `<div class="hint" style="margin-top:4px">También: ${otras}</div>` : ''}
