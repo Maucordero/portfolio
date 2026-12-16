@@ -50,6 +50,8 @@
     if (o.envios) l.push(`🚚 Envíos: ${o.envios}`);
     l.push("");
     l.push("💬 Escribinos si querés asesoría para elegir tu perfume.");
+    const pago = String(o.datosPago || "").trim();
+    if (pago) l.push("", "💳 Formas de pago:", pago);
     return l.join("\n").replace(/\n{3,}/g, "\n\n").trim();
   }
 
@@ -103,6 +105,7 @@
     const precio = money(contado);
     const pagosTxt = money(pagos);
     const desc = String(p.descripcion || "").trim();
+    const pago = String(o.datosPago || "").trim();
     const genImg = generoTxt(p.categoria);
     const mlTxt = p.ml ? `${p.ml} ML` : "";
 
@@ -121,6 +124,8 @@
         lDesc.push(...envolver(mc, t, anchoTexto));
       }
     }
+    mc.font = "30px " + FUENTE;
+    const lPago = pago ? pago.split("\n").flatMap(ln => envolver(mc, ln, anchoTexto)) : [];
 
     const hLogo = logo ? 150 : 0;
     const hFoto = bmp ? ih + 34 : 0;
@@ -130,7 +135,8 @@
     const hPrecio = 92, hPagos = 52;
     const DESC_LH = 42, DESC_GAP = 16;
     const hDesc = lDesc.length ? 30 + lDesc.reduce((s, ln) => s + (ln ? DESC_LH : DESC_GAP), 0) : 0;
-    const H = M + hLogo + hFoto + hNombre + hGen + hMl + 24 + hPrecio + hPagos + hDesc + M;
+    const hPago = lPago.length ? 30 + 48 + lPago.length * 42 : 0;
+    const H = M + hLogo + hFoto + hNombre + hGen + hMl + 24 + hPrecio + hPagos + hDesc + hPago + M;
 
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
@@ -170,6 +176,13 @@
         if (!ln){ y += DESC_GAP; continue; }
         ctx.fillText(ln, M, y); y += DESC_LH;
       }
+    }
+    if (lPago.length){
+      y += 24;
+      ctx.fillStyle = "#8a6b1e"; ctx.font = "bold 34px " + FUENTE;
+      ctx.fillText("Formas de pago:", M, y); y += 48;
+      ctx.fillStyle = "#333a45"; ctx.font = "30px " + FUENTE;
+      for (const ln of lPago){ ctx.fillText(ln, M, y); y += 42; }
     }
     return await new Promise(res => cv.toBlob(res, "image/png"));
   }
