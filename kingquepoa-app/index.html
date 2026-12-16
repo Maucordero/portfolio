@@ -318,16 +318,17 @@
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.54.1';
+const VERSION = '1.55.0';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
-const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', abonoOp:'kq_abono_op_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1', canvaPreciosPend:'kq_canva_precios_pend_v1' };
+const LS = { datos:'kq_datos_v1', token:'kq_token_v1', pago:'kq_pago_privado_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', abonoOp:'kq_abono_op_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1', canvaPreciosPend:'kq_canva_precios_pend_v1' };
 // Clave vieja de la lista "Para comprar" de Cotizar (se borra sola al abrir).
 const LS_POR_COMPRAR_VIEJO = 'kq_por_comprar_v1';
 // Borrador de la cotización en curso (solo el texto; la foto NUNCA se guarda).
 const SS_COT_BORRADOR = 'kq_cot_borrador_v1';
 
 let datos = { inventario:[], config:{}, guardado:null };
+let datosPagoPrivados = null, cargandoPagoPrivado = null;
 let cobros = [];
 let cobrosFiltro = 'porcobrar';
 let abonosPendientes = [];
@@ -475,7 +476,36 @@ function token(){
   try { return localStorage.getItem(LS.token) || ''; } catch(e){ return ''; }
 }
 function guardarToken(t){
-  try { t ? localStorage.setItem(LS.token, t) : localStorage.removeItem(LS.token); } catch(e){}
+  try {
+    const anterior = localStorage.getItem(LS.token) || '';
+    if(anterior !== t){ localStorage.removeItem(LS.pago); datosPagoPrivados = null; }
+    t ? localStorage.setItem(LS.token, t) : localStorage.removeItem(LS.token);
+    if(!t) localStorage.removeItem(LS.pago);
+  } catch(e){}
+}
+async function cargarDatosPagoPrivados(){
+  const t = token();
+  if(!t) return '';
+  if(typeof datosPagoPrivados === 'string') return datosPagoPrivados;
+  const guardado = leerLS(LS.pago, null);
+  if(typeof guardado === 'string') return (datosPagoPrivados = guardado);
+  if(cargandoPagoPrivado) return cargandoPagoPrivado;
+  cargandoPagoPrivado = (async () => {
+    const r = await fetch(API + '?action=pago&token=' + encodeURIComponent(t) + '&t=' + Date.now(), { cache:'no-store' });
+    const j = await r.json();
+    if(!j || !j.ok) throw new Error(/desconocida/i.test(String(j && j.error || ''))
+      ? 'Falta actualizar el puente privado de pagos de Google.'
+      : (j && j.error) || 'No pude cargar los datos de pago');
+    datosPagoPrivados = String(j.datos_pago || '');
+    guardarLS(LS.pago, datosPagoPrivados);
+    return datosPagoPrivados;
+  })();
+  try { return await cargandoPagoPrivado; }
+  finally { cargandoPagoPrivado = null; }
+}
+function conDatosPago(texto){
+  const pago = String(datosPagoPrivados || '').trim();
+  return pago ? `${texto}\n\n💳 Formas de pago:\n${pago}` : texto;
 }
 function abonosOn(){
   try { return (localStorage.getItem(LS.abonos) || '1') !== '0'; } catch(e){ return true; }
@@ -575,7 +605,7 @@ function pintarEstado(offline){
 
 /* ---------------- textos ---------------- */
 function textoInfo(p){
-  return FichaKQ.texto(p, { envios: (datos.config || {}).envios });
+  return FichaKQ.texto(p, { envios: (datos.config || {}).envios, recargo: (datos.config || {}).recargo_pagos, datosPago: datosPagoPrivados || '' });
 }
 
 function textoCatalogo(){
@@ -1148,7 +1178,7 @@ function textoCobroCel(v){
     t += `Llevás abonado ${money(abonado)} de ${money(total)}. `;
   }
   t += `Esto es un recordatorio de tu pago ${porPerfumesCel(v)} para el ${fmtFechaCorta(prox ? prox.vencimiento : info.vencimiento)}: ${money(prox ? prox.monto : info.saldo)}.`;
-  return t;
+  return conDatosPago(t);
 }
 
 function productoDeVentaCel(v){
@@ -1171,6 +1201,7 @@ function precioContadoCel(v){
 }
 
 async function facturaCelDocumento(v, tipo){
+  const pagoPrivado = await cargarDatosPagoPrivados();
   const info = datosFacturaCel(v);
   let crudos = (v.items && v.items.length) ? v.items : [];
   if(!crudos.length){
@@ -1207,7 +1238,7 @@ async function facturaCelDocumento(v, tipo){
     vencimiento: info.vencimiento,
     saldo: info.saldo,
     abonado: num(v.abonado) || Math.max(0, info.total - info.saldo),
-    config: datos.config || {},
+    config: { ...(datos.config || {}), datos_pago: pagoPrivado },
     logo: './logo.png',
   };
   if(proforma){
@@ -1230,7 +1261,9 @@ async function facturaCelDocumento(v, tipo){
     fecha: tipo === 'recordatorio' ? hoyISO() : (v.fecha_venta || hoyISO()),
     saldo: info.saldo,
   }, opts);
-  return { png, texto: tipo === 'recordatorio' ? textoCobroCel(v) : textoDocumentoCel(v, tipo), info };
+  let texto = tipo === 'recordatorio' ? textoCobroCel(v) : textoDocumentoCel(v, tipo);
+  if(tipo !== 'recordatorio' && (tipo === 'proforma' || !info.pagada)) texto = conDatosPago(texto);
+  return { png, texto, info };
 }
 
 function seleccionCobroCel(c){
@@ -2099,7 +2132,7 @@ async function cargarFotoGrande(p){
 // (el mismo estilo que el botón "Info" de la app de la PC).
 async function imagenInfo(p){
   const bmp = await cargarFotoGrande(p).catch(() => null);
-  return await FichaKQ.imagen(p, { bmp, recargo: (datos.config || {}).recargo_pagos });
+  return await FichaKQ.imagen(p, { bmp, recargo: (datos.config || {}).recargo_pagos, datosPago: datosPagoPrivados || '' });
 }
 
 // Muestra la imagen para guardarla a mano (cuando el teléfono no deja compartir ni copiar).
@@ -2145,6 +2178,8 @@ async function entregarImagen(blob, mensaje, texto){
 
 // Envía la imagen SIN ningún link: 1) portapapeles  2) guardarla para mandarla como foto.
 async function enviarImagenWhatsApp(p){
+  try { await cargarDatosPagoPrivados(); }
+  catch(e){ toast(e.message || 'No pude cargar los datos de pago', 'error'); return; }
   toast('🖼 Armando la imagen…');
   let blob = null;
   try { blob = await imagenInfo(p); } catch(e){ blob = null; }
@@ -2297,6 +2332,8 @@ async function enviarImagenCobro(c){
   const cli = clienteDeCobro(c);
   toast('🧾 Armando el recordatorio…');
   let blob = null;
+  try { await cargarDatosPagoPrivados(); }
+  catch(e){ toast(e.message || 'No pude cargar los datos de pago', 'error'); return; }
   const texto = textoCobro(cli);
   try { blob = await imagenCobro(cli); } catch(e){ blob = null; }
   const tel = (c && c.telefono) || cli.tel;
@@ -2364,7 +2401,10 @@ function abrirProducto(p){
   registrarCapa(() => { wrap.innerHTML = ''; });
   $('#h-cerrar').onclick = cerrar;
   $('.hoja-fondo').addEventListener('click', e => { if(e.target.classList.contains('hoja-fondo')) cerrar(); });
-  $('#h-copiar').onclick = () => copiar(textoInfo(p), 'Texto copiado');
+  $('#h-copiar').onclick = async () => {
+    try { await cargarDatosPagoPrivados(); copiar(textoInfo(p), 'Texto copiado'); }
+    catch(e){ toast(e.message || 'No pude cargar los datos de pago', 'error'); }
+  };
   $('#h-wa').onclick = () => enviarImagenWhatsApp(p);
   const bs = $('#h-stock'); if(bs) bs.onclick = () => abrirStockProducto(p);
   const bb = $('#h-borrar'); if(bb) bb.onclick = () => borrarProductoCel(p);
@@ -2575,13 +2615,14 @@ function horaLocalInput(){
 }
 
 function textoFichaSinMiniCel(x){
-  return FichaKQ.texto(x, { envios: (datos.config || {}).envios, recargo: (datos.config || {}).recargo_pagos });
+  return FichaKQ.texto(x, { envios: (datos.config || {}).envios, recargo: (datos.config || {}).recargo_pagos, datosPago: datosPagoPrivados || '' });
 }
 
 async function fichaSinMiniaturaCel(x){
+  await cargarDatosPagoPrivados();
   // Igual que "Info" del inventario: la ficha lleva la foto del perfume.
   const bmp = await cargarFotoGrande(x).catch(() => null);
-  return await FichaKQ.imagen(x, { bmp, recargo: (datos.config || {}).recargo_pagos });
+  return await FichaKQ.imagen(x, { bmp, recargo: (datos.config || {}).recargo_pagos, datosPago: datosPagoPrivados || '' });
 }
 
 // Ficha de un perfume de Canva en el celular, con el mismo estilo que el inventario.
@@ -2635,9 +2676,15 @@ function abrirCanvaDetalle(x){
     $('#cd-foto').onclick = () => abrirFotoCanva(x);
     $('#cd-ver').onclick = () => abrirFotoCanva(x);
   }
-  $('#cd-copiar').onclick = () => { if(aviso()) return; copiar(textoFichaSinMiniCel(x), '📋 Ficha completa copiada'); };
+  $('#cd-copiar').onclick = async () => {
+    if(aviso()) return;
+    try { await cargarDatosPagoPrivados(); copiar(textoFichaSinMiniCel(x), '📋 Ficha completa copiada'); }
+    catch(e){ toast(e.message || 'No pude cargar los datos de pago', 'error'); }
+  };
   $('#cd-info').onclick = async () => {
     if(aviso()) return;
+    try { await cargarDatosPagoPrivados(); }
+    catch(e){ toast(e.message || 'No pude cargar los datos de pago', 'error'); return; }
     const texto = textoFichaSinMiniCel(x);
     try {
       toast('🧾 Armando la ficha…');
@@ -2979,15 +3026,19 @@ function pintarListaSinMini(){
     };
   });
   cont.querySelectorAll('[data-sm-copiar]').forEach(b => {
-    b.onclick = () => {
+    b.onclick = async () => {
       const x = (sinmini.items || []).find(z => String(z.id) === b.dataset.smCopiar);
-      if(x) copiar(textoFichaSinMiniCel(x), '📋 Ficha completa copiada');
+      if(!x) return;
+      try { await cargarDatosPagoPrivados(); copiar(textoFichaSinMiniCel(x), '📋 Ficha completa copiada'); }
+      catch(e){ toast(e.message || 'No pude cargar los datos de pago', 'error'); }
     };
   });
   cont.querySelectorAll('[data-sm-wa]').forEach(b => {
     b.onclick = async () => {
       const x = (sinmini.items || []).find(z => String(z.id) === b.dataset.smWa);
       if(!x) return;
+      try { await cargarDatosPagoPrivados(); }
+      catch(e){ toast(e.message || 'No pude cargar los datos de pago', 'error'); return; }
       const texto = textoFichaSinMiniCel(x);
       try {
         toast('🧾 Armando la ficha…');
