@@ -15,7 +15,7 @@
     [/cuero|leather|tabaco/i, "🧥"],
   ];
   const money = n => "₡" + Math.round(Number(n) || 0).toLocaleString("de-DE");
-  const redondearMil = n => Math.round((Number(n) || 0) / 1000) * 1000;
+  const redondearMil = n => { const v = Number(n) || 0; return Math.round(v / 1000 + (v >= 0 ? 1e-9 : -1e-9)) * 1000; };
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const emoji = fam => { const f = String(fam || ""); for (const [re, e] of EMOJI) if (re.test(f)) return e; return "🔥"; };
   const nombreSinTamano = nombre => String(nombre || "").replace(/\s*\b\d+\s*ml\b/gi, " ").replace(/\s{2,}/g, " ").trim();
