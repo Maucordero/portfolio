@@ -329,7 +329,7 @@ async function facturaPagoUnicoCel(datos, opts = {}){
   if (pago && (proforma || !pagada)){
     ctx.textAlign = "center";
     ctx.fillStyle = DORADO; ctx.font = "bold 21px " + FUENTE;
-    ctx.fillText("Datos para pagar (SINPE):", W / 2, y); y += 28;
+    ctx.fillText("Formas de pago:", W / 2, y); y += 28;
     ctx.fillStyle = GRIS2; ctx.font = "20px " + FUENTE;
     for (const ln of pago.split("\n")){ ctx.fillText(ln, W / 2, y); y += 26; }
     y += 8;
