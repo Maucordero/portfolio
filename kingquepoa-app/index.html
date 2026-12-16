@@ -318,7 +318,7 @@
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.54.0';
+const VERSION = '1.54.1';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
 const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', abonoOp:'kq_abono_op_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1', canvaPreciosPend:'kq_canva_precios_pend_v1' };
@@ -359,7 +359,7 @@ function usd(n){
 function norm(s){
   return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 }
-function mil(n){ return Math.round(num(n)/1000)*1000; }
+function mil(n){ const v = num(n); return Math.round(v/1000 + (v >= 0 ? 1e-9 : -1e-9))*1000; }
 
 // Prima en colones. El porcentaje es interno: el celular recibe solo montos.
 let _primasCache = { raw: null, mapa: {} };
