@@ -15,7 +15,7 @@ function cargarImagenURL(url){
     i.src = url;
   });
 }
-function redondearMilCel(n){ return Math.round((Number(n) || 0) / 1000) * 1000; }
+function redondearMilCel(n){ const v = Number(n) || 0; return Math.round(v / 1000 + (v >= 0 ? 1e-9 : -1e-9)) * 1000; }
 function telefonoNegocio(){
   const cfg = (window.datos && datos.config) || {};
   for (const raw of [cfg.wa_numero, cfg.catalogo_wa, cfg.whatsapp]){
