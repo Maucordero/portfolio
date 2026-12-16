@@ -321,7 +321,7 @@ const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZ
 const VERSION = '1.54.0';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
-const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1', canvaPreciosPend:'kq_canva_precios_pend_v1' };
+const LS = { datos:'kq_datos_v1', token:'kq_token_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', abonoOp:'kq_abono_op_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1', canvaPreciosPend:'kq_canva_precios_pend_v1' };
 // Clave vieja de la lista "Para comprar" de Cotizar (se borra sola al abrir).
 const LS_POR_COMPRAR_VIEJO = 'kq_por_comprar_v1';
 // Borrador de la cotización en curso (solo el texto; la foto NUNCA se guarda).
@@ -3477,8 +3477,6 @@ function abrirAbono(c){
   const saldo = num(c.saldo);
   const pend = Math.max(num(c.pendientes), 1);
   const sugerido = num(c.proximo_monto) > 0 ? num(c.proximo_monto) : Math.round(saldo / pend);
-  // ID único de esta operación: si se reintenta el envío, la PC no lo suma dos veces.
-  const operacionId = 'cel-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
   const hoy = new Date();
   const fechaHoy = isoFecha(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
   const wrap = $('#hoja-wrap');
@@ -3515,6 +3513,18 @@ function abrirAbono(c){
     if(!(monto > 0)) return toast('Escribí el monto del abono', 'error');
     const fecha = $('#ab-fecha').value || fechaHoy;
     const btn = $('#ab-guardar');
+    // Reutilizar el ID de la operación si es un reintento del mismo monto y fecha
+    // (aunque se cierre y se vuelva a abrir la hoja o se recargue la app).
+    const ops = leerLS(LS.abonoOp, {}) || {};
+    let guardada = ops[String(c.venta_id)];
+    let operacionId;
+    if(guardada && num(guardada.monto) === num(monto) && String(guardada.fecha) === String(fecha)){
+      operacionId = guardada.id;
+    } else {
+      operacionId = 'cel-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      ops[String(c.venta_id)] = { id: operacionId, monto: monto, fecha: fecha };
+      guardarLS(LS.abonoOp, ops);
+    }
     btn.disabled = true; btn.textContent = 'Registrando…';
     try {
       const marca = '[[KQV:' + JSON.stringify({ venta_id: Number(c.venta_id), repartir: true, operacion_id: operacionId }) + ']]';
@@ -3531,6 +3541,9 @@ function abrirAbono(c){
       });
       const j = await r.json();
       if(!j || !j.ok) throw new Error((j && j.error) || 'Google rechazó el abono');
+      // Confirmado: esta operación ya no se vuelve a usar.
+      const opsOk = leerLS(LS.abonoOp, {}) || {};
+      if(opsOk[String(c.venta_id)] && opsOk[String(c.venta_id)].id === operacionId){ delete opsOk[String(c.venta_id)]; guardarLS(LS.abonoOp, opsOk); }
       cerrar();
       const restante = Math.max(0, saldo - monto);
       // Plan nuevo con la regla de la PC (cuota pagada aunque sea parcial,
