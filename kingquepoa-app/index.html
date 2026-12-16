@@ -318,7 +318,7 @@
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.55.0';
+const VERSION = '1.55.1';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
 const LS = { datos:'kq_datos_v1', token:'kq_token_v1', pago:'kq_pago_privado_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', abonoOp:'kq_abono_op_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1', canvaPreciosPend:'kq_canva_precios_pend_v1' };
@@ -328,7 +328,7 @@ const LS_POR_COMPRAR_VIEJO = 'kq_por_comprar_v1';
 const SS_COT_BORRADOR = 'kq_cot_borrador_v1';
 
 let datos = { inventario:[], config:{}, guardado:null };
-let datosPagoPrivados = null, cargandoPagoPrivado = null;
+let datosPagoPrivados = null, datosPagoPrivadoLegacy = false, cargandoPagoPrivado = null;
 let cobros = [];
 let cobrosFiltro = 'porcobrar';
 let abonosPendientes = [];
@@ -478,7 +478,7 @@ function token(){
 function guardarToken(t){
   try {
     const anterior = localStorage.getItem(LS.token) || '';
-    if(anterior !== t){ localStorage.removeItem(LS.pago); datosPagoPrivados = null; }
+    if(anterior !== t){ localStorage.removeItem(LS.pago); datosPagoPrivados = null; datosPagoPrivadoLegacy = false; }
     t ? localStorage.setItem(LS.token, t) : localStorage.removeItem(LS.token);
     if(!t) localStorage.removeItem(LS.pago);
   } catch(e){}
@@ -486,19 +486,34 @@ function guardarToken(t){
 async function cargarDatosPagoPrivados(){
   const t = token();
   if(!t) return '';
-  if(typeof datosPagoPrivados === 'string') return datosPagoPrivados;
+  if(typeof datosPagoPrivados === 'string' && !datosPagoPrivadoLegacy) return datosPagoPrivados;
   const guardado = leerLS(LS.pago, null);
   if(typeof guardado === 'string') return (datosPagoPrivados = guardado);
   if(cargandoPagoPrivado) return cargandoPagoPrivado;
   cargandoPagoPrivado = (async () => {
     const r = await fetch(API + '?action=pago&token=' + encodeURIComponent(t) + '&t=' + Date.now(), { cache:'no-store' });
     const j = await r.json();
-    if(!j || !j.ok) throw new Error(/desconocida/i.test(String(j && j.error || ''))
-      ? 'Falta actualizar el puente privado de pagos de Google.'
-      : (j && j.error) || 'No pude cargar los datos de pago');
-    datosPagoPrivados = String(j.datos_pago || '');
-    guardarLS(LS.pago, datosPagoPrivados);
-    return datosPagoPrivados;
+    const legado = String((datos.config || {}).datos_pago || '');
+    if(!j || !j.ok){
+      if(/desconocida/i.test(String(j && j.error || '')) && legado){
+        datosPagoPrivados = legado;
+        datosPagoPrivadoLegacy = true;
+        return legado;
+      }
+      throw new Error(/desconocida/i.test(String(j && j.error || ''))
+        ? 'Falta actualizar el puente privado de pagos de Google.'
+        : (j && j.error) || 'No pude cargar los datos de pago');
+    }
+    const privado = String(j.datos_pago || '');
+    if(privado){
+      datosPagoPrivados = privado;
+      datosPagoPrivadoLegacy = false;
+      guardarLS(LS.pago, privado);
+      return privado;
+    }
+    datosPagoPrivados = legado || null;
+    datosPagoPrivadoLegacy = !!legado;
+    return legado;
   })();
   try { return await cargandoPagoPrivado; }
   finally { cargandoPagoPrivado = null; }
