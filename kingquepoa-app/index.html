@@ -318,7 +318,7 @@
    ============================================================ */
 
 const API = 'https://script.google.com/macros/s/AKfycbxwgQj5KlOZh7evelU9FsjJdLVZZSYh8hn5N51lSsLD13vmoajNJJg09u93h5OKopev/exec';
-const VERSION = '1.55.1';
+const VERSION = '1.56.0';
 const FOTOS = './fotos/';
 const FOTOS_GRANDES = './fotos_grandes/';
 const LS = { datos:'kq_datos_v1', token:'kq_token_v1', pago:'kq_pago_privado_v1', notas:'kq_notas_v1', cobros:'kq_cobros_v1', ventas:'kq_ventas_v1', abonos:'kq_abonos_v1', abonosPend:'kq_abonos_pend_v1', abonoOp:'kq_abono_op_v1', numeros:'kq_numeros_v1', costos:'kq_costos_v1', promo:'kq_promo_v1', sinmini:'kq_sinmini_v1', canvaPreciosPend:'kq_canva_precios_pend_v1' };
@@ -398,9 +398,25 @@ function costoDe(p){
   if(!token()) return null;
   return (p && costosMapa()[String(p.id)]) || null;
 }
+function envioCel(){
+  const n = num((datos.config || {}).envio_por_perfume);
+  return n > 0 ? n : 0;
+}
+function costoTotalCrcCel(costo){
+  return num(costo && costo.costo_crc) + envioCel();
+}
+function costoTotalUsdCel(costo){
+  const tc = tcCel();
+  const t = costoTotalCrcCel(costo);
+  return tc > 0 ? t / tc : num(costo && costo.costo_usd);
+}
+function costoTotalCanvaCel(x){
+  if(x && x.costo_total_crc != null) return num(x.costo_total_crc);
+  return num(x && x.costo_crc) + envioCel();
+}
 function margenDe(p, costo){
   const precio = num(p && p.precio_crc);
-  const costoCrc = num(costo && costo.costo_crc);
+  const costoCrc = costoTotalCrcCel(costo);
   const ganancia = precio - costoCrc;
   const margen = precio > 0 ? (ganancia / precio) * 100 : 0;
   return { ganancia: ganancia, margen: margen };
@@ -786,7 +802,7 @@ function pintarLista(){
         </div>
         ${prima ? `<div class="fila" style="margin-top:3px"><span class="abono">Prima: ${money(prima)}</span></div>` : ''}
         ${costo ? `<div class="fila" style="margin-top:3px">
-          <span style="font-size:12px;color:var(--blue)">💵 Costo ${usd(costo.costo_usd)} · ${money(costo.costo_crc)}</span>
+          <span style="font-size:12px;color:var(--blue)">💵 Costo ${usd(costoTotalUsdCel(costo))} · ${money(costoTotalCrcCel(costo))}</span>
           <span style="font-size:12px;color:${mg.ganancia >= 0 ? 'var(--green)' : 'var(--red)'}">Margen ${mg.margen.toFixed(1)}%</span>
         </div>` : ''}
         <div class="fila" style="margin-top:6px">
@@ -1410,7 +1426,7 @@ function resumenConLocales(){
     const plan = planLocal(v);
     const prod = datos.inventario.find(p => String(p.id) === String(v.perfume_id));
     const costo = costoDe({ id: v.perfume_id });
-    const costoUnit = costo ? num(costo.costo_crc) : 0;
+    const costoUnit = costo ? costoTotalCrcCel(costo) : 0;
     const precio = prod ? num(prod.precio_crc) : 0;
     const qty = num(v.cantidad) || 1;
     r.total_vendido = num(r.total_vendido) + plan.total;
@@ -1439,7 +1455,7 @@ function categoriasConLocales(){
     const qty = num(v.cantidad) || 1;
     const costo = costoDe({ id: v.perfume_id });
     row.unidades = num(row.unidades) - qty;
-    if(costo) row.costo = num(row.costo) - (num(costo.costo_crc) * qty);
+    if(costo) row.costo = num(row.costo) - (costoTotalCrcCel(costo) * qty);
     row.venta = num(row.venta) - (num(prod.precio_crc) * qty);
     row.ganancia = num(row.venta) - num(row.costo);  }
   return cats;
@@ -2394,7 +2410,7 @@ function abrirProducto(p){
       </div>
       ${primaDe(p) ? `<div class="abono" style="margin:-4px 0 10px">💰 Prima: <b>${money(primaDe(p))}</b></div>` : ''}
       ${costo ? `<div class="fila" style="margin:2px 0 10px;justify-content:center;gap:8px;flex-wrap:wrap">
-        <span class="tag" style="color:var(--blue);border-color:rgba(90,169,255,.35)">💵 Costo ${usd(costo.costo_usd)} · ${money(costo.costo_crc)}</span>
+        <span class="tag" style="color:var(--blue);border-color:rgba(90,169,255,.35)">💵 Costo ${usd(costoTotalUsdCel(costo))} · ${money(costoTotalCrcCel(costo))}</span>
         <span class="tag" style="color:${mg.ganancia >= 0 ? 'var(--green)' : 'var(--red)'}">Ganancia ${money(mg.ganancia)} · ${mg.margen.toFixed(1)}%</span>
       </div>` : ''}
       ${costo && costo.distribuidor ? `<div class="fila" style="margin:-6px 0 10px;justify-content:center">
@@ -2644,7 +2660,7 @@ async function fichaSinMiniaturaCel(x){
 function abrirCanvaDetalle(x){
   if(!x) return;
   const ft = fotoUrl(x);
-  const costo = num(x.costo_crc);
+  const costo = costoTotalCanvaCel(x);
   const venta = num(x.precio_venta_crc);
   const pagos = num(x.precio_pagos_crc);
   const margen = costo > 0 ? Math.round((venta / costo - 1) * 1000) / 10 : 0;
@@ -2991,7 +3007,7 @@ function pintarListaSinMini(){
   else if(todos) filas.sort((a,b) => num(a.x.costo_crc) - num(b.x.costo_crc) || norm(a.x.nombre).localeCompare(norm(b.x.nombre), 'es'));
   else filas.sort((a,b) => norm(a.x.nombre).localeCompare(norm(b.x.nombre), 'es'));
   cont.innerHTML = diferenciasCelHTML() + (filas.length ? filas.map(({ x, ofertas }) => {
-    const costoPct = num(x.costo_crc) > 0 ? Math.round((num(x.precio_venta_crc) / num(x.costo_crc) - 1) * 1000) / 10 : 0;
+    const costoPct = num(x.costo_crc) > 0 ? Math.round((num(x.precio_venta_crc) / costoTotalCanvaCel(x) - 1) * 1000) / 10 : 0;
     const otras = ofertas.map(o => `${esc(o.distribuidor)} ${money(o.costo_crc)}`).join(' · ');
     const ft = fotoUrl(x);
     return `<div class="prod prod-foto" data-sm-id="${esc(String(x.id))}">
@@ -3004,7 +3020,7 @@ function pintarListaSinMini(){
           <span class="pagos">2 pagos ${money(x.precio_pagos_crc)}</span>
         </div>
         <div class="fila" style="margin-top:3px">
-          <span style="font-size:12px;color:var(--blue)">💵 Costo ${money(x.costo_crc)}</span>
+          <span style="font-size:12px;color:var(--blue)">💵 Costo ${money(costoTotalCanvaCel(x))}</span>
           <span style="font-size:12px;color:var(--green)">Margen ${costoPct}%</span>
         </div>
         <div class="fila" style="margin-top:6px;gap:6px;flex-wrap:wrap">
@@ -4280,7 +4296,7 @@ function costoVentaCel(v){
   for(const n of nombres){
     const c = filas.find(x => norm(x.nombre) === n) || filas.find(x => n && norm(x.nombre).includes(n));
     if(!c) return null;
-    total += num(c.costo_crc);
+    total += num(c.costo_crc) + envioCel();
   }
   return total * (num(v.cantidad) || 1) / nombres.length;
 }
@@ -4564,19 +4580,22 @@ function margenesCel(){
 }
 
 function margenPctCel(costoUsd){
-  const m = margenesCel().find(r => (Number(costoUsd) || 0) <= Number(r.max));
+  const tc = tcCel();
+  const totalUsd = (Number(costoUsd) || 0) + (tc > 0 ? envioCel() / tc : 0);
+  const m = margenesCel().find(r => totalUsd <= Number(r.max));
   return m ? num(m.pct) : null;
 }
 
 function precioSugeridoCel(costoUsd, p){
   const tc = tcCel();
+  const totalCrc = (Number(costoUsd) || 0) * tc + envioCel();
   const pct = margenPctCel(costoUsd);
-  if(pct != null) return { precio: mil((Number(costoUsd) || 0) * tc * (1 + pct / 100)), pct, fuente: 'tabla' };
+  if(pct != null) return { precio: mil(totalCrc * (1 + pct / 100)), pct, fuente: 'tabla' };
   const c = p ? costoDe(p) : null;
   const price = p ? num(p.precio_crc) : 0;
   if(c && price > 0){
-    const pctEf = ((price - num(c.costo_crc)) / price) * 100;
-    if(pctEf > 0) return { precio: mil((Number(costoUsd) || 0) * tc * (1 + pctEf / 100)), pct: pctEf, fuente: 'producto' };
+    const pctEf = ((price - costoTotalCrcCel(c)) / price) * 100;
+    if(pctEf > 0) return { precio: mil(totalCrc * (1 + pctEf / 100)), pct: pctEf, fuente: 'producto' };
   }
   return null;
 }
@@ -4658,7 +4677,7 @@ function cotKpisHtml(){
     ? `${plan.n} pago${plan.n === 1 ? '' : 's'} ${iguales ? 'de ' + money(plan.cuotas[0].monto) : 'desiguales'}${plan.rec > 0 ? ' · +' + plan.rec + '%' : ' · sin recargo'}`
     : '';
   return `<div class="cot-kpis">
-    <div><small>Te costó</small><b>${money(costo)}</b><span>${usd(cot.costoUsd)}</span></div>
+    <div><small>Te costó</small><b>${money(costo)}</b><span>${usd(cot.costoUsd)}${envioCel()>0 ? ' · incluye envío' : ''}</span></div>
     <div><small>Venta contado</small><b>${money(precio)}</b><span>Ganancia ${money(ganC)} · ${pctC.toFixed(1)}%</span></div>
     <div><small>Precio a pagos</small><b>${money(plan.total)}</b><span>${detallePago}</span></div>
     <div><small>Ganancia</small><b style="color:${gan >= 0 ? 'var(--green)' : 'var(--red)'}">${money(gan)}</b><span>${pct.toFixed(1)}% · a ${plan.n} pago${plan.n === 1 ? '' : 's'}</span></div>
@@ -5053,16 +5072,18 @@ function calcularCotizacion(){
   const tc = tcCel();
   const costoUsd = moneda === 'USD' ? monto : monto / tc;
   const costoCrc = moneda === 'CRC' ? monto : monto * tc;
+  const costoTotalCrc = costoCrc + envioCel();
+  const costoTotalUsd = tc > 0 ? costoTotalCrc / tc : costoUsd;
   const sug = precioSugeridoCel(costoUsd, p);
   const precioActual = p ? Math.round(num(p.precio_crc)) : 0;
   // Si el perfume ya está en el sistema manda su precio real; si es nuevo,
   // se usa la tabla de márgenes.
-  const precioContado = precioActual > 0 ? precioActual : (sug ? sug.precio : mil(costoCrc));
+  const precioContado = precioActual > 0 ? precioActual : (sug ? sug.precio : mil(costoTotalCrc));
   cotEstado = {
     producto: nombre,
     producto_id: p ? p.id : '',
-    costoUsd: Math.round(costoUsd * 100) / 100,
-    costoCrc: Math.round(costoCrc),
+    costoUsd: Math.round(costoTotalUsd * 100) / 100,
+    costoCrc: Math.round(costoTotalCrc),
     tc,
     precioContado,
     precioActual,
@@ -5096,7 +5117,7 @@ function pintarCotizar(app){
         <label class="f"><span>Costo</span><input id="ct-monto" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></label>
         <label class="f"><span>Moneda</span><select id="ct-moneda"><option value="CRC">₡ Colones</option><option value="USD">$ Dólares</option></select></label>
       </div>
-      <div class="hint" id="ct-tc" style="margin:6px 0 10px">Tipo de cambio: ₡${tc}</div>
+      <div class="hint" id="ct-tc" style="margin:6px 0 10px">Tipo de cambio: ₡${tc}${envioCel()>0 ? ' · Envío por perfume: ' + money(envioCel()) + ' (se suma al costo)' : ''}</div>
       <button class="btn" id="ct-calcular">Calcular cotización</button>
     </div>
     <div id="ct-resultado"></div>`;
